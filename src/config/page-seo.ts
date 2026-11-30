@@ -1,6 +1,8 @@
 import type { PageSeo } from "@/lib/seo";
 
-// Client-supplied SEO metadata from "Meta Data - Fostiima.xlsx" (Sheet1).
+// Client-supplied SEO metadata from "Meta Data - Fostiima.xlsx" (Sheet1),
+// updated for 21 URLs from the client's November 2026 SEO sheet (title,
+// description, keywords, OG title and OG description, used exactly as given).
 // Keys are page paths; R<n> is the spreadsheet row. Values are used exactly
 // as given (applied by withPageSeo() in src/lib/seo.ts). Blog posts listed
 // here override their CMS metadata; other posts keep the CMS values.
@@ -9,12 +11,12 @@ import type { PageSeo } from "@/lib/seo";
 // content and documents are unchanged.
 export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
   "/": {
-    // R2
-    title: "Best MBA College in Delhi NCR | PGDM | Fostiima",
-    description: "Looking for MBA colleges in Delhi NCR? Fostiima in Dwarka offers AICTE-approved PGDM programs. Explore fees and admissions.",
-    keywords: "mba colleges in delhi ncr, mba colleges in delhi, mba institute in delhi, mba institute in delhi ncr, mba colleges in dwarka delhi, Fostiima PGDM",
-    ogTitle: "Fostiima | MBA Colleges in Delhi NCR (Dwarka)",
-    ogDescription: "Fostiima Business School, an MBA institute in Delhi NCR offering AICTE-approved PGDM. Explore programs, placements and admissions.",
+    // SEO sheet (November 2026), row 1. Primary keyword: mba colleges in delhi ncr
+    title: "Looking for MBA colleges in Delhi NCR? Study at Fostiima",
+    description: "Fostiima in Dwarka is one of the MBA colleges in Delhi NCR offering an AICTE-approved PGDM with IIM alumni faculty. Apply now.",
+    keywords: "mba colleges in delhi ncr, fostiima delhi, mba institute in delhi, mba in delhi ncr, mba colleges in dwarka delhi",
+    ogTitle: "Looking for MBA Colleges in Delhi NCR? Study at Fostiima",
+    ogDescription: "One of the MBA colleges in Delhi NCR founded by IIM-A alumni, Fostiima pairs an AICTE-approved PGDM with industry exposure.",
   },
   "/about-us": {
     // R3
@@ -41,12 +43,12 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     ogDescription: "Connect with Fostiima’s PGDM alumni community.",
   },
   "/awards-accreditation": {
-    // R6
-    title: "Awards & Accreditation | Fostiima",
-    description: "View Fostiima’s awards, AICTE approvals and accreditation details for its PGDM programs at this Delhi business school.",
-    keywords: "Fostiima accreditation, AICTE approved PGDM, NBA approval, PGDM awards Delhi",
-    ogTitle: "Awards and Accreditation at Fostiima",
-    ogDescription: "Explore Fostiima’s recognitions, AICTE approvals and accreditation for its PGDM programs.",
+    // SEO sheet (November 2026), row 12. Primary keyword: aicte approved institute in delhi
+    title: "AICTE Approved Institute in Delhi | Fostiima",
+    description: "Checking approvals before you apply? Fostiima is an AICTE approved institute in Delhi with a 2-year PGDM. View records.",
+    keywords: "aicte approved institute in delhi, fostiima aicte approval, fostiima awards and accreditation",
+    ogTitle: "An AICTE Approved Institute in Delhi: Fostiima",
+    ogDescription: "Confirm that Fostiima is an AICTE approved institute in Delhi by viewing its approval records and accreditations.",
   },
   "/awards-accreditation/aicte-approval-2025-26": {
     // R7
@@ -108,36 +110,36 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     ogDescription: "Reach the Fostiima team for admissions and program details.",
   },
   "/faculties": {
-    // R13
-    title: "Our Faculty | Fostiima Business School",
-    description: "Meet the faculty of Fostiima Business School, Delhi, and explore their profiles and areas of expertise.",
-    keywords: "Fostiima faculty, PGDM faculty Delhi, management faculty",
-    ogTitle: "Meet the Faculty | Fostiima",
-    ogDescription: "Know the faculty guiding PGDM students at Fostiima Business School, Delhi.",
+    // SEO sheet (November 2026), row 13. Primary keyword: mba colleges with iim alumni faculty
+    title: "MBA Colleges with IIM Alumni Faculty? See Fostiima",
+    description: "Among MBA colleges with IIM alumni faculty, Fostiima brings 50+ mentors with corporate experience to class. Meet them.",
+    keywords: "mba colleges with iim alumni faculty, fostiima faculty, iim alumni faculty in delhi",
+    ogTitle: "MBA Colleges with IIM Alumni Faculty? Meet Fostiima's Mentors",
+    ogDescription: "What do MBA colleges with IIM alumni faculty offer? At Fostiima, lessons draw on years of real business experience.",
   },
   "/fee-structure": {
-    // R14
-    title: "Fee Structure | PGDM at Fostiima Delhi",
-    description: "Check the PGDM fee structure at Fostiima Business School, Delhi: program fees, payment details and other charges.",
-    keywords: "Fostiima fee structure, PGDM fees Delhi, PGDM fee structure, Fostiima PGDM fees",
-    ogTitle: "PGDM Fee Structure | Fostiima",
-    ogDescription: "Know the PGDM fees at Fostiima Business School, Delhi before you apply.",
+    // SEO sheet (November 2026), row 7. Primary keyword: mba fees delhi
+    title: "MBA Fees Delhi: Fostiima PGDM Fee Structure",
+    description: "MBA fees Delhi guide: see the total cost of Fostiima's 2027-29 PGDM, when instalments are due and what's included. Check now.",
+    keywords: "mba fees delhi, pgdm fee structure, pgdm colleges in delhi with fee structure",
+    ogTitle: "MBA Fees Delhi: Fostiima PGDM Fee Structure",
+    ogDescription: "MBA fees Delhi, explained for Fostiima's PGDM: total cost, payment schedule, laptop, books and study material.",
   },
   "/fostiima-strength": {
-    // R15
-    title: "The Fostiima Strength | Why Choose Fostiima",
-    description: "Discover what sets Fostiima Business School apart in Delhi and why aspirants choose its PGDM programs.",
-    keywords: "why choose Fostiima, Fostiima strengths, PGDM college Delhi",
-    ogTitle: "Why Choose Fostiima Business School",
-    ogDescription: "Explore the strengths that define Fostiima’s PGDM experience in Delhi.",
+    // SEO sheet (November 2026), row 14. Primary keyword: mba colleges with international exposure
+    title: "MBA Colleges with International Exposure? Fostiima",
+    description: "Seeking MBA colleges with international exposure? Fostiima's PGDM includes a 4-5 day study visit abroad. Explore now.",
+    keywords: "mba colleges with international exposure, fostiima strength, pgdm with international exposure",
+    ogTitle: "MBA Colleges with International Exposure? Explore Fostiima",
+    ogDescription: "For students who want MBA colleges with international exposure: a visit to meet students and faculty at a campus abroad.",
   },
   "/how-to-apply": {
-    // R16
-    title: "MBA Admission in Delhi NCR | Apply to Fostiima",
-    description: "MBA admission in Delhi NCR and PGDM admission in Delhi: learn the eligibility, process and steps to apply at Fostiima.",
-    keywords: "mba admission in delhi ncr, mba admission delhi ncr, mba admission delhi, pgdm admission in delhi, pgdm admission in delhi ncr, how to apply Fostiima",
-    ogTitle: "How to Apply | MBA & PGDM Admission, Fostiima",
-    ogDescription: "Apply for MBA and PGDM admission in Delhi NCR at Fostiima. See eligibility and the application process.",
+    // SEO sheet (November 2026), row 8. Primary keyword: mba admission delhi
+    title: "MBA Admission Delhi: How to Apply | Fostiima",
+    description: "MBA admission Delhi guide: know the documents, entrance exams and interview rounds for Fostiima's PGDM. Apply today.",
+    keywords: "mba admission delhi, mba admission in delhi ncr, mba last date to apply, pgdm admission process in delhi",
+    ogTitle: "MBA Admission Delhi | Apply to Fostiima PGDM",
+    ogDescription: "Your MBA admission Delhi checklist: application form, marksheets, CAT, XAT, CMAT or FEAT scores, then GD and interview.",
   },
   "/life-at-fostiima": {
     // R17
@@ -164,12 +166,12 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     ogDescription: "NIRF disclosures and ranking information for Fostiima Business School.",
   },
   "/placement": {
-    // R20
-    title: "PGDM Placements in Delhi | Fostiima",
-    description: "Explore placements at Fostiima Business School, Delhi: recruiters, final placements, placement rate and summer internships.",
-    keywords: "Fostiima placements, PGDM placements Delhi, placement record, summer internship",
-    ogTitle: "Placements at Fostiima Business School",
-    ogDescription: "See recruiters, final placements, placement rate and internships at Fostiima.",
+    // SEO sheet (November 2026), row 9. Primary keyword: mba colleges with good placements
+    title: "MBA Colleges with Good Placements? See Fostiima",
+    description: "Looking for MBA colleges with good placements? See how Fostiima's alumni network and placement cell support you. Explore now.",
+    keywords: "mba colleges with good placements, mba colleges with placement, mba colleges in delhi with good placement",
+    ogTitle: "MBA Colleges with Good Placements? See Fostiima's Support",
+    ogDescription: "What sets MBA colleges with good placements apart? See Fostiima's corporate linkages, industry interaction and support.",
   },
   "/placement/companies-visited": {
     // R21
@@ -180,12 +182,12 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     ogDescription: "Explore the companies that visit Fostiima for PGDM campus recruitment.",
   },
   "/placement/final-placements": {
-    // R22
-    title: "Final Placements | Fostiima Business School",
-    description: "Review the final placement outcomes of Fostiima PGDM students at this Delhi business school.",
-    keywords: "final placements Fostiima, PGDM final placements, Fostiima placement report",
-    ogTitle: "Final Placements at Fostiima",
-    ogDescription: "See final placement outcomes for Fostiima PGDM students.",
+    // SEO sheet (November 2026), row 10. Primary keyword: mba colleges with 100 placement assistance in delhi
+    title: "MBA Colleges with 100% Placement Assistance in Delhi",
+    description: "Researching MBA colleges with 100% placement assistance in Delhi? See where Fostiima students were placed. Check now.",
+    keywords: "mba colleges with 100 placement assistance in delhi, fostiima final placements, pgdm final placements",
+    ogTitle: "Final Placements at Fostiima Delhi",
+    ogDescription: "For those weighing MBA colleges with 100% placement assistance in Delhi: recruiters, industries and roles at Fostiima.",
   },
   "/placement/placement-rate": {
     // R23
@@ -196,36 +198,36 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     ogDescription: "Know the placement rate of Fostiima’s PGDM programs.",
   },
   "/placement/summer-internship": {
-    // R24
-    title: "Summer Internship | Fostiima PGDM",
-    description: "Learn about summer internships for PGDM students at Fostiima Business School, Delhi.",
-    keywords: "summer internship PGDM, Fostiima summer internship, PGDM internships Delhi",
-    ogTitle: "Summer Internships at Fostiima",
-    ogDescription: "Summer internship details for Fostiima PGDM students.",
+    // SEO sheet (November 2026), row 11. Primary keyword: pgdm summer internship in delhi
+    title: "PGDM Summer Internship in Delhi | Fostiima",
+    description: "The PGDM summer internship in Delhi at Fostiima gives you two months to apply classroom learning at work. Know more.",
+    keywords: "pgdm summer internship in delhi, fostiima summer internship, pgdm internship",
+    ogTitle: "PGDM Summer Internship in Delhi | Fostiima",
+    ogDescription: "Find out how the PGDM summer internship in Delhi helps students test their skills in a real company before final placements.",
   },
   "/programs": {
-    // R25
-    title: "PGDM Courses & Specializations | Fostiima",
-    description: "Explore PGDM courses and specializations at Fostiima, Delhi, including finance, marketing, HR, analytics and international business",
-    keywords: "PGDM courses, PGDM specializations, Fostiima programs, PGDM finance, PGDM marketing, PGDM HR, PGDM business analytics, PGDM international business",
-    ogTitle: "PGDM Courses & Specializations at Fostiima",
-    ogDescription: "Choose from multiple PGDM courses and specializations in finance, marketing, HR, analytics, international business and more at Fostiima.",
+    // SEO sheet (November 2026), row 2. Primary keyword: pgdm courses in delhi
+    title: "PGDM Courses in Delhi with Specializations | Fostiima",
+    description: "Choosing between PGDM courses in Delhi? Compare Fostiima's marketing, finance, HR and analytics options. Explore programs.",
+    keywords: "pgdm courses in delhi, pgdm dual specialization, pgdm courses in delhi ncr",
+    ogTitle: "PGDM Courses in Delhi & Specializations | Fostiima",
+    ogDescription: "See how PGDM courses in Delhi at Fostiima differ by focus area, with a dual specialization option in the second year.",
   },
   "/programs/pgdm": {
-    // R26
-    title: "PGDM in Delhi NCR | PGDM Courses | Fostiima",
-    description: "Pursue PGDM in Delhi at Fostiima. Explore PGDM courses in Delhi NCR, curriculum, specializations and admission details.",
-    keywords: "pgdm in delhi, pgdm in delhi ncr, pgdm courses in delhi, pgdm courses in delhi ncr, Fostiima PGDM",
-    ogTitle: "PGDM in Delhi NCR | Fostiima Business School",
-    ogDescription: "Fostiima’s PGDM in Delhi NCR: courses, specializations and admissions for future managers.",
+    // SEO sheet (November 2026), row 3. Primary keyword: pgdm colleges in delhi ncr
+    title: "Looking for PGDM Colleges in Delhi NCR? Fostiima",
+    description: "Among PGDM colleges in Delhi NCR, Fostiima offers a 2-year AICTE-approved course that builds business skills. Apply now.",
+    keywords: "pgdm colleges in delhi ncr, pgdm colleges in delhi, pgdm in delhi, pgdm institute in delhi, pgdm course in delhi, pgdm in delhi ncr",
+    ogTitle: "Looking for PGDM Colleges in Delhi NCR? Study at Fostiima",
+    ogDescription: "For students comparing PGDM colleges in Delhi NCR: what Fostiima's full-time program covers and the skills it builds.",
   },
   "/programs/ai-analytics-operations": {
-    // R27
-    title: "PGDM in AI, Analytics & Operations | Fostiima",
-    description: "Explore Fostiima’s PGDM in AI, Analytics and Operations in Delhi: curriculum, skills and career pathways for future managers.",
-    keywords: "PGDM AI analytics operations, PGDM operations, Fostiima AI analytics program",
-    ogTitle: "PGDM in AI, Analytics & Operations",
-    ogDescription: "Explore Fostiima’s PGDM in AI, Analytics and Operations, built for future managers in Delhi.",
+    // SEO sheet (November 2026), row 6. Primary keyword: pgdm in ai and analytics
+    title: "PGDM in AI and Analytics with Operations | Fostiima",
+    description: "The PGDM in AI and Analytics specialization at Fostiima links data-led decisions with operations management. Explore now.",
+    keywords: "pgdm in ai and analytics, pgdm in operations management, ai analytics and operations specialization",
+    ogTitle: "PGDM in AI and Analytics & Operations | Fostiima",
+    ogDescription: "Study predictive analytics, big data, AI in business and logistics in the PGDM in AI and Analytics specialization.",
   },
   "/programs/business-analytics": {
     // R28
@@ -252,28 +254,28 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     ogDescription: "Build finance expertise with Fostiima’s PGDM Finance, an MBA finance program in Delhi.",
   },
   "/programs/pgdm-human-resource-management": {
-    // R31
-    title: "PGDM HRM | MBA in HR in Delhi | Fostiima",
-    description: "MBA in HR in Delhi: study the PGDM in Human Resource Management at Fostiima, an MBA in Human Resource Management in Delhi.",
-    keywords: "mba in hr in delhi, mba in human resource management in delhi, PGDM HRM, HR specialization Delhi",
-    ogTitle: "PGDM in Human Resource Management | Fostiima",
-    ogDescription: "Fostiima’s PGDM in HRM prepares students for MBA in HR roles in Delhi and beyond.",
+    // SEO sheet (November 2026), row 5. Primary keyword: pgdm in human resource management
+    title: "PGDM in Human Resource Management | Fostiima",
+    description: "Prefer a people-focused career? Fostiima's PGDM in Human Resource Management covers talent and leadership. Apply now.",
+    keywords: "pgdm in human resource management, pgdm hr, pgdm hr in delhi, fostiima pgdm hr",
+    ogTitle: "PGDM in Human Resource Management | Fostiima Delhi",
+    ogDescription: "The PGDM in Human Resource Management prepares you to lead people, from employee relations to organizational development.",
   },
   "/programs/pgdm-marketing": {
-    // R32
-    title: "PGDM in Marketing | Fostiima Business School",
-    description: "Explore PGDM in Marketing at Fostiima, Delhi, and the marketing skills it builds for future managers.",
-    keywords: "PGDM marketing, marketing specialization Delhi, Fostiima marketing",
-    ogTitle: "PGDM in Marketing | Fostiima",
-    ogDescription: "Build marketing skills with Fostiima’s PGDM in Marketing in Delhi.",
+    // SEO sheet (November 2026), row 4. Primary keyword: pgdm in marketing management
+    title: "PGDM in Marketing Management in Delhi | Fostiima",
+    description: "A PGDM in Marketing Management at Fostiima teaches you to understand customers and build brands, online and off. Apply now.",
+    keywords: "pgdm in marketing management, pgdm marketing, pgdm marketing in delhi, fostiima pgdm marketing",
+    ogTitle: "PGDM in Marketing Management | Fostiima Delhi",
+    ogDescription: "Learn what the PGDM in Marketing Management covers, from brand management and digital marketing to strategic decisions.",
   },
   "/blog/best-mba-colleges-in-delhi-ncr-comparing-roi-placement-packages-and-fees": {
-    // R33
+    // SEO sheet (November 2026), row 15. Primary keyword: best mba colleges in delhi
     title: "Best MBA Colleges in Delhi NCR: ROI & Fees",
-    description: "Compare the best MBA colleges in Delhi NCR on ROI, placements and fees, including top MBA colleges in Delhi.",
-    keywords: "best mba colleges in delhi ncr, best mba colleges in delhi, top mba colleges in delhi ncr, top mba colleges in delhi, best business schools in delhi, mba colleges in delhi with fees, best private colleges for mba in delhi, top mba institute in delhi",
-    ogTitle: "Top MBA Colleges in Delhi NCR: ROI & Fees",
-    ogDescription: "Which are the best MBA colleges in Delhi? Compare fees, ROI and placements across top MBA institutes in Delhi NCR.",
+    description: "Which are the best MBA colleges in Delhi NCR for your budget? Compare fees, packages and return on investment. Read now.",
+    keywords: "best mba colleges in delhi, best mba colleges in delhi ncr, best institute for mba in delhi, top mba colleges in delhi, top 10 mba colleges in delhi",
+    ogTitle: "Best MBA Colleges in Delhi: ROI, Placements & Fees",
+    ogDescription: "A practical way to judge the best MBA colleges in Delhi NCR: look at total cost, typical salaries and payback period.",
   },
   "/blog/best-pgdm-colleges-in-delhi-ncr": {
     // R34
@@ -290,5 +292,53 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     keywords: "pgdm colleges in delhi ncr, pgdm colleges in delhi, pgdm institute in delhi, PGDM guide, management aspirants",
     ogTitle: "PGDM Colleges in Delhi NCR: Complete Guide",
     ogDescription: "Everything management aspirants need to know about PGDM colleges, courses and admissions in Delhi NCR.",
+  },
+  "/blog/top-pgdm-institutes-in-delhi-ncr-courses-fees-admissions-career-opportunities": {
+    // SEO sheet (November 2026), row 16. Primary keyword: best pgdm colleges in delhi
+    title: "Best PGDM Colleges in Delhi NCR: Fees & Admission",
+    description: "Shortlisting the best PGDM colleges in Delhi NCR? Understand courses, fees, eligibility and career paths first. Read more.",
+    keywords: "best pgdm colleges in delhi, top pgdm colleges in delhi, top pgdm colleges in delhi ncr, best pgdm colleges in delhi ncr",
+    ogTitle: "Best PGDM Colleges in Delhi: Courses, Fees & Careers",
+    ogDescription: "Before picking among the best PGDM colleges in Delhi NCR, learn how admissions work and what to check in each course.",
+  },
+  "/blog/top-pgdm-institutes-in-india-admission-specializations-fees-career-scope": {
+    // SEO sheet (November 2026), row 17. Primary keyword: best pgdm colleges in india
+    title: "Best PGDM Colleges in India: Fees & Career Scope",
+    description: "What makes the best PGDM colleges in India? Learn about entrance exams, specializations, fees and careers. Read the guide.",
+    keywords: "best pgdm colleges in india, pgdm colleges in india",
+    ogTitle: "Best PGDM Colleges in India: Admission & Career Scope",
+    ogDescription: "Planning to apply to the best PGDM colleges in India? Understand selection rounds, specializations and costs first.",
+  },
+  "/blog/mba-roi-vs-placements-how-to-choose-the-best-b-school-in-india": {
+    // SEO sheet (November 2026), row 18. Primary keyword: best placement mba colleges in india
+    title: "Best Placement MBA Colleges in India: ROI Guide",
+    description: "Finding the best placement MBA colleges in India takes more than top salaries. Learn to compare ROI and pay. Read the guide.",
+    keywords: "best placement mba colleges in india, mba roi vs placements",
+    ogTitle: "Best Placement MBA Colleges in India: ROI vs Placements",
+    ogDescription: "Judge the best placement MBA colleges in India by median pay, role quality and payback period, not just the highest offer.",
+  },
+  "/blog/mba-colleges-in-delhi-fee-structure": {
+    // SEO sheet (November 2026), row 19. Primary keyword: mba colleges in delhi with fees
+    title: "MBA Colleges in Delhi with Fees: Admission Guide",
+    description: "Researching MBA colleges in Delhi with fees to match your budget? See eligibility, exams and non-CAT routes. Read the guide.",
+    keywords: "mba colleges in delhi with fees, top mba colleges in delhi with fees",
+    ogTitle: "MBA Colleges in Delhi with Fees & Admission Options",
+    ogDescription: "An overview of MBA colleges in Delhi with fees, entrance exams, required documents and options for applying without CAT.",
+  },
+  "/blog/private-mba-colleges-in-delhi-may-be-a-better-choice": {
+    // SEO sheet (November 2026), row 20. Primary keyword: private mba colleges in delhi ncr
+    title: "Private MBA Colleges in Delhi NCR: Why Choose One?",
+    description: "Are private MBA colleges in Delhi NCR a good choice? See how curriculum, faculty, campus life and placements compare. Read on.",
+    keywords: "private mba colleges in delhi ncr, private mba colleges in delhi",
+    ogTitle: "Private MBA Colleges in Delhi NCR: Are They Better?",
+    ogDescription: "Thinking beyond government institutes? See what private MBA colleges in Delhi NCR can offer and what to check first.",
+  },
+  "/blog/top-business-school-in-delhi-which-is-the-best-ranked-business-school-in-india": {
+    // SEO sheet (November 2026), row 21. Primary keyword: business schools in delhi ncr
+    title: "Business Schools in Delhi NCR: Why Fostiima?",
+    description: "Comparing business schools in Delhi NCR? See how Fostiima approaches academics, practical learning and careers. Read more.",
+    keywords: "business schools in delhi ncr, top business school in delhi",
+    ogTitle: "Business Schools in Delhi NCR: A Look at Fostiima",
+    ogDescription: "If you are weighing business schools in Delhi NCR, see how Fostiima teaches through case studies, projects and internships.",
   },
 };
