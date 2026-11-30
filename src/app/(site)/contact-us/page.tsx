@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactInfo from "@/components/contact/ContactInfo";
+import ContactMap from "@/components/contact/ContactMap";
 import ContactForm from "@/components/forms/ContactForm";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
@@ -19,12 +20,13 @@ export default function ContactUsPage() {
 
       <ContactHero />
 
-      <main className="bg-[#f8fafc] px-6 py-16 sm:px-8 lg:px-12 lg:py-20">
+      {/* A <div>, not <main>: the (site) layout already renders <main>. */}
+      <div className="bg-[#f8fafc] px-6 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <ContactInfo />
           <ContactForm />
         </div>
-      </main>
+      </div>
 
       <section className="border-t border-[#dbe3ee] bg-white px-6 py-10 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
@@ -49,15 +51,8 @@ export default function ContactUsPage() {
           </div>
 
           <div className="overflow-hidden border border-[#dbe3ee] bg-white shadow-[0_16px_50px_rgba(6,26,58,0.08)]">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3654.1740789044543!2d77.0667725!3d28.5809439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce25e35301717%3A0xc928e6782b250d7c!2sFOSTIIMA%20Business%20School!5e1!3m2!1sen!2sin!4v1789591812361!5m2!1sen!2sin"
-              className="h-[320px] w-full sm:h-[400px] lg:h-[450px]"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              title="FOSTIIMA Business School Location"
-            />
+            {/* Mounted only near the viewport; see ContactMap. */}
+            <ContactMap />
           </div>
         </div>
       </section>

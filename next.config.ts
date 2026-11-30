@@ -305,6 +305,8 @@ const PUBLIC_MEDIA_EXTENSIONS = [
 ];
 const PUBLIC_MEDIA_CACHE_CONTROL =
   "public, max-age=86400, stale-while-revalidate=604800";
+// Image types served from the root of /public (no video/sitemap/text files).
+const PUBLIC_IMAGE_EXTENSIONS = ["webp", "png", "jpg", "jpeg", "gif", "avif", "svg"];
 
 const nextConfig: NextConfig = {
   // Next's built-in "/:path+/" redirect cannot exclude individual paths, and it
@@ -370,14 +372,27 @@ const nextConfig: NextConfig = {
     // not content-hashed and a file can be replaced under the same name, so
     // they are NOT cached as immutable: fresh for 1 day, then served stale for
     // up to 7 more days while the browser revalidates in the background.
-    // HTML, API routes, PDFs (/documents), sitemaps and root files keep the
-    // default headers; /_next/static and /_next/image are not affected.
+    // Image files at the root of /public (logo.webp on every page,
+    // chat-icon.webp, og-image.jpg, ...) get the same policy.
+    // HTML, API routes, PDFs (/documents), sitemaps, llms.txt, favicon.ico and
+    // other root files keep the default headers; /_next/static is not
+    // affected. /_next/image inherits the source file's max-age.
     // Several of these folder names are also page routes (/alumni,
     // /events/..., /placement/..., /life-at-fostiima, /awards-accreditation),
     // so the rule only matches paths that end in a media file extension.
     return [
       {
         source: `/:folder(${PUBLIC_MEDIA_FOLDERS.join("|")})/:file(.+\\.(?:${PUBLIC_MEDIA_EXTENSIONS.join("|")}))`,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: PUBLIC_MEDIA_CACHE_CONTROL,
+          },
+        ],
+      },
+      {
+        // One path segment only: root files, never nested paths or routes.
+        source: `/:file([^/]+\\.(?:${PUBLIC_IMAGE_EXTENSIONS.join("|")}))`,
         headers: [
           {
             key: "Cache-Control",

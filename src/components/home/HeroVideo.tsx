@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image, { type StaticImageData } from "next/image";
 
 type HeroVideoSource = {
   src: string;
@@ -8,7 +9,9 @@ type HeroVideoSource = {
 };
 
 type HeroVideoProps = {
-  poster: string;
+  // Static import: served through next/image at the viewport's width (the
+  // hero's LCP image) with a content-hashed, immutable URL.
+  poster: StaticImageData;
   sources: HeroVideoSource[];
   // Smaller renditions for narrow screens. When `mobileMediaQuery` matches at
   // the moment the sources are attached, these are listed first and the
@@ -35,6 +38,10 @@ const NO_IDLE_CALLBACK_DELAY_MS = 200;
  * children into a media element with no src starts the browser's normal source
  * selection, so exactly one file is fetched, and the autoplay attribute starts
  * playback. The poster stays visible until the first video frame is ready.
+ *
+ * The poster is a responsive <img> laid over the video (same 16:9 box)
+ * instead of the video's poster attribute, which has no srcset and made
+ * phones download the 1920px file. It is hidden once the video is playing.
  */
 export default function HeroVideo({
   poster,
@@ -51,6 +58,9 @@ export default function HeroVideo({
   );
   const sourcesAttached = sourceSet !== null;
   const mediaQueryRef = useRef(mobileMediaQuery);
+  // True from the first "playing" event; until then the poster image covers
+  // the video, exactly as the poster attribute did.
+  const [playing, setPlaying] = useState(false);
 
   // The full-size sources always stay in the list, after the mobile ones.
   const attachedSources =
@@ -140,24 +150,39 @@ export default function HeroVideo({
   }, [sourcesAttached]);
 
   return (
-    <video
-      ref={videoRef}
-      className="block h-auto w-full"
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-hidden="true"
-      // The first frame shows until playback starts, and width/height
-      // reserve the 16:9 space so nothing below the hero shifts.
-      poster={poster}
-      width={1920}
-      height={1080}
-    >
-      {attachedSources?.map((source) => (
-          <source key={source.src} src={source.src} type={source.type} />
-        ))}
-    </video>
+    <>
+      <video
+        ref={videoRef}
+        className="block h-auto w-full"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        // width/height reserve the 16:9 space so nothing below the hero
+        // shifts; the poster image below covers it until playback starts.
+        width={1920}
+        height={1080}
+        onPlaying={() => setPlaying(true)}
+      >
+        {attachedSources?.map((source) => (
+            <source key={source.src} src={source.src} type={source.type} />
+          ))}
+      </video>
+      {/* Fills the parent section (position: relative), whose height is the
+          video's 16:9 box. It is in the server HTML, so the browser finds it
+          straight away; fetchPriority keeps it high-priority as before. */}
+      <Image
+        src={poster}
+        alt=""
+        aria-hidden="true"
+        fill
+        loading="eager"
+        fetchPriority="high"
+        sizes="100vw"
+        className={`pointer-events-none object-cover${playing ? " invisible" : ""}`}
+      />
+    </>
   );
 }

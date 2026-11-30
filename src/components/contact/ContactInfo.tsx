@@ -49,7 +49,7 @@ export default function ContactInfo() {
 
           return (
             <Link
-              key={item.label}
+              key={item.href}
               href={item.href}
               className="
                 group

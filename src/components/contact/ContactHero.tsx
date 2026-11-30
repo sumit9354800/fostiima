@@ -1,6 +1,7 @@
-import { cloudinaryAsset } from "@/lib/cloudinary";
-
-const heroImage = "/banner/contact-banner.webp";
+// "/banner/contact-banner.webp" never existed (404 on every visit, CWV audit
+// November 2026). Empty until the client supplies a banner; the section's
+// navy background is shown, exactly as before.
+const heroImage = "";
 
 export default function ContactHero() {
   return (

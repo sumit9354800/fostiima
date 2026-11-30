@@ -203,7 +203,8 @@ describe("POST /api/admission-enquiries", () => {
 });
 
 describe("POST /api/admission-enquiries: November 2026 form fields", () => {
-  for (const option of ["CAT", "MAT", "XAT", "None of the above"]) {
+  // Options as deployed in src/lib/admission-form-options.ts (babeead, 23 Nov 2026).
+  for (const option of ["CAT", "CMAT", "XAT", "NMAT", "SNAP"]) {
     test(`qualifyingExam "${option}" is accepted and stored`, async () => {
       const response = await admissionRoute.POST(post({ ...admission, qualifyingExam: option }));
       assert.equal(response.status, 201);
@@ -212,7 +213,8 @@ describe("POST /api/admission-enquiries: November 2026 form fields", () => {
     });
   }
 
-  for (const value of ["", "GMAT", "cat", "CAT, MAT", "None", 1, null]) {
+  // "MAT" and "None of the above" were removed from the form in November 2026.
+  for (const value of ["", "GMAT", "cat", "CAT, MAT", "None", "MAT", "None of the above", 1, null]) {
     test(`qualifyingExam ${JSON.stringify(value)} is rejected and nothing is stored`, async () => {
       const response = await admissionRoute.POST(post({ ...admission, qualifyingExam: value }));
       const json = await response.json();
