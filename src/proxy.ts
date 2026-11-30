@@ -1,6 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { GSC_404_NOV_2026_GONE } from "@/config/gsc-404-redirects-nov-2026";
 import { prisma } from "@/lib/prisma";
+
+// Retired WordPress tag feeds that "GSC 404 report, November 2026" marks
+// "410 Gone (disable feeds)". Matched exactly, with or without a trailing
+// slash; no other feed or blog URL is affected. Keep in sync with the matcher
+// below (matcher values must be literals).
+const GONE_PATHS = new Set(GSC_404_NOV_2026_GONE);
 
 // No route matches this path, so Next.js serves the site's 404 page with a real
 // 404 status. Checking here guarantees that status for missing posts, even if
@@ -23,6 +30,13 @@ const RETIRED_HOME_QUERIES = new Set(["?trk=public_post-text", "?ref=wefind"]);
 
 export async function proxy(request: NextRequest) {
   const url = new URL(request.url);
+
+  if (GONE_PATHS.has(url.pathname.replace(/\/$/, ""))) {
+    return new NextResponse("410 Gone", {
+      status: 410,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
 
   if (url.pathname === "/") {
     if (
@@ -112,6 +126,13 @@ async function checkBlogExists(request: NextRequest, slug: string) {
 
 export const config = {
   matcher: [
+    // GSC_404_NOV_2026_GONE (410), with and without the trailing slash.
+    "/blog/tag/best-business-school-india/feed",
+    "/blog/tag/best-business-school-india/feed/",
+    "/blog/tag/best-mba-pgdm-specialization/feed",
+    "/blog/tag/best-mba-pgdm-specialization/feed/",
+    "/blog/tag/best-pgdm-colleges-in-india/feed",
+    "/blog/tag/best-pgdm-colleges-in-india/feed/",
     {
       source: "/",
       has: [{ type: "query", key: "utm_source" }],

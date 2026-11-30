@@ -280,7 +280,10 @@ export default async function EventDetailPage({
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {event.images.map((image, index) => (
                     <div
-                      key={`${image}-${index}`}
+                      // The image path alone (unique per event). React keys
+                      // are in the page payload, and "<image>-<index>" was
+                      // crawled as a URL ("/conclave/.../AI1.webp-0", 404).
+                      key={image}
                       className="group overflow-hidden border border-[#dbe3ee] bg-[#f8fafc]"
                     >
                       <Image

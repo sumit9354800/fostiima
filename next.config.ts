@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
+import { GSC_404_NOV_2026_REDIRECTS } from "./src/config/gsc-404-redirects-nov-2026";
 import { GSC_NOV_2026_REDIRECTS } from "./src/config/gsc-redirects-nov-2026";
 
 // Every redirect on the site is a 301. Next's `permanent: true` would send 308.
@@ -23,6 +24,11 @@ const DIRECT_RESPONSE_PATHS = [
   "blog/tag/best-pgdm-colleges-in-delhi-ncr/feed",
   "blog/tag/mba-institute-in-delhi-ncr/feed",
   "blog/tag/best-pgdm-college-in-delhi-ncr/feed",
+  // GSC 404 report, November 2026: answered 410 by src/proxy.ts
+  // (GSC_404_NOV_2026_GONE; "blog/tag/best-mba-pgdm-specialization/feed" is
+  // listed above).
+  "blog/tag/best-business-school-india/feed",
+  "blog/tag/best-pgdm-colleges-in-india/feed",
 ];
 
 // Legacy URLs that Google Search Console reports as "Alternate page with proper
@@ -251,8 +257,10 @@ function toExactPathPattern(path: string): string {
     .replace(/\/\//g, "/+");
 }
 
-const GSC_NOV_2026_RULES = Object.entries(GSC_NOV_2026_REDIRECTS).flatMap(
-  ([destination, sources]) => {
+function exactPathRules(
+  redirectMap: Readonly<Record<string, readonly string[]>>,
+): { source: string; destination: string }[] {
+  return Object.entries(redirectMap).flatMap(([destination, sources]) => {
     const rules: { source: string; destination: string }[] = [];
 
     for (let i = 0; i < sources.length; i += GSC_NOV_2026_CHUNK_SIZE) {
@@ -270,8 +278,14 @@ const GSC_NOV_2026_RULES = Object.entries(GSC_NOV_2026_REDIRECTS).flatMap(
     }
 
     return rules;
-  },
-);
+  });
+}
+
+const GSC_NOV_2026_RULES = exactPathRules(GSC_NOV_2026_REDIRECTS);
+
+// GSC 404 report, November 2026 (src/config/gsc-404-redirects-nov-2026.ts):
+// 184 exact paths, built the same way.
+const GSC_404_NOV_2026_RULES = exactPathRules(GSC_404_NOV_2026_REDIRECTS);
 
 // Folders in /public that hold images or video, and the media extensions that
 // get the cache policy below (see headers()).
@@ -335,11 +349,13 @@ const nextConfig: NextConfig = {
       ),
       // Also ahead of the trailing-slash rule, so slashed URLs redirect in
       // one hop instead of first losing their slash.
-      ...GSC_NOV_2026_RULES.map(({ source, destination }) => ({
-        source,
-        destination,
-        statusCode: PERMANENT_REDIRECT,
-      })),
+      ...[...GSC_NOV_2026_RULES, ...GSC_404_NOV_2026_RULES].map(
+        ({ source, destination }) => ({
+          source,
+          destination,
+          statusCode: PERMANENT_REDIRECT,
+        }),
+      ),
       {
         // Same segments as the built-in rule, minus the paths above, but 301
         // instead of the built-in 308.

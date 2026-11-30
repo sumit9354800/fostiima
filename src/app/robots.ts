@@ -1,17 +1,19 @@
 import type { MetadataRoute } from "next";
 
+import { GSC_404_NOV_2026_REDIRECTS } from "@/config/gsc-404-redirects-nov-2026";
 import {
   GSC_NOV_2026_ALREADY_REDIRECTED,
   GSC_NOV_2026_REDIRECTS,
 } from "@/config/gsc-redirects-nov-2026";
 
-// Redirected URLs from "GSC issues nov 2026" that "Disallow: /*.php" would
-// block. Google must crawl them to see the 301. "$" ends the match, so only
-// the exact URL (with or without its trailing slash) is allowed: other
-// ".php" and gallery URLs stay blocked.
+// Redirected URLs from "GSC issues nov 2026" and the November 2026 GSC 404
+// report that "Disallow: /*.php" would block. Google must crawl them to see
+// the 301. "$" ends the match, so only the exact URL (with or without its
+// trailing slash) is allowed: other ".php" and gallery URLs stay blocked.
 const GSC_NOV_2026_ALLOWED = [
   ...Object.values(GSC_NOV_2026_REDIRECTS).flat(),
   ...GSC_NOV_2026_ALREADY_REDIRECTED,
+  ...Object.values(GSC_404_NOV_2026_REDIRECTS).flat(),
 ]
   .filter((path) => path.includes(".php"))
   .flatMap((path) => [`${path}$`, `${path}/$`]);
