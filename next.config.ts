@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
+import { BLOG_CONSOLIDATION_REDIRECTS } from "./src/config/blog-consolidation-redirects";
 import { GSC_404_NOV_2026_REDIRECTS } from "./src/config/gsc-404-redirects-nov-2026";
 import { GSC_NOV_2026_REDIRECTS } from "./src/config/gsc-redirects-nov-2026";
 
@@ -56,10 +57,17 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
     destination: "/life-at-fostiima",
   },
   {
-    // "Restore old post": the migrated post's slug ends in a stray hyphen.
+    // "Restore old post". It used to point at the stray-hyphen slug
+    // ".../benefits-of-mba-", which now redirects to the clean article (SEO
+    // checklist A-5), so it goes there directly instead of in two hops.
     source: "/blog/what-is-the-full-form-of-mba-and-benefits-of-mba",
-    destination: "/blog/what-is-the-full-form-of-mba-and-benefits-of-mba-",
+    destination: "/blog/full-form-of-mba-and-benefits-of-mba",
   },
+  // SEO checklist A-2 to A-5 (src/config/blog-consolidation-redirects.ts):
+  // duplicate and malformed posts, each to its consolidated article.
+  ...Object.entries(BLOG_CONSOLIDATION_REDIRECTS).map(
+    ([source, destination]) => ({ source, destination }),
+  ),
   // Margdarshak event slugs renamed to match the edition each page shows
   // (the old "margdarshak-3" page was the 2.0 ceremony) and to remove the
   // uppercase "C", which made case-duplicate URLs possible.
@@ -366,9 +374,11 @@ const nextConfig: NextConfig = {
         statusCode: PERMANENT_REDIRECT,
       },
       {
-        // Duplicate of the complete post (exact match only).
+        // Duplicate of the complete post (exact match only). That post now
+        // redirects to "/blog/top-pgdm-colleges-in-delhi" (SEO checklist A-2),
+        // so this goes there directly instead of in two hops.
         source: "/blog/best-pgdm-colleges-in-delhi-ncr-2",
-        destination: "/blog/best-pgdm-colleges-in-delhi-ncr",
+        destination: "/blog/top-pgdm-colleges-in-delhi",
         statusCode: PERMANENT_REDIRECT,
       },
       {

@@ -5,8 +5,17 @@ import {
   CONTENT_REVALIDATE_SECONDS,
   CONTENT_TAGS,
 } from "@/lib/content-cache";
+import { REDIRECTED_BLOG_SLUGS } from "@/config/blog-consolidation-redirects";
 import { prisma } from "@/lib/prisma";
 import type { BlogPost } from "@/types/blog";
+
+// Published posts that 301 to a consolidated article (SEO checklist A-2 to
+// A-5) stay in the CMS but are left out of the blog listing and both
+// sitemaps, so nothing on the site links to a redirecting URL.
+const LISTED_POST = {
+  status: "published" as const,
+  slug: { notIn: [...REDIRECTED_BLOG_SLUGS] },
+};
 import { mapDbBlogPost } from "./mapper";
 
 const blogInclude = {
@@ -38,7 +47,7 @@ export const getPublishedBlogs = unstable_cache(
 export const getPublishedBlogSitemapEntries = unstable_cache(
   async (): Promise<{ slug: string; lastModified: string }[]> => {
     const posts = await prisma.blogPost.findMany({
-      where: { status: "published" },
+      where: LISTED_POST,
       select: { slug: true, updatedAt: true },
       orderBy: [{ publishedAt: "desc" }, { createdAt: "desc" }],
     });
@@ -54,9 +63,7 @@ export const getPublishedBlogSitemapEntries = unstable_cache(
 
 async function loadPublishedBlogs(): Promise<BlogPost[]> {
   const posts = await prisma.blogPost.findMany({
-    where: {
-      status: "published",
-    },
+    where: LISTED_POST,
     select: {
       id: true,
       slug: true,

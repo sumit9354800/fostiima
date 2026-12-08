@@ -394,7 +394,9 @@ export const GSC_NOV_2026_REDIRECTS: Readonly<
   "/blog/best-mba-colleges-accepting-cat-scores": [
     "/blog/tag/colleges-accepting-cat-score", // R53
   ],
-  "/blog/best-pgdm-colleges-in-delhi-ncr": [
+  // Was "/blog/best-pgdm-colleges-in-delhi-ncr", which now redirects here
+  // (SEO checklist A-2, December 2026); pointed at the final page directly.
+  "/blog/top-pgdm-colleges-in-delhi": [
     "/blog/tag/best-pgdm-college-in-delhi-ncr", // R45
   ],
   "/blog/cuet-pg-2025-notification-exam-date-eligibility-courses-exam-pattern-syllabus-exam-preparation-tips": [
