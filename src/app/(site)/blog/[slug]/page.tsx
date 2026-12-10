@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import BlogContent from "@/components/blog/BlogContent";
+import JsonLd from "@/components/seo/JsonLd";
+import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { getBlogBySlug } from "@/lib/queries";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 
@@ -70,6 +72,15 @@ export default async function BlogDetailPage({
 
   return (
     <main className="min-h-screen bg-[#f8fafc]">
+      {/* Per-post JSON-LD from src/config/structured-data.ts, published posts only. */}
+      <JsonLd
+        data={
+          blog.status === "published"
+            ? PAGE_STRUCTURED_DATA[`/blog/${blog.slug}`]
+            : undefined
+        }
+      />
+
       <section className="relative overflow-hidden bg-[#061a3a]">
         <div
           aria-hidden="true"

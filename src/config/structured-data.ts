@@ -1747,4 +1747,90 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       ]
     }
   ],
+  // BlogPosting and FAQPage for this CMS post, values as supplied. Rendered by
+  // src/app/(site)/blog/[slug]/page.tsx only while the post is published.
+  "/blog/pgdm-business-analytics-syllabus-skills-career-scope": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.fostiima.org/blog/pgdm-business-analytics-syllabus-skills-career-scope"
+      },
+      "headline": "PGDM Business Analytics in Delhi: Syllabus, Skills, Fees & Career Scope",
+      "alternativeHeadline": "PGDM Business Analytics in Delhi: Syllabus, Fees & Career Scope",
+      "description": "Explore PGDM Business Analytics in Delhi: syllabus, skills, Fostiima Business School PGDM fees, CUET PG MBA syllabus link and career scope.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://bdaddtyz0jzeqxij.public.blob.vercel-storage.com/blog/images/1796821513193-aEWNevqZOjWNSywRRF4dTcmdF9o4l1.webp"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.fostiima.org/logo.webp"
+        }
+      },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "articleSection": "PGDM",
+      "inLanguage": "en-IN",
+      "keywords": "PGDM Business Analytics, PGDM course in Delhi, PGDM Business Analytics syllabus, Fostiima Business School PGDM fees, CUET PG MBA syllabus, business analytics career scope"
+    },
+    // FAQPage: the five questions and answers in the post's visible
+    // "Frequently Asked Questions" section, word for word.
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is PGDM in Business Analytics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a two-year postgraduate diploma in management with a specialisation in data analytics. You study management fundamentals and then learn tools such as Excel, SQL, Python and Power BI to support business decisions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the Fostiima Business School PGDM fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The current fee, payment details and inclusions are listed on the Fostiima fee structure page. Fees can change between batches, so confirm the latest amount with the admissions team before applying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is PGDM equal to an MBA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PGDM is awarded by autonomous institutes approved by AICTE, while MBA is a university degree. Employers generally value both for management roles, and many PGDM programmes are known for industry-aligned curriculum. If degree equivalence matters for higher studies or government jobs, check with the Association of Indian Universities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the CUET PG MBA syllabus help with a business analytics career?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps indirectly. The syllabus covers quantitative ability, logical reasoning and data interpretation, which build the numerical comfort needed for analytics subjects. It is an entrance-exam syllabus, not a career curriculum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What jobs can I get after PGDM Business Analytics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Typical roles include business analyst, data analyst, marketing analyst, financial analyst, operations analyst and business intelligence developer. Roles and pay depend on your skills, projects, internship and the hiring company."
+          }
+        }
+      ]
+    }
+  ],
 };
