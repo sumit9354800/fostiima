@@ -14,7 +14,7 @@ export default function FeeInclusions({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#c31e3b]">
-            What&apos;s Included
+            What’s Included
           </span>
 
           <h2 className="mt-2 text-2xl font-bold text-[#102a56] sm:text-3xl">

@@ -1,6 +1,7 @@
 "use client";
 
 import { ADMISSIONS_PHONE } from "@/config/contact";
+import { OPEN_FORM_EVENT } from "@/lib/open-form";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Download, FileText, PhoneCall, X } from "lucide-react";
@@ -124,6 +125,18 @@ export default function FloatingActions() {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [activePopup]);
+
+  /* In-page buttons (src/lib/open-form.ts) open the same popups. */
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const form = (event as CustomEvent<unknown>).detail;
+      if (form === "apply" || form === "callback" || form === "brochure") {
+        setActivePopup(form);
+      }
+    };
+    window.addEventListener(OPEN_FORM_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_FORM_EVENT, onOpen);
+  }, []);
 
   /* Initialise each widget ONCE, the first time its popup is opened.
      Containers are always mounted and visible at that moment, and widgets

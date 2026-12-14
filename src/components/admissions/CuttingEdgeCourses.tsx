@@ -40,7 +40,7 @@ export default function CuttingEdgeCourses({
           </span>
 
           <h2 className="mt-2 text-2xl font-bold text-[#102a56] sm:text-3xl">
-            FOSTIIMA&apos;s Cutting Edge Courses
+            FOSTIIMA’s Cutting Edge Courses
           </h2>
         </div>
 

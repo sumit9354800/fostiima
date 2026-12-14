@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import CertificationDetails from "@/components/admissions/CertificationDetails";
 import CuttingEdgeCourses from "@/components/admissions/CuttingEdgeCourses";
+import FeeFaqs from "@/components/admissions/FeeFaqs";
 import FeeInclusions from "@/components/admissions/FeeInclusions";
 import FeeSchedule from "@/components/admissions/FeeSchedule";
 import FeeStructureHero from "@/components/admissions/FeeStructureHero";
@@ -40,6 +41,9 @@ export default function FeeStructurePage() {
     inclusions,
     cuttingEdgeCourses,
     certificationDetails,
+    scheduleIntro,
+    scheduleNote,
+    faqs,
   } = feeStructureData;
 
   return (
@@ -48,7 +52,11 @@ export default function FeeStructurePage() {
 
       <FeeStructureHero title={title} program={program} totalFee={totalFee} />
 
-      <FeeSchedule installments={installments} />
+      <FeeSchedule
+        installments={installments}
+        intro={scheduleIntro}
+        note={scheduleNote}
+      />
 
       <SelectGroup
         totalFee={selectGroup.totalFee}
@@ -61,6 +69,8 @@ export default function FeeStructurePage() {
       <CuttingEdgeCourses courses={cuttingEdgeCourses} />
 
       <CertificationDetails details={certificationDetails} />
+
+      <FeeFaqs faqs={faqs} />
     </main>
   );
 }

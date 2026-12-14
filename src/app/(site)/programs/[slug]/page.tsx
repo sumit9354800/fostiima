@@ -1,12 +1,20 @@
 
 import type { Metadata } from "next";
-import { ArrowLeft, CalendarDays } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
+import AiAnalyticsOperationsBody from "@/components/programs/AiAnalyticsOperationsBody";
+import FormButtons from "@/components/programs/FormButtons";
+import PgdmBody from "@/components/programs/PgdmBody";
+import PgdmHrBody from "@/components/programs/PgdmHrBody";
+import PgdmMarketingBody from "@/components/programs/PgdmMarketingBody";
+import ProgramHero from "@/components/programs/ProgramHero";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
+import { AIOPS_HERO } from "@/data/ai-analytics-operations-page-content";
+import { HR_BUTTONS, HR_HERO } from "@/data/pgdm-hr-page-content";
+import { MKT_HERO } from "@/data/pgdm-marketing-page-content";
+import { PGDM_BUTTONS, PGDM_HERO } from "@/data/pgdm-page-content";
 import {
   programDetails,
   getProgramBySlug,
@@ -69,82 +77,77 @@ export default async function ProgramDetailPage({
   }
 
   const heroImage = program.heroImage || program.imageUrl;
+  const structuredData = (
+    <JsonLd data={PAGE_STRUCTURED_DATA[`/programs/${program.slug}`]} />
+  );
+
+  // The PGDM, PGDM (Marketing), PGDM (HR) and AI, Analytics & Operations
+  // pages show the body from their content documents (src/data/*-page-content.ts)
+  // instead of the template below.
+  if (program.slug === "pgdm-human-resource-management") {
+    return (
+      <main className="min-h-screen bg-white">
+        {structuredData}
+        <ProgramHero heroImage={heroImage} heading={HR_HERO.heading} description={HR_HERO.intro}>
+          <FormButtons buttons={HR_BUTTONS} className="mt-8" />
+        </ProgramHero>
+        <PgdmHrBody />
+      </main>
+    );
+  }
+
+  if (program.slug === "ai-analytics-operations") {
+    return (
+      <main className="min-h-screen bg-white">
+        {structuredData}
+        <ProgramHero heroImage={heroImage} heading={AIOPS_HERO.heading} description={AIOPS_HERO.intro} />
+        <AiAnalyticsOperationsBody />
+      </main>
+    );
+  }
+
+  if (program.slug === "pgdm") {
+    return (
+      <main className="min-h-screen bg-white">
+        {structuredData}
+        <ProgramHero heroImage={heroImage} heading={PGDM_HERO.heading} description={PGDM_HERO.intro}>
+          <FormButtons buttons={PGDM_BUTTONS.intro} className="mt-8" />
+        </ProgramHero>
+        <PgdmBody />
+      </main>
+    );
+  }
+
+  if (program.slug === "pgdm-marketing") {
+    return (
+      <main className="min-h-screen bg-white">
+        {structuredData}
+        <ProgramHero
+          heroImage={heroImage}
+          category={MKT_HERO.category}
+          heading={MKT_HERO.heading}
+          duration={MKT_HERO.duration}
+          description={MKT_HERO.description}
+        />
+        <PgdmMarketingBody
+          overview={program.overview}
+          specializations={program.specialization?.subjects ?? []}
+        />
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-white">
-      <JsonLd data={PAGE_STRUCTURED_DATA[`/programs/${program.slug}`]} />
+      {structuredData}
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#061a3a]">
-        {/* The hero image is the page's LCP element. It was a CSS background
-            (cover, centred); as an <img> with the same cover/centre crop it is
-            found in the HTML, preloaded and served at the viewport's size. */}
-        {heroImage && (
-          <Image
-            src={heroImage}
-            alt=""
-            fill
-            sizes="100vw"
-            preload
-            className="pointer-events-none object-cover object-center"
-          />
-        )}
-
-        {heroImage && (
-          <div className="pointer-events-none absolute inset-0 bg-[#061a3a]/70" />
-        )}
-
-        {!heroImage && (
-          <>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-[0.08]"
-              style={{
-                backgroundImage:
-                  "linear-gradient(rgba(255,255,255,0.75) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.75) 1px, transparent 1px)",
-                backgroundSize: "42px 42px",
-              }}
-            />
-
-            <div className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-[#c31e3b]/10 blur-[120px]" />
-
-            <div className="pointer-events-none absolute -bottom-48 left-1/3 h-[420px] w-[420px] rounded-full bg-[#183f78]/20 blur-[100px]" />
-          </>
-        )}
-
-        <div className="relative mx-auto max-w-7xl px-6 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
-          <Link
-            href="/programs"
-            className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-[#b8c5d8] transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            All Programs
-          </Link>
-
-          <div className="mb-6 flex items-center gap-3">
-            <span className="h-px w-10 bg-[#e5b83f]" />
-
-            <span className="text-sm font-bold uppercase tracking-[0.28em] text-[#e5b83f]">
-              {program.category}
-            </span>
-          </div>
-
-          <h1 className="max-w-5xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {program.title}
-          </h1>
-
-          <div className="mt-6 flex items-center gap-2 text-sm font-medium text-[#b8c5d8]">
-            <CalendarDays className="h-4 w-4 text-[#e5b83f]" />
-            <span>{program.duration}</span>
-          </div>
-
-          <p className="mt-6 max-w-3xl text-base leading-8 text-[#d1d9e6] sm:text-lg">
-            {program.description}
-          </p>
-
-          <div className="mt-10 h-px w-full max-w-4xl bg-[#1d3559]" />
-        </div>
-      </section>
+      <ProgramHero
+        heroImage={heroImage}
+        category={program.category}
+        heading={program.title}
+        duration={program.duration}
+        description={program.description}
+      />
 
       {/* Main Content */}
       <section className="bg-[#f8faff] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">

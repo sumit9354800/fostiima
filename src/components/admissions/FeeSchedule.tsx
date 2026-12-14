@@ -3,39 +3,41 @@ import type { FeeInstallment } from "@/data/fee-structure";
 
 type FeeScheduleProps = {
   installments: FeeInstallment[];
+  /** Paragraph shown above the table. */
+  intro?: string;
+  /** Paragraph shown below the table. */
+  note?: string;
 };
 
+// Two columns, as in the Fee Structure page copy: Amount | Payment schedule.
 export default function FeeSchedule({
   installments,
+  intro,
+  note,
 }: FeeScheduleProps) {
   return (
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* <div className="mb-7">
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#c31e3b]">
-            Payment Plan
-          </span>
-
-          <h2 className="mt-2 text-2xl font-bold text-[#102a56] sm:text-3xl">
-            Fee Schedule
-          </h2>
-        </div> */}
+        {intro && (
+          <p className="mx-auto mb-8 max-w-4xl text-center text-base leading-8 text-slate-600 sm:text-lg">
+            {intro}
+          </p>
+        )}
 
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="hidden grid-cols-[1.2fr_0.8fr_1.5fr] bg-[#102a56] px-6 py-4 text-md font-bold uppercase tracking-[0.12em] text-white md:grid">
-            <span>Installment</span>
+          <div className="hidden grid-cols-[0.9fr_1.6fr] bg-[#102a56] px-6 py-4 text-md font-bold uppercase tracking-[0.12em] text-white md:grid">
             <span>Amount</span>
-            <span>Due / Notes</span>
+            <span>Payment schedule</span>
           </div>
 
           <div className="divide-y divide-slate-100">
-            {installments.map((installment, index) => {
+            {installments.map((installment) => {
               const isTotal = installment.id === "total";
 
               return (
                 <div
                   key={installment.id}
-                  className={`grid gap-4 px-5 py-5 md:grid-cols-[1.2fr_0.8fr_1.5fr] md:px-6 ${
+                  className={`grid gap-4 px-5 py-5 md:grid-cols-[0.9fr_1.6fr] md:px-6 ${
                     isTotal
                       ? "bg-[#f8faff] font-bold"
                       : "transition-colors hover:bg-[#f8faff]"
@@ -54,43 +56,27 @@ export default function FeeSchedule({
 
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 md:hidden">
-                        Installment
+                        Amount
                       </p>
 
                       <p
-                        className={`text-sm leading-6 ${
+                        className={`text-sm font-bold leading-8 ${
                           isTotal
-                            ? "text-[#102a56]"
-                            : "text-slate-700"
+                            ? "text-[#c31e3b]"
+                            : "text-[#102a56]"
                         }`}
                       >
-                        {/* {index + 1}. {installment.name} */}
+                        {installment.amount}
                       </p>
                     </div>
                   </div>
 
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 md:hidden">
-                      Amount
+                      Payment schedule
                     </p>
 
-                    <p
-                      className={`text-sm font-bold ${
-                        isTotal
-                          ? "text-[#c31e3b]"
-                          : "text-[#102a56]"
-                      }`}
-                    >
-                      {installment.amount}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 md:hidden">
-                      Due / Notes
-                    </p>
-
-                    <div className="flex items-start gap-2">
+                    <div className="flex items-start gap-2 md:mt-1.5">
                       {installment.due && (
                         <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-[#c31e3b]" />
                       )}
@@ -105,6 +91,12 @@ export default function FeeSchedule({
             })}
           </div>
         </div>
+
+        {note && (
+          <p className="mx-auto mt-8 max-w-4xl text-center text-base leading-8 text-slate-600 sm:text-lg">
+            {note}
+          </p>
+        )}
       </div>
     </section>
   );
