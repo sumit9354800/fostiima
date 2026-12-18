@@ -1,4 +1,5 @@
 import { placementAdvantages } from "@/data/placement";
+import { PLACEMENT_ADVANTAGE_HEADING } from "@/data/placement-page-content";
 
 export default function PlacementAdvantage() {
   return (
@@ -11,9 +12,9 @@ export default function PlacementAdvantage() {
             </span>
 
             <h2 className="mt-4 text-3xl font-bold leading-tight text-[#061a3a] sm:text-4xl">
-              The Placement
+              {PLACEMENT_ADVANTAGE_HEADING.lead}{" "}
               <span className="block text-[#c31e3b]">
-                Advantage
+                {PLACEMENT_ADVANTAGE_HEADING.accent}
               </span>
             </h2>
 

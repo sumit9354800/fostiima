@@ -110,7 +110,15 @@ export default async function ProgramDetailPage({
     return (
       <main className="min-h-screen bg-white">
         {structuredData}
-        <ProgramHero heroImage={heroImage} heading={PGDM_HERO.heading} description={PGDM_HERO.intro}>
+        {/* "AICTE APPROVED" and "2 Year Full-Time Program" are kept, as
+            "FOSTIIMA_PGDM_Page_SEO_Content.docx" asks (src/data/programs.ts). */}
+        <ProgramHero
+          heroImage={heroImage}
+          category={program.category}
+          heading={PGDM_HERO.heading}
+          duration={program.duration}
+          description={PGDM_HERO.intro}
+        >
           <FormButtons buttons={PGDM_BUTTONS.intro} className="mt-8" />
         </ProgramHero>
         <PgdmBody />

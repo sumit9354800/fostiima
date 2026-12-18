@@ -1,4 +1,5 @@
 import { cloudinaryAsset } from "@/lib/cloudinary";
+import { BATCH_2023_25 } from "@/data/final-placements-page-content";
 
 export type PlacementProfile = {
   id: string;
@@ -23,7 +24,11 @@ export type FinalPlacementBatch = {
   id: string;
   batch: string;
   title: string;
+  /** Paragraph under the batch heading (only where the content documents give one). */
+  intro?: string;
   placementCharts: PlacementChartData[];
+  /** Replaces the generated Key Highlights heading. */
+  highlightsHeading?: string;
   highlights: string;
   students: PlacementStudent[];
 };
@@ -32,6 +37,9 @@ export const finalPlacementBatches: FinalPlacementBatch[] = [
     id: "final-placement-2023-2025",
     batch: "2023 - 2025",
     title: "Final Placement (2023 - 2025)",
+    // "Final Placements Page – SEO Content & Replacement Guide.docx"
+    intro: BATCH_2023_25.intro,
+    highlightsHeading: BATCH_2023_25.highlightsHeading,
 
     // Numeric graph data was not provided in the source.
     placementCharts: [
@@ -130,8 +138,7 @@ export const finalPlacementBatches: FinalPlacementBatch[] = [
       },
     ],
 
-    highlights:
-      "Some of the most reputed companies visit FOSTIIMA for selection of students. The recruiters are from diverse sectors such as Banking and Finance, Consulting, FMCG etc. Some of the well-known names include- ICICI Bank, Axis Bank, Kotak Bank, ICICI Prudential, ICICI Prudential AMC, IDFC Bank, RBL Bank, Deloitte, BlackRock, Wipro, Protiviti, Hansa Research, TCS, Mondelez, ITC, Nestle, JK Tyre, Asian Paints, MRF Tyres, Berger Paints, Prism Johnsons Cement and many more…",
+    highlights: BATCH_2023_25.highlights,
 
     students: [
       {

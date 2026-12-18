@@ -4,10 +4,23 @@
 // the public site layout, src/app/(site)/layout.tsx. Items marked HELD conflict
 // with the site's content and are left out until the client confirms them.
 
+import { BIHAR_FAQS, BIHAR_PATH, BIHAR_SEO } from "@/data/bihar-landing-content";
+import { AIOPS_FAQS } from "@/data/ai-analytics-operations-page-content";
 import { careerOpenings } from "@/data/careers";
 import { facultyData } from "@/data/faculty";
+import { feeStructureData } from "@/data/fee-structure";
+import { FINAL_PLACEMENTS_FAQS } from "@/data/final-placements-page-content";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
+import {
+  HARYANA_FAQS,
+  HARYANA_PATH,
+  HARYANA_SEO,
+} from "@/data/haryana-landing-content";
 import { PGDM_ADMISSION_FAQS } from "@/data/pgdm-admission-faqs";
+import { HR_FAQS } from "@/data/pgdm-hr-page-content";
+import { PLACEMENT_FAQS } from "@/data/placement-page-content";
+import { MKT_FAQS } from "@/data/pgdm-marketing-page-content";
+import { PGDM_FAQS, plainText } from "@/data/pgdm-page-content";
 
 export type JsonLdObject = Readonly<Record<string, unknown>>;
 
@@ -46,6 +59,79 @@ export const SITEWIDE_STRUCTURED_DATA: readonly JsonLdObject[] = [
   }
 ];
 
+// Course entities for the PGDM, Marketing, HR, AI/Analytics/Operations and Fee
+// Structure pages: values exactly as in the client's Course + FAQPage brief
+// (December 2026). The provider shares the sitewide organization's @id, so it
+// describes that entity and is not a second organization.
+const COURSE_ADDRESS = {
+  "@type": "PostalAddress",
+  "streetAddress": "Plot No. HAF-1, Dwarka Sector 9",
+  "addressLocality": "New Delhi",
+  "postalCode": "110077",
+  "addressCountry": "IN"
+} as const;
+
+const COURSE_PROVIDER = {
+  "@type": "CollegeOrUniversity",
+  "@id": "https://www.fostiima.org/#organization",
+  "name": "FOSTIIMA Business School",
+  "url": "https://www.fostiima.org/",
+  "logo": "https://www.fostiima.org/logo.webp",
+  "image": "https://www.fostiima.org/og-image.jpg",
+  "telephone": "+91-76783-91245",
+  "email": "admissions@fostiima.org",
+  "address": COURSE_ADDRESS
+} as const;
+
+const COURSE_INSTANCE = {
+  "@type": "CourseInstance",
+  "courseMode": "Onsite",
+  "location": {
+    "@type": "Place",
+    "name": "FOSTIIMA Business School",
+    "address": COURSE_ADDRESS
+  }
+} as const;
+
+/** Parent course of the specialization pages; the full entity is on /programs/pgdm. */
+const PARENT_PGDM_COURSE = {
+  "@type": "Course",
+  "@id": "https://www.fostiima.org/programs/pgdm#course",
+  "name": "PGDM (Post Graduate Diploma in Management)",
+  "url": "https://www.fostiima.org/programs/pgdm",
+  "description": "Two-year, full-time AICTE-approved PGDM at FOSTIIMA.",
+  "provider": {
+    "@id": "https://www.fostiima.org/#organization"
+  }
+} as const;
+
+type VisibleFaq = { question: string; answer: string; table?: { rows: string[][] } };
+
+/**
+ * FAQPage built from the FAQ list a page renders: every visible question and
+ * answer, in order, so the markup always matches the page. A table shown under
+ * an answer is written out as "label, value; …" after it.
+ */
+function faqPage(pageUrl: string, visible: readonly VisibleFaq[]): JsonLdObject {
+  return {
+    "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
+    "url": pageUrl,
+    "mainEntity": visible.map((faq) => {
+      const table = faq.table?.rows.map((row) => row.join(", ")).join("; ");
+
+      return {
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": table ? `${faq.answer} ${table}.` : faq.answer
+        }
+      };
+    })
+  };
+}
+
 /** Page-level JSON-LD keyed by page path (as used for canonicals). */
 export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject[]>> = {
   "/": [
@@ -64,8 +150,9 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       "inLanguage": "en-IN"
     },
     // FAQPage: built from the list the homepage FAQ section renders
-    // (src/data/homepage-faqs.ts), the approved wording from the schema
-    // document, so the markup always matches the visible questions.
+    // (src/data/homepage-faqs.ts: the five FAQs from the homepage DOCX, then
+    // the six from the schema document), so the markup always matches the
+    // visible questions.
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -104,6 +191,124 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
           "text": faq.answer
         }
       }))
+    }
+  ],
+  // Haryana landing page (not from the client's schema document): WebPage and
+  // BreadcrumbList as on the other pages, and FAQPage built from the list the
+  // page's FAQ section renders (src/data/haryana-landing-content.ts), so the
+  // markup always matches the visible questions.
+  [HARYANA_PATH]: [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `https://www.fostiima.org${HARYANA_PATH}#webpage`,
+          "url": `https://www.fostiima.org${HARYANA_PATH}`,
+          "name": HARYANA_SEO.title,
+          "description": HARYANA_SEO.description,
+          "isPartOf": {
+            "@id": "https://www.fostiima.org/#website"
+          },
+          "about": {
+            "@id": "https://www.fostiima.org/#organization"
+          },
+          "inLanguage": "en-IN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `https://www.fostiima.org${HARYANA_PATH}#breadcrumb`,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.fostiima.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "PGDM Colleges in Delhi NCR for Haryana Students",
+              "item": `https://www.fostiima.org${HARYANA_PATH}`
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `https://www.fostiima.org${HARYANA_PATH}#faq`,
+          "url": `https://www.fostiima.org${HARYANA_PATH}`,
+          "isPartOf": {
+            "@id": "https://www.fostiima.org/#website"
+          },
+          "mainEntity": HARYANA_FAQS.map((faq) => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.answer
+            }
+          }))
+        }
+      ]
+    }
+  ],
+  // Bihar landing page (not from the client's schema document): WebPage and
+  // BreadcrumbList as on the other pages, and FAQPage built from the list the
+  // page's FAQ section renders (src/data/bihar-landing-content.ts), so the
+  // markup always matches the visible questions.
+  [BIHAR_PATH]: [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `https://www.fostiima.org${BIHAR_PATH}#webpage`,
+          "url": `https://www.fostiima.org${BIHAR_PATH}`,
+          "name": BIHAR_SEO.title,
+          "description": BIHAR_SEO.description,
+          "isPartOf": {
+            "@id": "https://www.fostiima.org/#website"
+          },
+          "about": {
+            "@id": "https://www.fostiima.org/#organization"
+          },
+          "inLanguage": "en-IN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `https://www.fostiima.org${BIHAR_PATH}#breadcrumb`,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.fostiima.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "PGDM Colleges in Delhi NCR for Bihar Students",
+              "item": `https://www.fostiima.org${BIHAR_PATH}`
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `https://www.fostiima.org${BIHAR_PATH}#faq`,
+          "url": `https://www.fostiima.org${BIHAR_PATH}`,
+          "isPartOf": {
+            "@id": "https://www.fostiima.org/#website"
+          },
+          "mainEntity": BIHAR_FAQS.map((faq) => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.answer
+            }
+          }))
+        }
+      ]
     }
   ],
   "/about-us": [
@@ -248,17 +453,24 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       "@context": "https://schema.org",
       "@type": "Course",
       "@id": "https://www.fostiima.org/programs/pgdm#course",
-      "name": "Post Graduate Diploma in Management (PGDM)",
-      "description": "FOSTIIMA Business School offers an AICTE-approved, two-year full-time Post Graduate Diploma in Management (PGDM) programme designed to develop business knowledge, analytical capabilities, leadership skills and industry readiness through a comprehensive four-semester curriculum.",
       "url": "https://www.fostiima.org/programs/pgdm",
-      "courseCode": "PGDM",
+      "name": "PGDM (Post Graduate Diploma in Management)",
+      "description": "Two-year, full-time AICTE-approved PGDM at Dwarka Sector 9, New Delhi, recognised by AIU as equivalent to an MBA. 4 semesters and 54 courses, with a dual specialization in the second year and a 2-month summer internship.",
+      "provider": COURSE_PROVIDER,
+      "educationalCredentialAwarded": "Post Graduate Diploma in Management (PGDM)",
+      "inLanguage": "en",
       "timeRequired": "P2Y",
-      "educationalLevel": "Postgraduate",
-      "educationalCredentialAwarded": "Post Graduate Diploma in Management",
-      "provider": {
-        "@id": "https://www.fostiima.org/#organization"
+      "hasCourseInstance": COURSE_INSTANCE,
+      "coursePrerequisites": "Bachelor's degree in any discipline recognised by the UGC, with a minimum of 50% marks or equivalent CGPA.",
+      "offers": {
+        "@type": "Offer",
+        "name": "PGDM fee, 2027-29 batch",
+        "category": "Paid",
+        "price": "1195000",
+        "priceCurrency": "INR",
+        "url": "https://www.fostiima.org/fee-structure"
       },
-      "inLanguage": "en-IN"
+      "image": "https://www.fostiima.org/home/programs/programs1.webp"
     },
     {
       "@context": "https://schema.org",
@@ -284,6 +496,26 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
           "item": "https://www.fostiima.org/programs/pgdm"
         }
       ]
+    },
+    // FAQPage built from the FAQ list the page renders (src/data/pgdm-page-content.ts,
+    // from "FOSTIIMA_PGDM_Page_SEO_Content.docx"), so the markup always matches
+    // the visible questions and answers. Not from the client's schema document.
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.fostiima.org/programs/pgdm#faq",
+      "url": "https://www.fostiima.org/programs/pgdm",
+      "isPartOf": {
+        "@id": "https://www.fostiima.org/#website"
+      },
+      "mainEntity": PGDM_FAQS.map((faq) => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": plainText(faq.answer)
+        }
+      }))
     }
   ],
   "/programs/pgdm-marketing": [
@@ -293,29 +525,28 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
         {
           "@type": "Course",
           "@id": "https://www.fostiima.org/programs/pgdm-marketing#course",
-          "name": "Post Graduate Diploma in Management (PGDM) - Marketing",
-          "description": "FOSTIIMA Business School offers an AICTE-approved, two-year full-time PGDM Marketing programme focused on developing expertise in marketing, customer understanding, brand management, digital marketing and strategic decision-making.",
           "url": "https://www.fostiima.org/programs/pgdm-marketing",
-          "courseCode": "PGDM-MARKETING",
+          "name": "PGDM in Marketing Management",
+          "description": "Two-year, full-time AICTE-approved PGDM focused on marketing, customer understanding, brand management, digital marketing and strategic decision-making.",
+          "provider": COURSE_PROVIDER,
+          "educationalCredentialAwarded": "Post Graduate Diploma in Management (PGDM)",
+          "inLanguage": "en",
           "timeRequired": "P2Y",
-          "educationalLevel": "Postgraduate",
-          "educationalCredentialAwarded": "Post Graduate Diploma in Management",
-          "provider": {
-            "@id": "https://www.fostiima.org/#organization"
-          },
-          "inLanguage": "en-IN",
+          "hasCourseInstance": COURSE_INSTANCE,
+          "isPartOf": PARENT_PGDM_COURSE,
           "teaches": [
             "Integrated Marketing Communication",
-            "Product and Brand Management",
-            "Business Marketing and Sales",
+            "Product & Brand Management",
+            "Business Marketing & Sales",
             "Rural Marketing",
             "Customer Relationship Management",
-            "Neuroscience and Consumer Behavior",
+            "Neuroscience & Consumer Behavior",
             "Retail Marketing",
             "Services Marketing",
             "Marketing Analytics",
             "International Marketing"
-          ]
+          ],
+          "image": "https://www.fostiima.org/home/programs/programs2.webp"
         },
         {
           "@type": "WebPage",
@@ -351,7 +582,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/programs/pgdm-marketing"
             }
           ]
-        }
+        },
+        faqPage("https://www.fostiima.org/programs/pgdm-marketing", MKT_FAQS.items)
       ]
     }
   ],
@@ -428,30 +660,28 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
         {
           "@type": "Course",
           "@id": "https://www.fostiima.org/programs/pgdm-human-resource-management#course",
-          "name": "Post Graduate Diploma in Management (PGDM) - Human Resource Management",
-          "description": "The PGDM HR program at FOSTIIMA Business School is a two-year full-time management program focused on people management, organisational behaviour, talent development, leadership, employee relations and strategic human resource practices.",
           "url": "https://www.fostiima.org/programs/pgdm-human-resource-management",
-          "courseCode": "PGDM-HR",
+          "name": "PGDM (Human Resource Management)",
+          "description": "Two-year, full-time AICTE-approved PGDM program focused on human capital, leadership, employee relations, organizational development and modern HR practices.",
+          "provider": COURSE_PROVIDER,
+          "educationalCredentialAwarded": "Post Graduate Diploma in Management (PGDM)",
+          "inLanguage": "en",
           "timeRequired": "P2Y",
-          "educationalLevel": "Postgraduate",
-          "educationalCredentialAwarded": "Post Graduate Diploma in Management",
-          "provider": {
-            "@type": "EducationalOrganization",
-            "@id": "https://www.fostiima.org/#organization"
-          },
-          "inLanguage": "en-IN",
+          "hasCourseInstance": COURSE_INSTANCE,
+          "isPartOf": PARENT_PGDM_COURSE,
           "teaches": [
             "Talent Acquisition",
-            "Learning and Development",
+            "Learning & Development",
             "Performance Management",
             "Compensation Management",
-            "Managerial Interpersonal Skill and Group Dynamics",
-            "Leadership Power and Control",
+            "Managerial Interpersonal Skill & Group Dynamics",
+            "Leadership Power & Control",
             "HR Analytics",
             "Manpower Development in Technological Change",
-            "Diversity and Inclusion",
-            "Employee Relations and Organisational Relations"
-          ]
+            "Diversity & Inclusion",
+            "Employee Relations & Organisational Relations"
+          ],
+          "image": "https://www.fostiima.org/home/programs/programs4.webp"
         },
         {
           "@type": "WebPage",
@@ -487,7 +717,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/programs/pgdm-human-resource-management"
             }
           ]
-        }
+        },
+        faqPage("https://www.fostiima.org/programs/pgdm-human-resource-management", HR_FAQS.items)
       ]
     }
   ],
@@ -627,18 +858,17 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
         {
           "@type": "Course",
           "@id": "https://www.fostiima.org/programs/ai-analytics-operations#course",
-          "name": "PGDM Specialization in AI, Analytics and Operations",
-          "description": "The AI, Analytics and Operations specialization at FOSTIIMA Business School focuses on analytics, artificial intelligence, operations management, predictive insights and data-driven business decision-making.",
           "url": "https://www.fostiima.org/programs/ai-analytics-operations",
-          "courseCode": "PGDM-AI-ANALYTICS-OPERATIONS",
-          "educationalLevel": "Postgraduate",
-          "provider": {
-            "@type": "EducationalOrganization",
-            "@id": "https://www.fostiima.org/#organization"
-          },
-          "inLanguage": "en-IN",
+          "name": "PGDM Specialization in AI, Analytics & Operations",
+          "description": "A PGDM specialization focused on analytics, artificial intelligence, operations management and data-driven business decision-making.",
+          "provider": COURSE_PROVIDER,
+          "educationalCredentialAwarded": "Post Graduate Diploma in Management (PGDM)",
+          "inLanguage": "en",
+          "timeRequired": "P2Y",
+          "hasCourseInstance": COURSE_INSTANCE,
+          "isPartOf": PARENT_PGDM_COURSE,
           "teaches": [
-            "Total Quality Management, Six Sigma and Business Process Reengineering",
+            "TQM, Six Sigma & BPR",
             "Predictive Analytics",
             "Big Data Analytics",
             "Enterprise Resource Planning",
@@ -647,8 +877,9 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
             "Introduction to Artificial Intelligence",
             "AI in Business and Decision Making",
             "Ethics and Governance in AI",
-            "Lean Manufacturing, Strategic Sourcing and E-Business Operations"
-          ]
+            "Lean Manufacturing, Strategic Sourcing and E Business Operations"
+          ],
+          "image": "https://www.fostiima.org/home/programs/programs7.webp"
         },
         {
           "@type": "WebPage",
@@ -684,7 +915,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/programs/ai-analytics-operations"
             }
           ]
-        }
+        },
+        faqPage("https://www.fostiima.org/programs/ai-analytics-operations", AIOPS_FAQS.items)
       ]
     }
   ],
@@ -908,7 +1140,40 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/fee-structure"
             }
           ]
-        }
+        },
+        {
+          "@type": "Course",
+          "@id": "https://www.fostiima.org/fee-structure#course",
+          "url": "https://www.fostiima.org/fee-structure",
+          "name": "PGDM (Post Graduate Diploma in Management)",
+          "description": "Two-year, full-time PGDM at FOSTIIMA, Dwarka, 2027-29 batch. The fee includes a laptop, books and study material, a team building and leadership camp and a 4-5 day international exposure program.",
+          "provider": COURSE_PROVIDER,
+          "educationalCredentialAwarded": "Post Graduate Diploma in Management (PGDM)",
+          "inLanguage": "en",
+          "timeRequired": "P2Y",
+          "hasCourseInstance": COURSE_INSTANCE,
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "PGDM fee, 2027-29 batch (including registration fee)",
+              "category": "Paid",
+              "price": "1195000",
+              "priceCurrency": "INR",
+              "url": "https://www.fostiima.org/fee-structure"
+            },
+            {
+              "@type": "Offer",
+              "name": "PGDM Select Group fee (including registration fee)",
+              "category": "Paid",
+              "price": "1275000",
+              "priceCurrency": "INR",
+              "url": "https://www.fostiima.org/fee-structure"
+            }
+          ],
+          "image": "https://www.fostiima.org/og-image.jpg",
+          "sameAs": "https://www.fostiima.org/programs/pgdm"
+        },
+        faqPage("https://www.fostiima.org/fee-structure", feeStructureData.faqs.items)
       ]
     }
   ],
@@ -944,7 +1209,10 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/placement"
             }
           ]
-        }
+        },
+        // FAQPage built from the FAQ list the page renders
+        // (src/data/placement-page-content.ts, from "FOSTIIMA PLACEMENT CONTENT.docx").
+        faqPage("https://www.fostiima.org/placement", PLACEMENT_FAQS)
       ]
     }
   ],
@@ -1176,7 +1444,10 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/placement/final-placements"
             }
           ]
-        }
+        },
+        // FAQPage built from the FAQ list the page renders
+        // (src/data/final-placements-page-content.ts, from the Final Placements DOCX).
+        faqPage("https://www.fostiima.org/placement/final-placements", FINAL_PLACEMENTS_FAQS)
       ]
     }
   ],

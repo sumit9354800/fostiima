@@ -49,6 +49,12 @@ export default function FinalPlacementContent({
               <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#102a56] sm:text-3xl">
                 {selectedBatch.title}
               </h2>
+
+              {selectedBatch.intro && (
+                <p className="mt-4 max-w-4xl text-sm leading-7 text-slate-600 sm:text-base">
+                  {selectedBatch.intro}
+                </p>
+              )}
             </div>
 
             <div className="grid gap-6 xl:grid-cols-2">
@@ -63,6 +69,7 @@ export default function FinalPlacementContent({
 
             <PlacementHighlights
               batch={selectedBatch.batch}
+              heading={selectedBatch.highlightsHeading}
               content={selectedBatch.highlights}
             />
 

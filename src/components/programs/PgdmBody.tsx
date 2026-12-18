@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import FormButtons from "@/components/programs/FormButtons";
 import {
   BODY_CLASS,
@@ -18,6 +20,7 @@ import {
   PGDM_BUTTONS,
   PGDM_CURRICULUM,
   PGDM_CURRICULUM_HIGHLIGHTS,
+  PGDM_DUAL_SPECIALIZATION,
   PGDM_FAQ_HEADING,
   PGDM_FAQS,
   PGDM_FEES,
@@ -32,14 +35,6 @@ import {
 
 // The /programs/pgdm body, below the hero: every section of the PGDM content
 // copy in the document's order (src/data/pgdm-page-content.ts).
-
-function faqGroups() {
-  const groups = new Map<string, (typeof PGDM_FAQS)[number][]>();
-  for (const faq of PGDM_FAQS) {
-    groups.set(faq.category, [...(groups.get(faq.category) ?? []), faq]);
-  }
-  return [...groups];
-}
 
 export default function PgdmBody() {
   const { eligibility, exams, process, selection } = PGDM_ADMISSION;
@@ -56,7 +51,13 @@ export default function PgdmBody() {
           <div className="mt-16 max-w-4xl">
             <h2 className={H2_CLASS}>{PGDM_OVERVIEW.heading}</h2>
             <Paragraph value={PGDM_OVERVIEW.text} />
-            <Bullets items={PGDM_OVERVIEW.items} />
+          </div>
+
+          <div className="mt-16 max-w-4xl">
+            <h2 className={H2_CLASS}>{PGDM_DUAL_SPECIALIZATION.heading}</h2>
+            <Paragraph value={PGDM_DUAL_SPECIALIZATION.text} />
+            <h3 className={`mt-8 ${H3_CLASS}`}>{PGDM_DUAL_SPECIALIZATION.whyHeading}</h3>
+            <Bullets items={PGDM_DUAL_SPECIALIZATION.items} />
           </div>
 
           <div className="mt-16 max-w-4xl">
@@ -174,6 +175,7 @@ export default function PgdmBody() {
 
           <div className="mt-16 max-w-4xl">
             <h2 className={H2_CLASS}>{PGDM_WHY_CHOOSE.heading}</h2>
+            <Paragraph value={PGDM_WHY_CHOOSE.text} />
             <Bullets items={PGDM_WHY_CHOOSE.items} />
           </div>
         </div>
@@ -182,16 +184,11 @@ export default function PgdmBody() {
       <section id="pgdm-faqs" className="bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <h2 className={H2_CLASS}>{PGDM_FAQ_HEADING}</h2>
-          {faqGroups().map(([category, faqs]) => (
-            <div key={category} className="mt-10">
-              <h3 className={H3_CLASS}>{category}</h3>
-              <div className="mt-5 space-y-3">
-                {faqs.map((faq) => (
-                  <FaqEntry key={faq.id} question={faq.question} answer={faq.answer} level={4} />
-                ))}
-              </div>
-            </div>
-          ))}
+          <div className="mt-8 space-y-3">
+            {PGDM_FAQS.map((faq) => (
+              <FaqEntry key={faq.id} question={faq.question} answer={faq.answer} level={3} />
+            ))}
+          </div>
         </div>
       </section>
 
@@ -199,6 +196,14 @@ export default function PgdmBody() {
         <div className="mx-auto max-w-4xl text-center">
           <h2 className={H2_CLASS}>{PGDM_START.heading}</h2>
           <p className={`mt-5 ${BODY_CLASS}`}>{PGDM_START.text}</p>
+          {/* Same link and style as the program template's "Explore Admissions" button. */}
+          <Link
+            href={PGDM_START.exploreAdmissions.href}
+            className="mt-8 inline-flex items-center bg-[#d61f3c] px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-[#b91934]"
+          >
+            {PGDM_START.exploreAdmissions.label}
+            <span className="ml-2" aria-hidden="true">→</span>
+          </Link>
           <p className={`mt-3 ${BODY_CLASS}`}>
             <Rich value={PGDM_START.contact} />
           </p>

@@ -3,6 +3,15 @@ import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
+import { Bullets, FaqEntry } from "@/components/programs/ContentBlocks";
+import {
+  PROGRAMS_BANNER,
+  PROGRAMS_DUAL_SPECIALIZATION,
+  PROGRAMS_FAQS,
+  PROGRAMS_HOW_TO_CHOOSE,
+  PROGRAMS_INTRO,
+  PROGRAMS_WHY_CHOOSE,
+} from "@/data/programs-page-content";
 import { getHomePrograms, getPrograms, type ProgramKey } from "@/data/programs";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
@@ -44,11 +53,21 @@ export default async function ProgramsPage({
             Programmes
           </p>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">
-            PGDM Programmes &amp; Specialisations
+            {PROGRAMS_BANNER.heading}
           </h1>
           <p className="mt-4 max-w-3xl text-base text-white/80 sm:text-lg">
-            Choose the programme that fits your goals. Each page covers the
-            curriculum, semester structure and specialisation subjects.
+            {PROGRAMS_BANNER.text}
+          </p>
+        </div>
+      </section>
+
+      <section className="px-6 pt-12 sm:px-8 lg:pt-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl font-bold text-[#123b79] sm:text-3xl">
+            {PROGRAMS_INTRO.heading}
+          </h2>
+          <p className="mt-4 max-w-4xl text-base leading-7 text-slate-600">
+            {PROGRAMS_INTRO.text}
           </p>
         </div>
       </section>
@@ -90,6 +109,63 @@ export default async function ProgramsPage({
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="bg-white px-6 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl font-bold text-[#123b79] sm:text-3xl">
+            {PROGRAMS_DUAL_SPECIALIZATION.heading}
+          </h2>
+          <p className="mt-4 max-w-4xl text-base leading-7 text-slate-600">
+            {PROGRAMS_DUAL_SPECIALIZATION.text}
+          </p>
+          <h3 className="mt-8 text-lg font-bold text-[#123b79]">
+            {PROGRAMS_DUAL_SPECIALIZATION.benefitsHeading}
+          </h3>
+          <Bullets items={PROGRAMS_DUAL_SPECIALIZATION.benefits} />
+        </div>
+      </section>
+
+      <section className="px-6 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl font-bold text-[#123b79] sm:text-3xl">
+            {PROGRAMS_HOW_TO_CHOOSE.heading}
+          </h2>
+          <p className="mt-4 max-w-4xl text-base leading-7 text-slate-600">
+            {PROGRAMS_HOW_TO_CHOOSE.text}
+          </p>
+          <Bullets items={PROGRAMS_HOW_TO_CHOOSE.items} />
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl font-bold text-[#123b79] sm:text-3xl">
+            {PROGRAMS_WHY_CHOOSE.heading}
+          </h2>
+          <p className="mt-4 max-w-4xl text-base leading-7 text-slate-600">
+            {PROGRAMS_WHY_CHOOSE.text}
+          </p>
+          <Bullets items={PROGRAMS_WHY_CHOOSE.items} />
+        </div>
+      </section>
+
+      <section className="px-6 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-2xl font-bold text-[#123b79] sm:text-3xl">
+            {PROGRAMS_FAQS.heading}
+          </h2>
+          <div className="mt-8 space-y-3">
+            {PROGRAMS_FAQS.items.map((faq) => (
+              <FaqEntry
+                key={faq.question}
+                question={faq.question}
+                answer={faq.answer}
+                level={3}
+              />
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );

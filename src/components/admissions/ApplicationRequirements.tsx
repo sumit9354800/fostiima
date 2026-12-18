@@ -5,7 +5,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 
-import type { ApplicationRequirement } from "@/data/how-to-apply";
+import { howToApplyData, type ApplicationRequirement } from "@/data/how-to-apply";
 
 type ApplicationRequirementsProps = {
   requirements: ApplicationRequirement[];
@@ -28,11 +28,11 @@ export default function ApplicationRequirements({
           </span>
 
           <h2 className="mt-2 text-2xl font-bold text-[#102a56] sm:text-3xl">
-            Complete Application
+            {howToApplyData.requirementsSection.heading}
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-            A complete application needs to include the following documents.
+            {howToApplyData.requirementsSection.intro}
           </p>
         </div>
 

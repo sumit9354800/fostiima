@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState, type ElementType } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
@@ -14,6 +14,8 @@ export type FaqItem = {
   /** Optional label shown above the answer. */
   category?: string;
 };
+
+const DEFAULT_HEADING = { lead: "Frequently Asked", accent: "Questions" };
 
 const HOMEPAGE_DESCRIPTION =
   "Find quick answers to common questions about academics, admissions, campus life and placements at FOSTIIMA.";
@@ -28,13 +30,21 @@ export default function FAQSection({
   description = HOMEPAGE_DESCRIPTION,
   sectionId,
   numbered = false,
+  heading = DEFAULT_HEADING,
+  questionsAsHeadings = false,
 }: {
   faqs?: readonly FaqItem[];
   description?: string;
   sectionId?: string;
   /** Show 1, 2, 3… in the badge instead of "?". Display only: not in the data or JSON-LD. */
   numbered?: boolean;
+  /** Section H2; `accent` is shown in red. */
+  heading?: { lead: string; accent: string };
+  /** Wrap each question's button in an <h3> (same look). */
+  questionsAsHeadings?: boolean;
 } = {}) {
+  const QuestionWrapper: ElementType = questionsAsHeadings ? "h3" : Fragment;
+
   const [openId, setOpenId] = useState<string | null>(null);
 
   function toggleFAQ(id: string) {
@@ -56,8 +66,8 @@ export default function FAQSection({
           </span>
 
           <h2 className="text-2xl font-bold tracking-tight text-[#102a56] sm:text-3xl lg:text-4xl">
-            Frequently Asked{" "}
-            <span className="text-[#c31e3b]">Questions</span>
+            {heading.lead}{" "}
+            <span className="text-[#c31e3b]">{heading.accent}</span>
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
@@ -78,6 +88,7 @@ export default function FAQSection({
                       : "border-slate-200 shadow-sm hover:border-[#102a56]/20"
                   }`}
                 >
+                  <QuestionWrapper>
                   <button
                     type="button"
                     onClick={() => toggleFAQ(faq.id)}
@@ -87,6 +98,9 @@ export default function FAQSection({
                   >
                     <div className="flex min-w-0 items-center gap-4">
                       <span
+                        // Decorative badge: kept out of the heading's
+                        // accessible name when questions are headings.
+                        aria-hidden={questionsAsHeadings || undefined}
                         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors ${
                           isOpen
                             ? "bg-[#c31e3b] text-white"
@@ -107,6 +121,7 @@ export default function FAQSection({
                       }`}
                     />
                   </button>
+                  </QuestionWrapper>
 
                   <div
                     id={`faq-answer-${faq.id}`}

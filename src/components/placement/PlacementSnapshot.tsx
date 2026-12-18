@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { placementStats } from "@/data/placement";
+import { PLACEMENT_SNAPSHOT_HEADING } from "@/data/placement-page-content";
 
 const statIcons = [
   TrendingUp,
@@ -26,7 +27,7 @@ export default function PlacementSnapshot() {
           </span>
 
           <h2 className="mt-3 text-3xl font-bold text-[#061a3a] sm:text-4xl">
-            Placement at a Glance
+            {PLACEMENT_SNAPSHOT_HEADING}
           </h2>
 
           <div className="mx-auto mt-5 h-1 w-14 bg-[#e5b83f]" />

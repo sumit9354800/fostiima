@@ -25,10 +25,10 @@ export default function LeadershipMessage() {
                 Leadership
               </span>
 
-              <h2 className="mt-3 max-w-3xl text-2xl font-bold leading-tight text-[#061a3a] sm:text-3xl lg:text-4xl">
+              <p className="mt-3 max-w-3xl text-2xl font-bold leading-tight text-[#061a3a] sm:text-3xl lg:text-4xl">
                 Guiding the vision and values that shape future leaders
                 at FOSTIIMA Business School.
-              </h2>
+              </p>
 
               <div className="mt-6 h-px w-16 bg-[#e5b83f]" />
 

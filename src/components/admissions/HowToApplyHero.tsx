@@ -1,6 +1,7 @@
 
 import { ArrowDown, ClipboardCheck } from "lucide-react";
 import { cloudinaryAsset } from "@/lib/cloudinary";
+import { howToApplyData } from "@/data/how-to-apply";
 
 const heroImage = "/banner/how-to-apply-banner.webp";
 
@@ -71,13 +72,13 @@ export default function HowToApplyHero() {
 
           {/* Heading */}
           <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            How to <span className="text-[#c31e3b]">Apply</span>
+            {howToApplyData.hero.lead}{" "}
+            <span className="text-[#c31e3b]">{howToApplyData.hero.accent}</span>
           </h1>
 
           {/* Description */}
           <p className="mt-7 max-w-3xl text-base leading-8 text-[#b8c5d8] sm:text-lg">
-            Everything you need to know about applying to the FOSTIIMA
-            Business School PGDM Program.
+            {howToApplyData.hero.intro}
           </p>
 
           {/* CTA */}

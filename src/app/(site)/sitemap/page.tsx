@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { isRoutePublic } from "@/config/local-only-routes";
 import { SITE_ROUTES } from "@/config/site-routes";
 import { readOrFallback } from "@/lib/content-cache";
 import { getPublishedBlogSitemapEntries } from "@/lib/queries";
@@ -83,7 +84,7 @@ async function getSitemapRoutes(): Promise<string[]> {
   );
 
   if (!posts) {
-    return [...SITE_ROUTES];
+    return SITE_ROUTES.filter(isRoutePublic);
   }
 
   const postPaths = [
@@ -91,7 +92,11 @@ async function getSitemapRoutes(): Promise<string[]> {
       posts.filter((post) => post.slug).map((post) => `/blog/${post.slug}`),
     ),
   ].sort();
-  const routes: string[] = SITE_ROUTES.filter((path) => !isBlogPost(path));
+  // Local-only landing pages are left out in production
+  // (src/config/local-only-routes.ts).
+  const routes: string[] = SITE_ROUTES.filter(
+    (path) => !isBlogPost(path) && isRoutePublic(path),
+  );
   const blogIndex = routes.indexOf("/blog");
 
   // Posts go straight after "/blog", where the fixed entries were.

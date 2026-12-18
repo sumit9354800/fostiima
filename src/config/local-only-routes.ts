@@ -1,0 +1,27 @@
+// Landing pages kept local-only while they are redesigned (December 2026).
+//
+// They render normally under `next dev`. In a production build (`next build`,
+// then `next start`) Next.js always sets process.env.NODE_ENV to "production",
+// so these pages answer 404 (via notFound() in each page) and are left out of
+// /sitemap.xml and the HTML /sitemap page. No environment variable turns them
+// on, so a deployment cannot enable them by accident.
+//
+// To publish one of them, remove its path from this list (and the notFound()
+// guard from its page.tsx).
+export const LOCAL_ONLY_ROUTES = [
+  "/pgdm-colleges-in-delhi-ncr-for-haryana-students",
+  "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
+] as const;
+
+/** True only in local development (`next dev`). */
+export function areLocalOnlyRoutesEnabled(): boolean {
+  return process.env.NODE_ENV === "development";
+}
+
+/** False for a local-only route outside local development; true otherwise. */
+export function isRoutePublic(path: string): boolean {
+  return (
+    areLocalOnlyRoutesEnabled() ||
+    !(LOCAL_ONLY_ROUTES as readonly string[]).includes(path)
+  );
+}

@@ -3,11 +3,13 @@ import { BookOpenCheck, GraduationCap } from "lucide-react";
 type PgdmOverviewProps = {
   title: string;
   paragraphs: string[];
+  programLine: { heading: string; text: string };
 };
 
 export default function PgdmOverview({
   title,
   paragraphs,
+  programLine,
 }: PgdmOverviewProps) {
   return (
     <section className="py-12 sm:py-16">
@@ -40,9 +42,12 @@ export default function PgdmOverview({
             ))}
           </div>
 
-          <div className="mt-7 flex items-center gap-2 border-t border-slate-100 pt-5 text-md font-semibold text-[#102a56]">
-            <BookOpenCheck className="h-4 w-4 text-[#c31e3b]" />
-            Two-year full-time PGDM Program
+          <div className="mt-7 border-t border-slate-100 pt-5">
+            <h3 className="flex items-center gap-2 text-md font-semibold text-[#102a56]">
+              <BookOpenCheck className="h-4 w-4 text-[#c31e3b]" aria-hidden="true" />
+              {programLine.heading}
+            </h3>
+            <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">{programLine.text}</p>
           </div>
         </div>
       </div>

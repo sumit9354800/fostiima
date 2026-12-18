@@ -1,3 +1,5 @@
+import { HOME_BANNER_ALT } from "@/data/home-page-content";
+
 import HeroVideo from "./HeroVideo";
 // Statically imported so next/image can serve it at the viewport's width with
 // a content-hashed (immutable) URL. The file stays in public/ unchanged.
@@ -24,6 +26,7 @@ export default function Hero() {
           and not at all for reduced-motion visitors; see HeroVideo. */}
       <HeroVideo
         poster={heroPoster}
+        posterAlt={HOME_BANNER_ALT}
         sources={[
           { src: HERO_VIDEO_WEBM, type: 'video/webm; codecs="vp9, opus"' },
           {

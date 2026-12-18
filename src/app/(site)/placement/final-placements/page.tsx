@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FinalPlacementContent from "@/components/placement/final-placements/FinalPlacementContent";
+import FinalPlacementsFaqs from "@/components/placement/final-placements/FinalPlacementsFaqs";
 import FinalPlacementsHero from "@/components/placement/final-placements/FinalPlacementsHero";
 import { finalPlacementBatches } from "@/data/placement/final-placements";
 import { getCanonicalUrl, withPageSeo } from "@/lib/seo";
@@ -31,6 +32,8 @@ export default function FinalPlacementsPage() {
       <FinalPlacementsHero />
 
       <FinalPlacementContent batches={finalPlacementBatches} />
+
+      <FinalPlacementsFaqs />
     </main>
   );
 }

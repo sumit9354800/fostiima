@@ -39,9 +39,9 @@ export default function RecognitionSection() {
               Recognition & Affiliations
             </p>
 
-            <h2 className="mt-1 text-xl font-bold text-[#123b79] sm:text-2xl">
+            <p className="mt-1 text-xl font-bold text-[#123b79] sm:text-2xl">
               Recognised & Affiliated
-            </h2>
+            </p>
           </div>
 
           {/* Badges */}

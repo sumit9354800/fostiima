@@ -1,5 +1,13 @@
 // /programs/pgdm body content from "FOSTIIMA PGDM Page_ Content Copy.docx"
-// (December 2026), in the document's wording, headings and order. This is
+// (December 2026), in the document's wording, headings and order, updated from
+// "FOSTIIMA_PGDM_Page_SEO_Content.docx" (14 December 2026). That second
+// document replaces the H1, the hero paragraph, the overview, the curriculum
+// heading and intro, the "Why Choose" section, the FAQs and the closing box,
+// and adds the "PGDM Dual Specialization" section; its wording is copied as
+// written (including its curly apostrophes). Its notes to the developer are
+// not published. Its "AICTE APPROVED" / "2 Year Full-Time Program" labels and
+// "EXPLORE ADMISSIONS" button were already gone from this page, so there is
+// nothing to keep. This is
 // the page's whole body: the earlier template copy (category line, duration,
 // "Build Your Future with PGDM", "Program Curriculum", "Interested in PGDM?")
 // is no longer shown on this page.
@@ -45,21 +53,27 @@ export const PGDM_BUTTONS = {
 
 /** The page's H1 and the paragraph under it (shown in the hero). */
 export const PGDM_HERO = {
-  heading: "PGDM Colleges in Delhi NCR: FOSTIIMA's 2-Year Full-Time PGDM Course",
+  heading: "PGDM Courses in Delhi",
   intro:
-    "Comparing PGDM colleges in Delhi NCR? FOSTIIMA offers a two-year, full-time PGDM course in Delhi at Dwarka Sector 9. AICTE approves it, and the AIU recognises it as equivalent to an MBA. Admissions are open for the 2027–29 batch.",
+    "FOSTIIMA’s AICTE-approved PGDM is a two-year, full-time management program in Delhi that builds business knowledge, analytical skills, leadership ability and industry readiness.",
 };
 
+/** Replaces the earlier overview heading, its paragraph and the six-item "The program covers:" list. */
 export const PGDM_OVERVIEW = {
-  heading: "PGDM Program Overview: FOSTIIMA, a PGDM Institute in Delhi",
-  text: "The PGDM is a two-year, full-time management program. You learn the theory, then use it through cases, simulations and a summer internship. The program covers:",
+  heading: "Build Your Future with PGDM Courses in Delhi",
+  text: "Looking for PGDM courses in Delhi that combine classroom learning with real business exposure? FOSTIIMA Business School’s two-year, full-time PGDM is AICTE approved and built for students who want a career-ready management qualification. Based in Dwarka, New Delhi, the program runs across four semesters and covers core management subjects, digital and analytics skills, and personality development. Through cases, simulations and industry-focused courses, you graduate ready for the corporate world.",
+} as const;
+
+/** New section: shown between the overview and the curriculum. */
+export const PGDM_DUAL_SPECIALIZATION = {
+  heading: "PGDM Dual Specialization at FOSTIIMA",
+  text: "A PGDM dual specialization lets you build depth in two functional areas instead of just one. For example, you can pair Marketing with Finance, or Human Resources with Business Analytics. This gives you a wider skill set and more career options after your PGDM.",
+  whyHeading: "Why choose a dual specialization?",
   items: [
-    "Marketing and sales",
-    "Finance and accounting",
-    "Human capital and organisational behaviour",
-    "Operations and supply chain",
-    "Business analytics and technology",
-    "Strategy and international business",
+    "Apply for a wider range of job roles across industries",
+    "Stand out in interviews with a balanced, cross-functional profile",
+    "Stay flexible as business needs and job trends change",
+    "Build the all-round thinking needed for leadership roles",
   ],
 } as const;
 
@@ -162,9 +176,9 @@ export const PGDM_CURRICULUM: {
   readonly intro: string;
   readonly semesters: readonly { readonly heading: string; readonly groups: readonly CourseGroup[] }[];
 } = {
-  heading: "PGDM Course Details: Curriculum & Subjects Semester-Wise",
+  heading: "PGDM Curriculum: Semester-wise Subjects",
   intro:
-    "The PGDM program has four semesters and 54 courses. Subjects move from management foundations to functional depth, then to strategy and leadership.",
+    "The PGDM curriculum is spread over four semesters. The first two semesters build strong fundamentals in accounting, economics, marketing, HR and statistics. The later semesters focus on strategy, analytics, digital marketing, entrepreneurship and emerging technologies.",
   semesters: [
     {
       heading: "PGDM Semester I: Management Foundations (18 courses)",
@@ -373,112 +387,83 @@ export const PGDM_PLACEMENTS = {
 };
 
 export const PGDM_WHY_CHOOSE = {
-  heading: "Why Choose FOSTIIMA Among PGDM Colleges in Delhi",
+  heading: "Why Choose FOSTIIMA for PGDM Courses in Delhi NCR?",
+  text: "Choosing among PGDM courses in Delhi NCR can be confusing. FOSTIIMA keeps it simple with a practical curriculum, skill-based training and a well-connected campus in Dwarka Sector 9.",
   items: [
-    [{ text: "Founded by IIM-A alumni:", bold: true }, " conceived and managed by the 1973 batch of IIM Ahmedabad."],
-    [{ text: "50+ IIM alumni faculty:", bold: true }, " with 30 to 40 years of experience."],
-    [{ text: "Applied learning:", bold: true }, " Harvard and IIM cases, simulation labs and Bloomberg terminals."],
-    [{ text: "Internship built in:", bold: true }, " a 2-month summer internship."],
-    [{ text: "Placement support:", bold: true }, " 100% placement assistance."],
-    [{ text: "Delhi NCR campus:", bold: true }, " a smart campus in Dwarka Sector 9 with a digital library and partner hostel."],
-  ] satisfies RichText[],
-};
+    "AICTE-approved, two-year full-time PGDM program",
+    "Industry-relevant subjects such as Business Analytics, Tableau and Power BI, Digital Marketing and Advanced Excel",
+    "Aptitude building and soft skills training in every semester",
+    "Case-based learning and business simulation models",
+    "Convenient Delhi location with easy access from across NCR",
+  ],
+} as const;
 
-export const PGDM_FAQ_HEADING = "PGDM Course FAQs";
+export const PGDM_FAQ_HEADING = "Frequently Asked Questions about PGDM Courses in Delhi";
+
+/** RichText as plain text, for the FAQPage JSON-LD (src/config/structured-data.ts). */
+export function plainText(value: RichText | string): string {
+  return typeof value === "string"
+    ? value
+    : value.map((part) => (typeof part === "string" ? part : part.text)).join("");
+}
 
 /**
- * "PGDM Course FAQs". `category` is the document's H3 group heading; the
- * questions are its H4s. Groups are shown in the order they first appear.
+ * The document's six FAQs (H3 question, paragraph answer), in its order. The
+ * page's FAQPage JSON-LD is built from this list.
  */
 export const PGDM_FAQS: readonly {
   readonly id: string;
-  readonly category: string;
   readonly question: string;
-  readonly answer: string;
+  readonly answer: RichText | string;
 }[] = [
   {
-    id: "pgdm-what-is-pgdm",
-    category: "About the PGDM Program",
-    question: "What is PGDM?",
-    answer: "PGDM stands for Post Graduate Diploma in Management. It is a 2-year, full-time management program awarded by an autonomous AICTE-approved institute, covering marketing, finance, HR, operations and analytics.",
+    id: "pgdm-aicte-approved",
+    question: "Is the PGDM at FOSTIIMA AICTE approved?",
+    answer: "Yes. FOSTIIMA’s PGDM is an AICTE-approved program.",
   },
   {
     id: "pgdm-duration",
-    category: "About the PGDM Program",
-    question: "What is the duration of the PGDM program at FOSTIIMA?",
-    answer: "The PGDM at FOSTIIMA is a 2-year full-time program delivered across four semesters.",
+    question: "What is the duration of the PGDM program?",
+    answer: "The PGDM is a two-year, full-time program divided into four semesters.",
   },
   {
-    id: "pgdm-equal-to-mba",
-    category: "PGDM vs MBA",
-    question: "Is PGDM equal to MBA?",
-    answer: "FOSTIIMA's PGDM is recognised by the AIU as equivalent to an MBA from premier Indian universities. The institute awards a diploma, and a university awards a degree.",
+    id: "pgdm-dual-specialization",
+    question: "What is a PGDM dual specialization?",
+    answer:
+      "It means studying two specializations together, such as Marketing and Finance, so you gain strength in two areas and have more career choices.",
   },
   {
-    id: "pgdm-government-jobs-abroad",
-    category: "PGDM vs MBA",
-    question: "Is PGDM valid for government jobs and abroad?",
-    answer: "Many recruiters and universities accept an AIU equivalence certificate, but rules differ. Check the job notice or the university's admission rules before you apply.",
-  },
-  {
-    id: "pgdm-eligibility-criteria",
-    category: "Eligibility and Admission",
-    question: "What is the eligibility for PGDM?",
-    answer: "You need a Bachelor's degree in any discipline recognised by the UGC, with at least 50% marks or an equivalent CGPA. Final-year students and those awaiting results can also apply.",
-  },
-  {
-    id: "pgdm-accepted-exams",
-    category: "Eligibility and Admission",
-    question: "Which entrance exams are accepted for PGDM at FOSTIIMA?",
-    answer: "FOSTIIMA considers CAT, XAT and CMAT scores. The expected cut-offs are 70 percentile for CAT and XAT and 85 percentile for CMAT.",
-  },
-  {
-    id: "pgdm-after-btech-bcom-ba",
-    category: "Eligibility and Admission",
-    question: "Can I do PGDM after BTech, BCom or BA?",
-    answer: "Yes. Graduates from any discipline can apply. The first-year subjects cover accounting, statistics and economics from the basics.",
-  },
-  {
-    id: "pgdm-selection",
-    category: "Eligibility and Admission",
-    question: "How are PGDM candidates selected?",
-    answer: "The institute shortlists eligible applicants, then calculates a weighted score from academics, entrance exam score, writing ability, group discussion and interview. Two or more years of relevant experience receive special consideration.",
-  },
-  {
-    id: "pgdm-fee-delhi",
-    category: "Fees, Loans and Placements",
-    question: "What is the PGDM fee in Delhi at FOSTIIMA?",
-    answer: "The PGDM fee at FOSTIIMA is ₹11,95,000. See the Fee Structure page for the payment schedule.",
-  },
-  {
-    id: "pgdm-average-package",
-    category: "Fees, Loans and Placements",
-    question: "What is the average package after PGDM at FOSTIIMA?",
-    answer: "The average CTC is ₹11.20 lakh, the median is ₹11.60 lakh and the highest package is ₹30 LPA.",
-  },
-  {
-    id: "pgdm-career-opportunities",
-    category: "Fees, Loans and Placements",
-    question: "What are the career opportunities after PGDM at FOSTIIMA?",
-    answer: "PGDM graduates are placed in marketing, finance, HR, analytics and operations roles. Recruiters include Deloitte, KPMG, Colgate-Palmolive, Wipro and Axis Bank.",
-  },
-  {
-    id: "pgdm-scholarships-loans",
-    category: "Fees, Loans and Placements",
-    question: "Does FOSTIIMA provide scholarships and education loans?",
-    answer: "Scholarships are provided to deserving candidates, and all nationalized banks offer education loans to PGDM students. Loans up to ₹4 lakh are processed without collateral.",
+    id: "pgdm-vs-mba",
+    question: "What is the difference between PGDM and MBA?",
+    answer:
+      "An MBA is awarded by a university, while a PGDM is offered by an autonomous institute. PGDM curricula can be updated more often to match industry needs. Both are two-year management programs.",
   },
   {
     id: "pgdm-why-fostiima",
-    category: "Fees, Loans and Placements",
-    question: "Why choose FOSTIIMA for PGDM in Delhi?",
-    answer: "FOSTIIMA was founded by IIM Ahmedabad alumni and offers an AICTE-approved, AIU-recognised PGDM with 50+ IIM alumni faculty, Harvard and IIM case pedagogy, a 2-month internship and 100% placement assistance, on a Dwarka campus.",
+    question: "Why choose FOSTIIMA among PGDM courses in Delhi NCR?",
+    answer:
+      "FOSTIIMA offers an industry-focused curriculum, skill-building courses, and a well-connected campus in Dwarka, New Delhi.",
+  },
+  {
+    id: "pgdm-how-to-apply",
+    question: "How can I apply for the PGDM program?",
+    answer: [
+      "Visit the ",
+      { text: "Admissions page", href: "/how-to-apply" },
+      " or contact the team at ",
+      { text: "admissions@fostiima.org", href: "mailto:admissions@fostiima.org" },
+      " or ",
+      { text: ADMISSIONS_PHONE.display, href: ADMISSIONS_PHONE.href },
+      " for eligibility and the application process.",
+    ] satisfies RichText,
   },
 ];
 
 export const PGDM_START = {
-  heading: "Start Your PGDM Journey at FOSTIIMA",
-  text: "Ready to apply to a PGDM in Delhi? Apply online, request a call back from our admissions team or download the brochure.",
+  heading: "Interested in PGDM Courses in Delhi NCR?",
+  text: "Explore the admission process for FOSTIIMA’s PGDM and take the next step toward your management career.",
+  /** The document: "Keep the “EXPLORE ADMISSIONS” button as it is" (the program template's link). */
+  exploreAdmissions: { label: "Explore Admissions", href: "/how-to-apply" },
   contact: [
     "Call ",
     { text: ADMISSIONS_PHONE.display, href: ADMISSIONS_PHONE.href },

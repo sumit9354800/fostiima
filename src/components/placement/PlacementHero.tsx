@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { BriefcaseBusiness } from "lucide-react";
 import { cloudinaryAsset } from "@/lib/cloudinary";
+import { PLACEMENT_HERO } from "@/data/placement-page-content";
 
 // "/banner/placement-banner.webp" never existed (404, GSC November 2026).
 // Empty until the client supplies a banner; the section's fallback is shown.
@@ -81,17 +82,15 @@ export default function PlacementHero() {
 
           {/* Heading */}
           <h1 className="mt-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-            Placement
+            {PLACEMENT_HERO.h1.lead}{" "}
             <span className="block text-[#c31e3b]">
-              Opportunities
+              {PLACEMENT_HERO.h1.accent}
             </span>
           </h1>
 
           {/* Description */}
           <p className="mt-6 max-w-2xl text-base leading-8 text-[#b8c5d8] sm:text-lg">
-            FOSTIIMA Business School provides students with opportunities to
-            connect with industry through corporate linkages, industry
-            interaction and placement support.
+            {PLACEMENT_HERO.text}
           </p>
         </div>
       </div>

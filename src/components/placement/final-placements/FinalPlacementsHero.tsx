@@ -1,5 +1,10 @@
 import { BriefcaseBusiness, TrendingUp } from "lucide-react";
 
+import { FINAL_PLACEMENTS_HERO } from "@/data/final-placements-page-content";
+
+// The H1 keeps the red "Placements" of the original design.
+const [h1Before, h1After] = FINAL_PLACEMENTS_HERO.h1.split(FINAL_PLACEMENTS_HERO.accent);
+
 export default function FinalPlacementsHero() {
   return (
     <section className="relative overflow-hidden bg-[#061a3a]">
@@ -48,13 +53,12 @@ export default function FinalPlacementsHero() {
 
           {/* Heading */}
           <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Final <span className="text-[#c31e3b]">Placements</span>
+            {h1Before}<span className="text-[#c31e3b]">{FINAL_PLACEMENTS_HERO.accent}</span>{h1After}
           </h1>
 
           {/* Description */}
           <p className="mt-7 max-w-3xl text-base leading-8 text-[#b8c5d8] sm:text-lg">
-            Explore placement highlights and the professional journeys of
-            FOSTIIMA students across different batches.
+            {FINAL_PLACEMENTS_HERO.text}
           </p>
 
           {/* Batch Information */}

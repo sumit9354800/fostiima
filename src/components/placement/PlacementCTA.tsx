@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { PLACEMENT_CTA_HEADING } from "@/data/placement-page-content";
+
 export default function PlacementCTA() {
   return (
     <section className="bg-[#f8fafc] py-16 sm:py-20">
@@ -21,7 +23,7 @@ export default function PlacementCTA() {
             </span>
 
             <h2 className="mt-4 text-3xl font-bold text-[#061a3a] sm:text-4xl">
-              Build Your Management Career
+              {PLACEMENT_CTA_HEADING}
             </h2>
 
             <div className="mx-auto mt-5 h-1 w-14 bg-[#e5b83f]" />

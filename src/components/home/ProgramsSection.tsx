@@ -7,7 +7,21 @@ import Link from "next/link";
 
 import { getHomePrograms } from "@/data/programs";
 
-export default function ProgramsSection() {
+const DEFAULT_HEADING = {
+  lead: "Industry-aligned Programs",
+  accent: "Built for Your Future",
+};
+const DEFAULT_SUBLINE =
+  "Designed to build skills, knowledge and leadership for tomorrow's challenges.";
+
+export default function ProgramsSection({
+  heading = DEFAULT_HEADING,
+  subline = DEFAULT_SUBLINE,
+}: {
+  /** Section H2; `accent` is shown in red. */
+  heading?: { lead: string; accent: string };
+  subline?: string;
+} = {}) {
   const carouselRef = useRef<HTMLDivElement>(null);
 
   // Static data — no database request required.
@@ -36,15 +50,14 @@ export default function ProgramsSection() {
           </p>
 
           <h2 className="mt-2 font-serif text-4xl font-bold leading-tight text-[#123b79] sm:text-5xl">
-            Industry-aligned Programs{" "}
+            {heading.lead}{" "}
             <span className="text-[#c31e3b]">
-              Built for Your Future
+              {heading.accent}
             </span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
-            Designed to build skills, knowledge and leadership for
-            tomorrow&apos;s challenges.
+            {subline}
           </p>
         </div>
 

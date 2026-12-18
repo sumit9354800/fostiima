@@ -64,7 +64,7 @@ const socialIcons = {
 function FooterLinkList({ title, links }: FooterLinkListProps) {
   return (
     <div>
-      <h3 className="text-sm font-bold text-white">{title}</h3>
+      <p className="text-sm font-bold text-white">{title}</p>
 
       <div className="mt-5 space-y-2.5">
         {links.map((link) => (

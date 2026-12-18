@@ -2,11 +2,14 @@ import { Quote } from "lucide-react";
 
 type PlacementHighlightsProps = {
   batch: string;
+  /** Replaces the generated "Key Highlights of Placement {batch}" heading. */
+  heading?: string;
   content: string;
 };
 
 export default function PlacementHighlights({
   batch,
+  heading,
   content,
 }: PlacementHighlightsProps) {
   return (
@@ -28,7 +31,7 @@ export default function PlacementHighlights({
             </p>
 
             <h2 className="mt-1 text-xl font-bold text-white sm:text-2xl">
-              Key Highlights of Placement {batch.replace(" - ", "-")}
+              {heading ?? `Key Highlights of Placement ${batch.replace(" - ", "-")}`}
             </h2>
           </div>
         </div>

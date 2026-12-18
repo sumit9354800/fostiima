@@ -18,6 +18,8 @@ type HeroVideoProps = {
   // regular `sources` follow as fallbacks; otherwise only `sources` are used.
   mobileSources?: HeroVideoSource[];
   mobileMediaQuery?: string;
+  /** Alt text for the poster image; without it the poster is decorative. */
+  posterAlt?: string;
 };
 
 // Longest wait for the window "load" event before the video sources are
@@ -48,6 +50,7 @@ export default function HeroVideo({
   sources,
   mobileSources,
   mobileMediaQuery,
+  posterAlt = "",
 }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   // null until the sources are attached (the server HTML has none). The
@@ -175,8 +178,8 @@ export default function HeroVideo({
           straight away; fetchPriority keeps it high-priority as before. */}
       <Image
         src={poster}
-        alt=""
-        aria-hidden="true"
+        alt={posterAlt}
+        aria-hidden={posterAlt ? undefined : true}
         fill
         loading="eager"
         fetchPriority="high"

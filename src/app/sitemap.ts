@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { isRoutePublic } from "@/config/local-only-routes";
 import { readOrFallback } from "@/lib/content-cache";
 import { getPublishedBlogSitemapEntries } from "@/lib/queries";
 
@@ -120,6 +121,8 @@ const ROUTES = [
   "/life-at-fostiima/team-building-camp",
   "/margdarshak",
   "/nirf",
+  "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
+  "/pgdm-colleges-in-delhi-ncr-for-haryana-students",
   "/placement",
   "/placement/companies-visited",
   "/placement/final-placements",
@@ -169,9 +172,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: getPriority(path),
   });
 
-  const staticEntries = ROUTES.filter((path) => !isBlogPost(path)).map(
-    (path) => entry(path, lastModified),
-  );
+  // Local-only landing pages are left out of production sitemaps
+  // (src/config/local-only-routes.ts).
+  const staticEntries = ROUTES.filter(
+    (path) => !isBlogPost(path) && isRoutePublic(path),
+  ).map((path) => entry(path, lastModified));
 
   // Published posts only. If the CMS cannot be read, the previous fixed list
   // is used so the sitemap is never emptier than before.

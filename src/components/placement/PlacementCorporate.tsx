@@ -8,6 +8,10 @@ import {
   placementDomains,
   placementHighlights,
 } from "@/data/placement";
+import {
+  PLACEMENT_CORPORATE_HEADING,
+  PLACEMENT_DOMAINS,
+} from "@/data/placement-page-content";
 
 export default function PlacementCorporate() {
   return (
@@ -26,9 +30,9 @@ export default function PlacementCorporate() {
             </div>
 
             <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
-              Connecting Learning
+              {PLACEMENT_CORPORATE_HEADING.lead}{" "}
               <span className="block text-[#c31e3b]">
-                With Industry
+                {PLACEMENT_CORPORATE_HEADING.accent}
               </span>
             </h2>
 
@@ -69,19 +73,16 @@ export default function PlacementCorporate() {
             </div>
 
             <h2 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
-              Diverse
+              {PLACEMENT_DOMAINS.heading.lead}{" "}
               <span className="block text-[#c31e3b]">
-                Functional Areas
+                {PLACEMENT_DOMAINS.heading.accent}
               </span>
             </h2>
 
             <div className="mt-5 h-1 w-14 bg-[#e5b83f]" />
 
             <p className="mt-6 text-sm leading-7 text-[#b8c5d8] sm:text-base">
-              The placement-related information across
-              FOSTIIMA covers multiple business functions,
-              reflecting the breadth of opportunities available
-              across different domains.
+              {PLACEMENT_DOMAINS.text}
             </p>
 
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">

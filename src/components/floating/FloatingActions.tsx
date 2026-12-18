@@ -457,7 +457,7 @@ function PopupShell({ title, containerId, open, onClose }: PopupShellProps) {
             border-slate-200 bg-[#123b79] px-5 py-4
           "
         >
-          <h2 className="text-base font-bold text-white sm:text-lg">{title}</h2>
+          <p className="text-base font-bold text-white sm:text-lg">{title}</p>
 
           <button
             type="button"

@@ -6,6 +6,12 @@ import RecognitionSection from "@/components/home/RecognitionSection";
 import RecruitersSection from "@/components/home/RecruitersSection";
 import StatsBar, { StatsBarPlaceholder } from "@/components/home/StatsBar";
 import ProgramsSection from "@/components/home/ProgramsSection";
+import WhyChooseSection from "@/components/home/WhyChooseSection";
+import {
+  HOME_FAQ_HEADING,
+  HOME_PROGRAMS_HEADING,
+  HOME_PROGRAMS_SUBLINE,
+} from "@/data/home-page-content";
 import StudentAchievementsSection from "@/components/common/StudentAchievementsSection";
 import ConclaveSection from "@/components/conclave/ConclaveSection";
 import AwardsSection from "@/components/home/AwardsSection";
@@ -103,7 +109,12 @@ async function HomeSections() {
 
       <CampusHighlights />
 
-      <ProgramsSection />
+      <ProgramsSection
+        heading={HOME_PROGRAMS_HEADING}
+        subline={HOME_PROGRAMS_SUBLINE}
+      />
+
+      <WhyChooseSection />
 
       <StudentAchievementsSection />
 
@@ -123,7 +134,7 @@ async function HomeSections() {
 
       <PlacementGallery />
 
-      <FAQSection />
+      <FAQSection heading={HOME_FAQ_HEADING} questionsAsHeadings />
     </>
   );
 }

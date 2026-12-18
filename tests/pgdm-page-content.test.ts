@@ -14,6 +14,7 @@ import * as pgdm from "../src/data/pgdm-page-content";
 import * as marketing from "../src/data/pgdm-marketing-page-content";
 import { getProgramBySlug } from "../src/data/programs";
 import { accreditations } from "../src/data/awards-accreditation";
+import { PAGE_STRUCTURED_DATA } from "../src/config/structured-data";
 
 const sorted = (values: readonly string[]) => [...values].sort();
 // "Digital Marketing-I" and "Digital Marketing - I" are the same course.
@@ -101,14 +102,38 @@ describe("PGDM page", () => {
     for (const button of rows.flat()) assert.equal(button.form, formFor[button.label], button.label);
   });
 
-  test("13 FAQs in the document's four groups, with unique ids", () => {
+  test("six FAQs from the SEO document, with unique ids, mirrored once in the FAQPage JSON-LD", () => {
     const ids = pgdm.PGDM_FAQS.map((faq) => faq.id);
+    assert.equal(ids.length, 6);
     assert.equal(new Set(ids).size, ids.length);
-    assert.equal(ids.length, 13);
+    const faqPages = (PAGE_STRUCTURED_DATA["/programs/pgdm"] ?? []).filter((node) => node["@type"] === "FAQPage") as {
+      mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+    }[];
+    assert.equal(faqPages.length, 1);
     assert.deepEqual(
-      [...new Set(pgdm.PGDM_FAQS.map((faq) => faq.category))],
-      ["About the PGDM Program", "PGDM vs MBA", "Eligibility and Admission", "Fees, Loans and Placements"],
+      faqPages[0].mainEntity.map((entity) => [entity.name, entity.acceptedAnswer.text]),
+      pgdm.PGDM_FAQS.map((faq) => [faq.question, pgdm.plainText(faq.answer)]),
     );
+  });
+
+  test("SEO document text replaces the earlier headings", () => {
+    assert.equal(pgdm.PGDM_HERO.heading, "PGDM Courses in Delhi");
+    assert.equal(pgdm.PGDM_OVERVIEW.heading, "Build Your Future with PGDM Courses in Delhi");
+    assert.equal(pgdm.PGDM_DUAL_SPECIALIZATION.heading, "PGDM Dual Specialization at FOSTIIMA");
+    assert.equal(pgdm.PGDM_CURRICULUM.heading, "PGDM Curriculum: Semester-wise Subjects");
+    assert.equal(pgdm.PGDM_WHY_CHOOSE.heading, "Why Choose FOSTIIMA for PGDM Courses in Delhi NCR?");
+    assert.equal(pgdm.PGDM_FAQ_HEADING, "Frequently Asked Questions about PGDM Courses in Delhi");
+    assert.equal(pgdm.PGDM_START.heading, "Interested in PGDM Courses in Delhi NCR?");
+    assert.deepEqual(pgdm.PGDM_START.exploreAdmissions, { label: "Explore Admissions", href: "/how-to-apply" });
+    // The hero keeps "AICTE APPROVED" and "2 Year Full-Time Program" from the program data.
+    assert.equal(getProgramBySlug("pgdm")?.category, "AICTE Approved");
+    assert.equal(getProgramBySlug("pgdm")?.duration, "2 Year Full-Time Program");
+    const serialized = JSON.stringify(pgdm);
+    for (const replaced of ["PGDM Colleges in Delhi NCR: FOSTIIMA", "PGDM Program Overview:", "PGDM Course FAQs", "Start Your PGDM Journey"]) {
+      assert.ok(!serialized.includes(replaced), replaced);
+    }
+    // Developer notes from the document are not published.
+    assert.doesNotMatch(serialized, /paste this|ADD NEW SECTION|CURRENT TEXT|grey box|Green box/i);
   });
 });
 

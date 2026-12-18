@@ -150,9 +150,9 @@ export default async function AboutSection() {
                       </div>
 
                       <div>
-                        <h3 className="text-[15px] font-bold leading-5 text-[#123b79]">
+                        <p className="text-[15px] font-bold leading-5 text-[#123b79]">
                           {item.title}
-                        </h3>
+                        </p>
 
                         <p className="mt-1.5 text-[12px] leading-5 text-slate-500">
                           {item.description}

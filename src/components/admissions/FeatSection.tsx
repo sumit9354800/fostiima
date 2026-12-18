@@ -43,16 +43,16 @@ export default function FeatSection({
           <div className="mt-7 grid gap-3 border-t border-slate-100 pt-6 sm:grid-cols-2">
             <div className="flex items-center gap-3 rounded-xl bg-[#f8faff] p-4">
               <BrainCircuit className="h-5 w-5 text-[#c31e3b]" />
-              <span className="text-sm font-semibold text-[#102a56]">
+              <h3 className="text-sm font-semibold text-[#102a56]">
                 Written Aptitude Test
-              </span>
+              </h3>
             </div>
 
             <div className="flex items-center gap-3 rounded-xl bg-[#f8faff] p-4">
               <UsersRound className="h-5 w-5 text-[#c31e3b]" />
-              <span className="text-sm font-semibold text-[#102a56]">
+              <h3 className="text-sm font-semibold text-[#102a56]">
                 Group Discussion & Personal Interview
-              </span>
+              </h3>
             </div>
           </div>
         </div>

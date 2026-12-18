@@ -5,6 +5,7 @@ import AdmissionProcess from "@/components/admissions/AdmissionProcess";
 import ApplicationRequirements from "@/components/admissions/ApplicationRequirements";
 import ApplicationSubmission from "@/components/admissions/ApplicationSubmission";
 import FeatSection from "@/components/admissions/FeatSection";
+import HowToApplyFaqs from "@/components/admissions/HowToApplyFaqs";
 import HowToApplyHero from "@/components/admissions/HowToApplyHero";
 import PgdmOverview from "@/components/admissions/PgdmOverview";
 import WorkExperience from "@/components/admissions/WorkExperience";
@@ -43,6 +44,7 @@ export default function HowToApplyPage() {
     admissionProcess,
     workExperience,
     feat,
+    faqs,
   } = howToApplyData;
 
   return (
@@ -63,6 +65,7 @@ export default function HowToApplyPage() {
       <PgdmOverview
         title={pgdm.title}
         paragraphs={pgdm.paragraphs}
+        programLine={pgdm.programLine}
       />
 
       <AdmissionProcess
@@ -81,6 +84,8 @@ export default function HowToApplyPage() {
         title={feat.title}
         paragraphs={feat.paragraphs}
       />
+
+      <HowToApplyFaqs faqs={faqs} />
     </main>
   );
 }

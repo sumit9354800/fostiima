@@ -61,25 +61,26 @@ export const placementPages = {
 export const placementAdvantages = [
   {
     number: "01",
-    title: "Corporate Linkages",
+    // Card titles from "FOSTIIMA PLACEMENT CONTENT.docx"; the card texts are unchanged.
+    title: "Corporate Links via IIT-IIM Alumni",
     description:
       "FOSTIIMA has a wide Pan IIT-IIM alumni network, with alumni holding leadership positions across industries.",
   },
   {
     number: "02",
-    title: "Industry Interaction",
+    title: "Learn from Cross-Functional Industry Experts",
     description:
       "Students get opportunities to interact with industry veterans with cross-functional and cross-industry experience.",
   },
   {
     number: "03",
-    title: "Placement Support",
+    title: "IIMA Alumni-Led Placement Cell",
     description:
       "The placement cell supports students through industry interactions and campus placement opportunities.",
   },
   {
     number: "04",
-    title: "Experiential Learning",
+    title: "Classroom Theory Meets Business Practice",
     description:
       "FOSTIIMA combines management theory with practical and experiential learning to connect classroom learning with business situations.",
   },

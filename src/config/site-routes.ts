@@ -107,6 +107,8 @@ export const SITE_ROUTES = [
   "/life-at-fostiima/team-building-camp",
   "/margdarshak",
   "/nirf",
+  "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
+  "/pgdm-colleges-in-delhi-ncr-for-haryana-students",
   "/placement",
   "/placement/companies-visited",
   "/placement/final-placements",
