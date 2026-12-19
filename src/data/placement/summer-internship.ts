@@ -1,3 +1,5 @@
+import { SIP_2024_2026_HIGHLIGHTS, SIP_2024_2026_INTRO } from "@/data/placement/summer-internship-page-content";
+
 export type InternshipProfile = {
   id: string;
   specialization: string;
@@ -10,6 +12,8 @@ export type InternshipBatch = {
   title: string;
   profiles: InternshipProfile[];
   highlights: string;
+  /** Optional paragraph under the batch heading, above the table and chart. */
+  intro?: string;
 };
 
 export const summerInternshipBatches: InternshipBatch[] = [
@@ -45,7 +49,9 @@ export const summerInternshipBatches: InternshipBatch[] = [
       },
     ],
     highlights:
-      "At FOSTIIMA, the batch of 2024-26 got excellent exposure in terms of the summer internship. They were placed in various domains in the industry like Consulting, human resources, logistics operations, manufacturing, and so on. Altogether it was a great experience for them.",
+      SIP_2024_2026_HIGHLIGHTS,
+    // DOCX 3B (Summer Internship Page – SEO Content & Replacement Guide.docx).
+    intro: SIP_2024_2026_INTRO,
   },
 
   {

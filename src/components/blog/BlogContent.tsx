@@ -18,6 +18,10 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#039;");
 }
 
+// List items that hold saved inline HTML: a complete <a>, <br>, <strong>, <b>,
+// <em>, <i> or <u> tag. Text such as "<b-tag>" is not a tag and stays plain text.
+const LIST_ITEM_HTML = /<\/?(?:a|br|strong|b|em|i|u)(?:\s[^>]*)?\/?>/i;
+
 /**
  * Sanitize saved paragraph HTML.
  *
@@ -181,14 +185,28 @@ export default function BlogContent({
                 key={index}
                 className="mb-6 mt-3 list-disc space-y-2 pl-6 text-base leading-7 text-[#30415f] sm:leading-8"
               >
-                {block.items.map((item, itemIndex) => (
-                  <li
-                    key={itemIndex}
-                    className="pl-1 [overflow-wrap:anywhere]"
-                  >
-                    {item}
-                  </li>
-                ))}
+                {block.items.map((item, itemIndex) =>
+                  // An item that contains a supported inline tag (for
+                  // example a link) goes through the same sanitizer as
+                  // paragraphs. Every other item renders as plain text,
+                  // exactly as before.
+                  LIST_ITEM_HTML.test(item) ? (
+                    <li
+                      key={itemIndex}
+                      className="pl-1 [overflow-wrap:anywhere]"
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeParagraphHtml(item),
+                      }}
+                    />
+                  ) : (
+                    <li
+                      key={itemIndex}
+                      className="pl-1 [overflow-wrap:anywhere]"
+                    >
+                      {item}
+                    </li>
+                  ),
+                )}
               </ul>
             );
 

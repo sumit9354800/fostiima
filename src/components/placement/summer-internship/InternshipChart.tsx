@@ -77,9 +77,10 @@ export default function InternshipChart({ profiles }: InternshipChartProps) {
           Visual Representation
         </p>
 
-        <h2 className="mt-1 text-xl font-bold text-[#102a56]">
+        {/* H3 per the DOCX (section 3C); same text and look. */}
+        <h3 className="mt-1 text-xl font-bold text-[#102a56]">
           Summer Internship Profile Distribution
-        </h2>
+        </h3>
 
         {total !== 100 && (
           <p className="mt-2 text-md leading-5 text-slate-500">

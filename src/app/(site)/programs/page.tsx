@@ -28,6 +28,14 @@ const pageMetadata: Metadata = buildPageMetadata({
   path: "/programs",
 });
 
+// Intro paragraph: the words "View Programme" link to this page (/programs),
+// like the card CTAs. The quotation marks stay outside the link; the text is
+// unchanged (src/data/programs-page-content.ts). Same style as the page's
+// other in-text links (src/components/programs/ContentBlocks.tsx).
+const INTRO_LINK_TEXT = "View Programme";
+const [introBefore, ...introRest] = PROGRAMS_INTRO.text.split(INTRO_LINK_TEXT);
+const introAfter = introRest.join(INTRO_LINK_TEXT);
+
 export default async function ProgramsPage({
   searchParams,
 }: ProgramsPageProps) {
@@ -67,7 +75,14 @@ export default async function ProgramsPage({
             {PROGRAMS_INTRO.heading}
           </h2>
           <p className="mt-4 max-w-4xl text-base leading-7 text-slate-600">
-            {PROGRAMS_INTRO.text}
+            {introBefore}
+            <Link
+              href="/programs"
+              className="font-semibold text-[#d61f3c] underline-offset-4 hover:underline"
+            >
+              {INTRO_LINK_TEXT}
+            </Link>
+            {introAfter}
           </p>
         </div>
       </section>
@@ -76,36 +91,48 @@ export default async function ProgramsPage({
         <ul className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {programs.map((program) => (
             <li key={program.slug}>
-              <Link
-                href={`/programs/${program.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_25px_rgba(18,59,121,0.06)] transition hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(18,59,121,0.12)]"
-              >
-                <div className="relative aspect-[1.65/1] overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- same markup as the homepage programme cards */}
-                  <img
-                    src={program.imageUrl}
-                    alt={program.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
+              {/* Card look and hover as before. Image, title, duration and
+                  description link to the programme page; the "View programme"
+                  CTA is its own link to this page (/programs), as requested.
+                  Links cannot be nested, so the two are siblings. */}
+              <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_25px_rgba(18,59,121,0.06)] transition hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(18,59,121,0.12)]">
+                <Link
+                  href={`/programs/${program.slug}`}
+                  className="flex flex-1 flex-col"
+                >
+                  <div className="relative aspect-[1.65/1] overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- same markup as the homepage programme cards */}
+                    <img
+                      src={program.imageUrl}
+                      alt={program.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
 
-                <div className="flex flex-1 flex-col p-5">
-                  <h2 className="text-lg font-bold text-[#123b79]">
-                    {program.title}
-                  </h2>
-                  <p className="mt-1 text-sm font-medium text-slate-500">
-                    {program.duration}
-                  </p>
-                  <p className="mt-3 flex-1 text-sm text-slate-600">
-                    {program.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center text-xs font-bold uppercase tracking-[0.12em] text-[#c31e3b]">
+                  <div className="flex flex-1 flex-col px-5 pt-5">
+                    <h2 className="text-lg font-bold text-[#123b79]">
+                      {program.title}
+                    </h2>
+                    <p className="mt-1 text-sm font-medium text-slate-500">
+                      {program.duration}
+                    </p>
+                    <p className="mt-3 flex-1 text-sm text-slate-600">
+                      {program.description}
+                    </p>
+                  </div>
+                </Link>
+
+                <div className="flex flex-col px-5 pb-5">
+                  <Link
+                    href="/programs"
+                    className="mt-4 inline-flex items-center text-xs font-bold uppercase tracking-[0.12em] text-[#c31e3b]"
+                  >
                     View programme
                     <ArrowRight size={14} className="ml-1.5" aria-hidden="true" />
-                  </span>
+                  </Link>
                 </div>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>

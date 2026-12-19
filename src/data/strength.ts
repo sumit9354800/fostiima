@@ -8,6 +8,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { STRENGTH_HEADINGS } from "@/data/strength-page-content";
+
 export type StrengthSection = {
   id: string;
   eyebrow: string;
@@ -39,7 +41,8 @@ export const strengthData: StrengthData = {
     {
       id: "faculty",
       eyebrow: "Faculty",
-      title: "Industry Experience Meets Experiential Learning",
+      // DOCX 3A (FOSTIIMA Strength Page – SEO Content & Replacement Guide).
+      title: STRENGTH_HEADINGS.faculty,
       icon: GraduationCap,
       content: [
         "Almost the entire core, adjunct and guest faculty at FOSTIIMA are IIM graduates. They have spent several years in the corporate world holding diverse portfolios and responsibilities.",
@@ -51,7 +54,8 @@ export const strengthData: StrengthData = {
     {
       id: "curriculum",
       eyebrow: "Curriculum",
-      title: "Contemporary Curriculum Built for Industry",
+      // DOCX 4A.
+      title: STRENGTH_HEADINGS.curriculum,
       icon: BookOpen,
       content: [
         "Management education at FOSTIIMA focuses on learning key business concepts while simultaneously developing analytical skills of students.",
@@ -64,7 +68,8 @@ export const strengthData: StrengthData = {
     {
       id: "corporate-linkages",
       eyebrow: "Corporate Linkages",
-      title: "Strong Connections With the Corporate World",
+      // DOCX 5A.
+      title: STRENGTH_HEADINGS.corporateLinkages,
       icon: Network,
       content: [
         "FOSTIIMA maintains close contacts with Corporates through its wide network of pan IIT-IIM Alumni, who occupy leadership positions in prominent Indian and transnational corporations.",

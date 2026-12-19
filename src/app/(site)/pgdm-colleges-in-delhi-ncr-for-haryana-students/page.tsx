@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import HaryanaAccommodation from "@/components/haryana/HaryanaAccommodation";
 import HaryanaAdmission from "@/components/haryana/HaryanaAdmission";
 import HaryanaApply from "@/components/haryana/HaryanaApply";
 import HaryanaApprovals from "@/components/haryana/HaryanaApprovals";
@@ -11,6 +10,7 @@ import HaryanaFees from "@/components/haryana/HaryanaFees";
 import HaryanaHero from "@/components/haryana/HaryanaHero";
 import HaryanaPlacements from "@/components/haryana/HaryanaPlacements";
 import HaryanaProgramme from "@/components/haryana/HaryanaProgramme";
+import HaryanaStateLinks from "@/components/haryana/HaryanaStateLinks";
 import HaryanaTravel from "@/components/haryana/HaryanaTravel";
 import HaryanaWhyDelhiNcr from "@/components/haryana/HaryanaWhyDelhiNcr";
 import JsonLd from "@/components/seo/JsonLd";
@@ -19,9 +19,13 @@ import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { HARYANA_PATH, HARYANA_SEO } from "@/data/haryana-landing-content";
 import { buildPageMetadata } from "@/lib/seo";
 
-// Haryana location landing page, in the /fostiima-strength design. Content is
-// from "Best PGDM College in Delhi NCR for Haryana Students.docx", in the
-// document's order (src/data/haryana-landing-content.ts). The site
+// Haryana location landing page. Content is from "Best PGDM College in Delhi
+// NCR for Haryana Students.docx" (src/data/haryana-landing-content.ts); the
+// design follows "Haryana page.pdf". Sections are in the document's order
+// except travel and accommodation, which follow the Why and Compare sections
+// as in the design (HaryanaTravel renders HaryanaAccommodation as its navy
+// strip). Compare stays before them so its closing line ("Below are answers
+// to each of these questions…") still holds. The site
 // layout already wraps every page in <main>, so the sections are returned in
 // a fragment. Forms are the site's existing popups (openSiteForm); the
 // floating actions, header, footer, WhatsApp and chatbot come from the layout.
@@ -53,15 +57,15 @@ export default function HaryanaPgdmPage() {
       <HaryanaHero />
       <HaryanaWhyDelhiNcr />
       <HaryanaCompare />
+      <HaryanaTravel />
       <HaryanaProgramme />
       <HaryanaApprovals />
       <HaryanaAdmission />
       <HaryanaFees />
       <HaryanaPlacements />
-      <HaryanaTravel />
-      <HaryanaAccommodation />
       <HaryanaFaq />
       <HaryanaApply />
+      <HaryanaStateLinks />
     </>
   );
 }

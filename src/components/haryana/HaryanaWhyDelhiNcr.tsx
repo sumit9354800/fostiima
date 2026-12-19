@@ -1,15 +1,17 @@
 import { Briefcase, Home, Route, Wallet } from "lucide-react";
 
-import { BODY_TEXT, CARD, CardCircle, CardNumber, SECTION_WHITE, SectionHeading } from "@/components/haryana/HaryanaUi";
+import { BODY_TEXT, CARD, CardCircle, CardNumber, SectionHeading } from "@/components/haryana/HaryanaUi";
+import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, HARYANA_WHY, splitLead } from "@/data/haryana-landing-content";
 
 const ICONS = [Home, Briefcase, Route, Wallet];
 
-// Layout of the reference page's "The FOSTIIMA Difference" section: heading
-// beside the intro, then four numbered icon cards (one per DOCX bullet).
+// Already the layout of the design reference's "Why Haryana students choose
+// us" section (Haryana page.pdf, page 1): heading beside the intro, then four
+// icon cards in a row on desktop (one per DOCX bullet).
 export default function HaryanaWhyDelhiNcr() {
   return (
-    <section id="why-delhi-ncr" className={`${SECTION_WHITE} scroll-mt-24`}>
+    <section id="why-delhi-ncr" className={`${HY_WHITE} scroll-mt-24`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#123b79]/5 blur-3xl"

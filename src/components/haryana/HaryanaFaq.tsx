@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { SectionHeading } from "@/components/haryana/HaryanaUi";
+import { HY_TINT } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, HARYANA_FAQ_HEADING, HARYANA_FAQS } from "@/data/haryana-landing-content";
 
 // The accordion from the shared FAQSection (src/components/home/FAQSection.tsx),
@@ -11,16 +12,15 @@ import { EYEBROWS, HARYANA_FAQ_HEADING, HARYANA_FAQS } from "@/data/haryana-land
 // description are fixed, so it is not changed for this page. The page's
 // FAQPage JSON-LD is built from the same HARYANA_FAQS list
 // (src/config/structured-data.ts), and every answer is in the server HTML.
+// Layout after the design reference (Haryana page.pdf, page 3): eyebrow and
+// heading on the left, the accordion on the right.
 export default function HaryanaFaq() {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <section id="haryana-faqs" className="relative scroll-mt-24 overflow-hidden bg-[#f5f8fc] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#dbeafe]/50 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-[#fee2e2]/50 blur-3xl" />
-
-      <div className="relative mx-auto max-w-5xl">
-        <div className="mb-10 max-w-3xl">
+    <section id="haryana-faqs" className={`${HY_TINT} scroll-mt-24`}>
+      <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow={EYEBROWS.faq} lead={HARYANA_FAQ_HEADING} />
         </div>
 
@@ -74,7 +74,7 @@ export default function HaryanaFaq() {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="border-t border-slate-100 px-5 pb-5 pt-4 pl-[76px] sm:px-6 sm:pl-[76px]">
+                    <div className="border-t border-slate-100 px-5 pb-5 pt-4 sm:px-6 sm:pl-[76px]">
                       <p className="text-sm leading-7 text-slate-600">{faq.answer}</p>
                     </div>
                   </div>

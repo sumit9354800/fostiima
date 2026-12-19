@@ -1,5 +1,13 @@
 import { Award } from "lucide-react";
 
+import { AWARDS_HERO } from "@/data/awards-accreditation-page-content";
+
+// H1 and paragraph from the DOCX (src/data/awards-accreditation-page-content.ts).
+// "& Accreditations" keeps its red colour, as in the previous heading.
+const ACCENT_AT = AWARDS_HERO.h1.indexOf(AWARDS_HERO.h1Accent);
+const H1_BEFORE = AWARDS_HERO.h1.slice(0, ACCENT_AT);
+const H1_AFTER = AWARDS_HERO.h1.slice(ACCENT_AT + AWARDS_HERO.h1Accent.length);
+
 export default function AwardsAccreditationHero() {
   return (
     <section className="relative overflow-hidden bg-[#061a3a]">
@@ -29,16 +37,13 @@ export default function AwardsAccreditationHero() {
           <div className="mt-5 h-px w-14 bg-[#c31e3b]" />
 
           <h1 className="mt-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-            Awards
-            <span className="text-[#c31e3b]">
-              {" "}
-              &amp; Accreditations
-            </span>
+            {H1_BEFORE}
+            <span className="text-[#c31e3b]">{AWARDS_HERO.h1Accent}</span>
+            {H1_AFTER}
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-8 text-[#b8c5d8] sm:text-lg">
-            View the AICTE approval records and accreditation
-            information available for FOSTIIMA Business School.
+            {AWARDS_HERO.intro}
           </p>
         </div>
       </div>

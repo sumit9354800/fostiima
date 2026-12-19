@@ -7,6 +7,7 @@ import StrengthFaculty from "@/components/strength/StrengthFaculty";
 import StrengthCurriculum from "@/components/strength/StrengthCurriculum";
 import StrengthCorporateLinkages from "@/components/strength/StrengthCorporateLinkages";
 import StrengthKeyPoints from "@/components/strength/StrengthKeyPoints";
+import StrengthFaqs from "@/components/strength/StrengthFaqs";
 import { getCanonicalUrl, withPageSeo } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
@@ -41,6 +42,8 @@ export default function FostiimaStrengthPage() {
       <StrengthCurriculum />
       <StrengthCorporateLinkages />
       <StrengthKeyPoints />
+      {/* DOCX section 7: after the Placement Highlight box, before the footer. */}
+      <StrengthFaqs />
     </main>
   );
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Award, Landmark, Laptop } from "lucide-react";
 
-import { BODY_TEXT, SECTION_TINT, SectionHeading, TEXT_LINK } from "@/components/haryana/HaryanaUi";
+import { BODY_TEXT, SectionHeading, TEXT_LINK } from "@/components/haryana/HaryanaUi";
+import { HY_TINT } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, HARYANA_FEES } from "@/data/haryana-landing-content";
 
 const SCHEDULE_TEXT = "Official Fostiima fee schedule";
@@ -14,7 +15,7 @@ export default function HaryanaFees() {
   const { columns, rows } = HARYANA_FEES.table;
 
   return (
-    <section id="fees" className={`${SECTION_TINT} scroll-mt-24`}>
+    <section id="fees" className={`${HY_TINT} scroll-mt-24`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-[#123b79]/5 blur-3xl"

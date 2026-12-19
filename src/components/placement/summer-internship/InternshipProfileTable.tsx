@@ -14,9 +14,10 @@ export default function InternshipProfileTable({
           Profile Wise Distribution
         </p>
 
-        <h2 className="mt-1 text-xl font-bold text-[#102a56]">
+        {/* H3 per the DOCX (section 3C); same text and look. */}
+        <h3 className="mt-1 text-xl font-bold text-[#102a56]">
           Specializations &amp; Percentage of Students
-        </h2>
+        </h3>
       </div>
 
       <div className="overflow-x-auto">

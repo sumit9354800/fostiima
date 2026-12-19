@@ -149,3 +149,14 @@ describe("Haryana landing page: links", () => {
     for (const href of hrefs) assert.ok((SITE_ROUTES as readonly string[]).includes(href), href);
   });
 });
+
+describe("Haryana landing page: route map and highway cards", () => {
+  test("every DOCX travel row is shown under exactly one highway, and no city is added", async () => {
+    const { HARYANA_HIGHWAYS } = await import("@/components/haryana/haryana-highways");
+    const grouped = HARYANA_HIGHWAYS.flatMap((highway) => [...highway.cities]);
+    const fromDocx = page.HARYANA_TRAVEL.rows.map((row) => row.from);
+
+    assert.deepEqual([...grouped].sort(), [...fromDocx].sort());
+    assert.equal(new Set(grouped).size, grouped.length);
+  });
+});

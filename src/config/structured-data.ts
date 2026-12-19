@@ -9,7 +9,9 @@ import { AIOPS_FAQS } from "@/data/ai-analytics-operations-page-content";
 import { careerOpenings } from "@/data/careers";
 import { facultyData } from "@/data/faculty";
 import { feeStructureData } from "@/data/fee-structure";
+import { AWARDS_FAQS } from "@/data/awards-accreditation-page-content";
 import { FINAL_PLACEMENTS_FAQS } from "@/data/final-placements-page-content";
+import { SUMMER_INTERNSHIP_FAQS } from "@/data/placement/summer-internship-page-content";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
 import {
   HARYANA_FAQS,
@@ -17,6 +19,12 @@ import {
   HARYANA_SEO,
 } from "@/data/haryana-landing-content";
 import { PGDM_ADMISSION_FAQS } from "@/data/pgdm-admission-faqs";
+import { STRENGTH_FAQS } from "@/data/strength-page-content";
+import {
+  BEST_MBA_DELHI_BLOG,
+  BEST_MBA_DELHI_BLOG_PATH,
+  BEST_MBA_DELHI_FAQS,
+} from "@/data/best-mba-colleges-delhi-blog-content";
 import { HR_FAQS } from "@/data/pgdm-hr-page-content";
 import { PLACEMENT_FAQS } from "@/data/placement-page-content";
 import { MKT_FAQS } from "@/data/pgdm-marketing-page-content";
@@ -958,7 +966,10 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/fostiima-strength"
             }
           ]
-        }
+        },
+        // FAQPage built from the FAQ list the page renders (StrengthFaqs; DOCX
+        // "FOSTIIMA Strength Page – SEO Content & Replacement Guide", section 7).
+        faqPage("https://www.fostiima.org/fostiima-strength", STRENGTH_FAQS)
       ]
     }
   ],
@@ -1295,7 +1306,10 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/placement/summer-internship"
             }
           ]
-        }
+        },
+        // FAQPage built from the FAQ list the page renders (SummerInternshipFaqs;
+        // DOCX "Summer Internship Page – SEO Content & Replacement Guide", section 5).
+        faqPage("https://www.fostiima.org/placement/summer-internship", SUMMER_INTERNSHIP_FAQS)
       ]
     }
   ],
@@ -1945,7 +1959,10 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
               "item": "https://www.fostiima.org/awards-accreditation"
             }
           ]
-        }
+        },
+        // FAQPage built from the FAQ list the page renders (AwardsAccreditationFaqs;
+        // DOCX "Awards & Accreditations Page – SEO Content & Replacement Guide", section 3).
+        faqPage("https://www.fostiima.org/awards-accreditation", AWARDS_FAQS)
       ]
     }
   ],
@@ -2102,6 +2119,49 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
           }
         }
       ]
+    }
+  ],
+  // BlogPosting and FAQPage for this CMS post, from its visible title, banner
+  // paragraph and FAQs after the DOCX update of 2026-12-19
+  // (src/data/best-mba-colleges-delhi-blog-content.ts). Rendered by
+  // src/app/(site)/blog/[slug]/page.tsx only while the post is published.
+  [BEST_MBA_DELHI_BLOG_PATH]: [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `https://www.fostiima.org${BEST_MBA_DELHI_BLOG_PATH}`
+      },
+      "headline": BEST_MBA_DELHI_BLOG.headline,
+      "description": BEST_MBA_DELHI_BLOG.description,
+      "image": {
+        "@type": "ImageObject",
+        "url": BEST_MBA_DELHI_BLOG.image
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.fostiima.org/logo.webp"
+        }
+      },
+      "datePublished": BEST_MBA_DELHI_BLOG.datePublished,
+      "dateModified": BEST_MBA_DELHI_BLOG.dateModified,
+      "articleSection": BEST_MBA_DELHI_BLOG.category,
+      "inLanguage": "en-IN",
+      "keywords": BEST_MBA_DELHI_BLOG.keywords
+    },
+    {
+      "@context": "https://schema.org",
+      ...faqPage(`https://www.fostiima.org${BEST_MBA_DELHI_BLOG_PATH}`, BEST_MBA_DELHI_FAQS)
     }
   ],
 };

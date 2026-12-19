@@ -1,5 +1,11 @@
 import { BriefcaseBusiness, GraduationCap } from "lucide-react";
 
+import { SUMMER_INTERNSHIP_HERO } from "@/data/placement/summer-internship-page-content";
+
+// H1 and paragraph from the DOCX (src/data/placement/summer-internship-page-content.ts).
+// "(SIP)" keeps its red colour, as in the previous heading.
+const H1_LEAD = SUMMER_INTERNSHIP_HERO.h1.slice(0, -SUMMER_INTERNSHIP_HERO.h1Accent.length);
+
 export default function SummerInternshipHero() {
   return (
     <section className="relative overflow-hidden bg-[#061a3a]">
@@ -48,14 +54,13 @@ export default function SummerInternshipHero() {
 
           {/* Heading */}
           <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Summer Internship{" "}
-            <span className="text-[#c31e3b]">(SIP)</span>
+            {H1_LEAD}
+            <span className="text-[#c31e3b]">{SUMMER_INTERNSHIP_HERO.h1Accent}</span>
           </h1>
 
           {/* Description */}
           <p className="mt-7 max-w-3xl text-base leading-8 text-[#b8c5d8] sm:text-lg">
-            Explore the specialization-wise profile of FOSTIIMA students
-            across different summer internship batches.
+            {SUMMER_INTERNSHIP_HERO.intro}
           </p>
 
           {/* Information Cards */}

@@ -82,9 +82,9 @@ export default function StrengthCorporateLinkages() {
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium text-white/75">
+                  <h4 className="text-sm font-medium text-white/75">
                     Alumni & Industry Network
-                  </span>
+                  </h4>
                 </div>
 
                 <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
@@ -94,9 +94,9 @@ export default function StrengthCorporateLinkages() {
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium text-white/75">
+                  <h4 className="text-sm font-medium text-white/75">
                     Corporate Relationships
-                  </span>
+                  </h4>
                 </div>
 
                 <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
@@ -106,9 +106,9 @@ export default function StrengthCorporateLinkages() {
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium text-white/75">
+                  <h4 className="text-sm font-medium text-white/75">
                     Campus Placement Support
-                  </span>
+                  </h4>
                 </div>
 
                 <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
@@ -118,9 +118,9 @@ export default function StrengthCorporateLinkages() {
                     aria-hidden="true"
                   />
 
-                  <span className="text-sm font-medium text-white/75">
+                  <h4 className="text-sm font-medium text-white/75">
                     Industry Interaction
-                  </span>
+                  </h4>
                 </div>
               </div>
             </div>

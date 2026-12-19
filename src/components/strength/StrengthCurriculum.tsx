@@ -58,9 +58,9 @@ export default function StrengthCurriculum() {
                   aria-hidden="true"
                 />
 
-                <p className="mt-4 text-sm font-bold text-[#172f59]">
+                <h3 className="mt-4 text-sm font-bold text-[#172f59]">
                   Business Concepts
-                </p>
+                </h3>
 
                 <p className="mt-1 text-md leading-5 text-slate-500">
                   Strong focus on understanding key business concepts.
@@ -74,9 +74,9 @@ export default function StrengthCurriculum() {
                   aria-hidden="true"
                 />
 
-                <p className="mt-4 text-sm font-bold text-[#172f59]">
+                <h3 className="mt-4 text-sm font-bold text-[#172f59]">
                   Analytical Skills
-                </p>
+                </h3>
 
                 <p className="mt-1 text-md leading-5 text-slate-500">
                   Learning designed to develop analytical capabilities.
@@ -90,9 +90,9 @@ export default function StrengthCurriculum() {
                   aria-hidden="true"
                 />
 
-                <p className="mt-4 text-sm font-bold text-[#172f59]">
+                <h3 className="mt-4 text-sm font-bold text-[#172f59]">
                   Periodic Review
-                </p>
+                </h3>
 
                 <p className="mt-1 text-md leading-5 text-slate-500">
                   Curriculum reviewed to maintain relevance to industry.

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { BookOpen, CalendarDays, GraduationCap, Layers, MapPin } from "lucide-react";
 
-import { BODY_TEXT, SECTION_WHITE, SectionHeading, TEXT_LINK } from "@/components/haryana/HaryanaUi";
+import { BODY_TEXT, SectionHeading, TEXT_LINK } from "@/components/haryana/HaryanaUi";
+import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, HARYANA_PROGRAMME } from "@/data/haryana-landing-content";
 
 const FACT_ICONS = [
@@ -19,7 +20,7 @@ export default function HaryanaProgramme() {
   const { image, specialisations, curriculum } = HARYANA_PROGRAMME;
 
   return (
-    <section id="programme" className={`${SECTION_WHITE} scroll-mt-24`}>
+    <section id="programme" className={`${HY_WHITE} scroll-mt-24`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-[#123b79]/5 blur-3xl"

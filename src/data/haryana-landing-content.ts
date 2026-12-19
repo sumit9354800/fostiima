@@ -74,7 +74,7 @@ export const CTA = {
 } as const satisfies Record<string, CtaButton>;
 
 export const HARYANA_HERO = {
-  h1: "PGDM in Delhi NCR for Haryana Students: Fostiima Dwarka (2027-29)",
+  h1: "PGDM in Delhi NCR for Haryana Students: Fostiima Dwarka   (2027-29)",
   intro:
     "A good management programme is not far away for students of Haryana. The Fostiima Business School at Dwarka is a two-year PGDM with AICTA approval, a metro ride away from both Gurugram and Faridabad and among the best PGDM colleges in Delhi NCR for the residents of Haryana. Learn more about the fees, approvals, admission process, placements, travel routes and accommodation options here.",
   buttons: [CTA.applyNow, CTA.talkToCounsellor],

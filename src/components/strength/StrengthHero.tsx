@@ -2,6 +2,13 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
 import { cloudinaryAsset } from "@/lib/cloudinary";
+import { STRENGTH_HERO } from "@/data/strength-page-content";
+
+// H1 and paragraph from the DOCX (src/data/strength-page-content.ts).
+// "FOSTIIMA" keeps its red colour, as in the previous heading.
+const ACCENT_AT = STRENGTH_HERO.h1.indexOf(STRENGTH_HERO.h1Accent);
+const H1_BEFORE = STRENGTH_HERO.h1.slice(0, ACCENT_AT);
+const H1_AFTER = STRENGTH_HERO.h1.slice(ACCENT_AT + STRENGTH_HERO.h1Accent.length);
 
 const heroImage = "/banner/strength-banner.webp";
 
@@ -67,16 +74,13 @@ export default function StrengthHero() {
 
           {/* Heading */}
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl xl:text-7xl">
-            The
-            <span className="text-[#c31e3b]"> FOSTIIMA </span>
-            Difference
+            {H1_BEFORE}
+            <span className="text-[#c31e3b]">{STRENGTH_HERO.h1Accent}</span>
+            {H1_AFTER}
           </h1>
 
           <p className="mt-6 max-w-3xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
-            A distinctive management education experience built around
-            teamwork, vision, creativity, discipline, experiential learning
-            and meaningful interaction with experienced industry
-            professionals.
+            {STRENGTH_HERO.intro}
           </p>
 
           {/* Strength Highlights */}

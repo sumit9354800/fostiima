@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 
 import { strengthData } from "@/data/strength";
+import { STRENGTH_HEADINGS } from "@/data/strength-page-content";
 
 export default function StrengthFaculty() {
   const facultySection = strengthData.sections.find(
@@ -74,9 +75,9 @@ export default function StrengthFaculty() {
                   <GraduationCap size={19} aria-hidden="true" />
                 </div>
 
-                <p className="mt-4 text-sm font-bold text-[#172f59]">
+                <h3 className="mt-4 text-sm font-bold text-[#172f59]">
                   IIM Graduates
-                </p>
+                </h3>
 
                 <p className="mt-1 text-md leading-5 text-slate-500">
                   Core, adjunct and guest faculty with IIM backgrounds.
@@ -88,9 +89,9 @@ export default function StrengthFaculty() {
                   <BriefcaseBusiness size={19} aria-hidden="true" />
                 </div>
 
-                <p className="mt-4 text-sm font-bold text-[#172f59]">
+                <h3 className="mt-4 text-sm font-bold text-[#172f59]">
                   Corporate Experience
-                </p>
+                </h3>
 
                 <p className="mt-1 text-md leading-5 text-slate-500">
                   Experience across diverse portfolios and responsibilities.
@@ -102,9 +103,9 @@ export default function StrengthFaculty() {
                   <Users size={19} aria-hidden="true" />
                 </div>
 
-                <p className="mt-4 text-sm font-bold text-[#172f59]">
+                <h3 className="mt-4 text-sm font-bold text-[#172f59]">
                   Experiential Learning
-                </p>
+                </h3>
 
                 <p className="mt-1 text-md leading-5 text-slate-500">
                   Theory connected with practical business experiences.
@@ -122,9 +123,10 @@ export default function StrengthFaculty() {
                 Learning Methodology
               </p>
 
-              <p className="mt-3 text-base font-semibold leading-7 text-white sm:text-lg">
-                A unique mixture of theory and experiential learning.
-              </p>
+              {/* DOCX 3C: new text, set as H3; same look as before. */}
+              <h3 className="mt-3 text-base font-semibold leading-7 text-white sm:text-lg">
+                {STRENGTH_HEADINGS.facultyMethodology}
+              </h3>
 
               <p className="mt-2 text-sm leading-6 text-white/60">
                 Practical experiences and professional perspectives help

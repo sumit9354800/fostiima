@@ -92,9 +92,9 @@ export default function StrengthKeyPoints() {
                 Placement Highlight
               </p>
 
-              <p className="mt-3 text-xl font-bold text-white sm:text-2xl">
+              <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">
                 PGDM Batch 2023 - 25
-              </p>
+              </h3>
 
               <p className="mt-2 text-sm text-white/60">
                 Average placements above ₹11.20 lakhs per annum.

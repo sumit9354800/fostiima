@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award, ShieldCheck, Star } from "lucide-react";
 import { accreditations } from "@/data/awards-accreditation";
+import { APPROVAL_RECORDS_INTRO } from "@/data/awards-accreditation-page-content";
 
 const icons = [Award, Star, ShieldCheck];
 
@@ -22,6 +23,11 @@ export default function AwardsSection() {
           </h2>
 
           <div className="mt-5 h-1 w-14 bg-[#e5b83f]" />
+
+          {/* DOCX 2B: under the heading, above the three cards. */}
+          <p className="mt-6 max-w-3xl text-base leading-8 text-[#526582]">
+            {APPROVAL_RECORDS_INTRO}
+          </p>
         </div>
 
         {/* Cards */}
