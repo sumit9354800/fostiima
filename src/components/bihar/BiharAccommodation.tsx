@@ -1,48 +1,37 @@
-import { BedDouble, CalendarCheck, ShieldCheck, Utensils } from "lucide-react";
-
 import HaryanaCtaButtons from "@/components/haryana/HaryanaCtaButtons";
-import { BODY_TEXT, CARD, CardCircle, CardNumber, SECTION_WHITE, SectionHeading } from "@/components/haryana/HaryanaUi";
+import { Eyebrow } from "@/components/haryana/HaryanaUi";
+import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_STAY } from "@/data/bihar-landing-content";
 
-const ICONS = [BedDouble, Utensils, ShieldCheck, CalendarCheck];
-
-// DOCX "Living in Dwarka: Hostels, PGs and First-Week Tips": the bulleted tips as
-// numbered icon cards and the "Get Hostel Details" button.
+// DOCX "Living in Dwarka: Hostels, PGs and First-Week Tips" in the Haryana
+// page's navy hostel/PG strip (HaryanaAccommodation.tsx). On this page it stays
+// its own section, in its own place after Travel: eyebrow, H2 and intro beside
+// the "Get Hostel Details" button, then the four DOCX tips.
 export default function BiharAccommodation() {
   return (
-    <section id="accommodation" className={`${SECTION_WHITE} scroll-mt-24`}>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#c31e3b]/5 blur-3xl"
-      />
+    <section id="accommodation" className={`${HY_WHITE} scroll-mt-24`}>
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#071a38] p-6 text-white sm:p-8 lg:p-10">
+        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-12">
+          <div>
+            <Eyebrow tone="gold">{EYEBROWS.stay}</Eyebrow>
+            <h2 className="mt-4 text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-3xl">{BIHAR_STAY.heading}</h2>
+            <p className="mt-4 max-w-3xl text-[15px] leading-7 text-white/70">{BIHAR_STAY.intro}</p>
+          </div>
 
-      <div className="relative mx-auto max-w-7xl">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
-          <SectionHeading eyebrow={EYEBROWS.stay} lead={BIHAR_STAY.heading} />
-          <p className={BODY_TEXT}>{BIHAR_STAY.intro}</p>
+          <HaryanaCtaButtons buttons={BIHAR_STAY.buttons} tone="dark" className="lg:pt-10" />
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {BIHAR_STAY.options.map((option, index) => {
-            const Icon = ICONS[index];
-
-            return (
-              <li key={option.label} className={CARD}>
-                <div className="flex items-start justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#123b79]/8 text-[#123b79] transition-all duration-300 group-hover:bg-[#c31e3b] group-hover:text-white">
-                    <Icon size={20} aria-hidden="true" />
-                  </div>
-                  <CardNumber index={index} />
-                </div>
-                <h3 className="mt-6 text-lg font-bold text-[#172f59]">{option.label}</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-500">{option.text}</p>
-                <CardCircle />
-              </li>
-            );
-          })}
+        <ul className="mt-8 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2 xl:grid-cols-4">
+          {BIHAR_STAY.options.map((option) => (
+            <li key={option.label} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f4c542]" />
+              <div>
+                <h3 className="text-base font-bold text-white">{option.label}</h3>
+                <p className="mt-1 text-sm leading-6 text-white/70">{option.text}</p>
+              </div>
+            </li>
+          ))}
         </ul>
-
-        <HaryanaCtaButtons buttons={BIHAR_STAY.buttons} tone="light" className="mt-8" />
       </div>
     </section>
   );

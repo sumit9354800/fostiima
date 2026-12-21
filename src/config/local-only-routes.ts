@@ -11,6 +11,8 @@
 export const LOCAL_ONLY_ROUTES = [
   "/pgdm-colleges-in-delhi-ncr-for-haryana-students",
   "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
+  "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students",
+  "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students",
 ] as const;
 
 /** True only in local development (`next dev`). */

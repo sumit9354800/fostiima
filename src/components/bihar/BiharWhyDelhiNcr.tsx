@@ -1,6 +1,7 @@
 import { Briefcase, CalendarHeart, Languages, TrainFront } from "lucide-react";
 
-import { BODY_TEXT, CARD, CardCircle, CardNumber, SECTION_WHITE, SectionHeading } from "@/components/haryana/HaryanaUi";
+import { BODY_TEXT, CARD, CardCircle, CardNumber, SectionHeading } from "@/components/haryana/HaryanaUi";
+import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_WHY } from "@/data/bihar-landing-content";
 
 const ICONS = [Briefcase, TrainFront, Languages, CalendarHeart];
@@ -9,7 +10,7 @@ const ICONS = [Briefcase, TrainFront, Languages, CalendarHeart];
 // beside the intro, then four numbered icon cards (one per DOCX bullet).
 export default function BiharWhyDelhiNcr() {
   return (
-    <section id="why-delhi-ncr" className={`${SECTION_WHITE} scroll-mt-24`}>
+    <section id="why-delhi-ncr" className={`${HY_WHITE} scroll-mt-24`}>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-[#123b79]/5 blur-3xl"

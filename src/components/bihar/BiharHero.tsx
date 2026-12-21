@@ -1,61 +1,68 @@
 import { ArrowDown, MapPin } from "lucide-react";
 
+import BiharRouteMap from "@/components/bihar/BiharRouteMap";
 import HaryanaCtaButtons from "@/components/haryana/HaryanaCtaButtons";
+import { PAGE_X } from "@/components/haryana/haryana-layout";
 import { BIHAR_HERO, BIHAR_PROGRAMME } from "@/data/bihar-landing-content";
 
-// Same layout and treatment as the /fostiima-strength hero
-// (src/components/strength/StrengthHero.tsx): navy background, colour
-// blooms, faint grid, large H1, intro, two actions and a bottom row.
-// Text is from the DOCX (src/data/bihar-landing-content.ts).
+const ACCENT = "Bihar";
+
+// Hero in the layout of the Haryana page's hero (HaryanaHero.tsx): navy, text
+// and actions on the left, the schematic route map on the right, the address
+// and "Explore" link along the bottom. Text is the DOCX text
+// (src/data/bihar-landing-content.ts); the first "Bihar" in the H1 is shown in
+// red, as "Haryana" is on that page, without changing the heading's words.
 export default function BiharHero() {
+  const [beforeAccent, ...rest] = BIHAR_HERO.h1.split(ACCENT);
+  const afterAccent = rest.join(ACCENT);
+
   return (
-    <section className="relative isolate overflow-hidden bg-[#071a38] text-white">
+    <section className={`relative isolate overflow-hidden bg-[#071a38] text-white ${PAGE_X}`}>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#c31e3b]/20 blur-3xl"
+        className="pointer-events-none absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-[#c31e3b]/15 blur-3xl"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-40 left-[15%] h-[380px] w-[380px] rounded-full bg-[#123b79]/50 blur-3xl"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[25%] top-1/2 h-40 w-40 rounded-full bg-[#f4c542]/5 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
-        <div className="max-w-5xl">
-          <h1 className="max-w-4xl text-4xl font-bold leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
-            {BIHAR_HERO.h1}
-          </h1>
+      <div className="relative z-10 mx-auto max-w-7xl py-16 sm:py-20 lg:py-24">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+          <div>
+            <h1 className="text-[34px] font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-[46px] xl:text-[52px]">
+              {rest.length > 0 ? (
+                <>
+                  {beforeAccent}
+                  <span className="text-[#e8475f]">{ACCENT}</span>
+                  {afterAccent}
+                </>
+              ) : (
+                BIHAR_HERO.h1
+              )}
+            </h1>
 
-          <p className="mt-6 max-w-3xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
-            {BIHAR_HERO.intro}
-          </p>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-[17px] sm:leading-8">
+              {BIHAR_HERO.intro}
+            </p>
 
-          <HaryanaCtaButtons buttons={BIHAR_HERO.buttons} tone="dark" className="mt-9" />
+            <HaryanaCtaButtons buttons={BIHAR_HERO.buttons} tone="dark" className="mt-9" />
+          </div>
+
+          <BiharRouteMap />
         </div>
 
-        <div className="mt-16 border-t border-white/10 pt-6 sm:mt-20 sm:pt-8">
+        <div className="mt-14 border-t border-white/10 pt-6 sm:pt-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex max-w-2xl items-start gap-2 text-md leading-5 text-white/45">
+            <p className="flex max-w-2xl items-start gap-2 text-sm leading-5 text-white/50">
               <MapPin size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
-              {/* The DOCX address (PGDM section), repeated here as the reference hero's meta row. */}
+              {/* The DOCX address (PGDM section), repeated here as the hero's meta row. */}
               {BIHAR_PROGRAMME.facts.find((fact) => fact.label === "Campus:")?.text}
             </p>
 
             <a
               href="#why-delhi-ncr"
-              className="group inline-flex shrink-0 items-center gap-2 text-md font-semibold uppercase tracking-[0.12em] text-white/60 transition-colors hover:text-white"
+              className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-white/60 transition-colors hover:text-white"
             >
               Explore
               <ArrowDown

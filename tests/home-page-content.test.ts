@@ -9,6 +9,8 @@ import {
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { BIHAR_PATH } from "@/data/bihar-landing-content";
 import { HARYANA_PATH } from "@/data/haryana-landing-content";
+import { MP_PATH } from "@/data/mp-landing-content";
+import { UP_PATH } from "@/data/up-landing-content";
 import * as home from "@/data/home-page-content";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
 
@@ -72,7 +74,7 @@ describe("Homepage: DOCX content", () => {
   });
 });
 
-describe("Haryana and Bihar pages: local development only", () => {
+describe("State landing pages (Haryana, Bihar, UP, MP): local development only", () => {
   const original = process.env.NODE_ENV;
   const setEnv = (value: string | undefined) => {
     Object.assign(process.env, { NODE_ENV: value });
@@ -80,8 +82,8 @@ describe("Haryana and Bihar pages: local development only", () => {
   };
   afterEach(() => setEnv(original));
 
-  test("the list is exactly the two landing pages", () => {
-    assert.deepEqual([...LOCAL_ONLY_ROUTES].sort(), [BIHAR_PATH, HARYANA_PATH].sort());
+  test("the list is exactly the four state landing pages", () => {
+    assert.deepEqual([...LOCAL_ONLY_ROUTES].sort(), [BIHAR_PATH, HARYANA_PATH, MP_PATH, UP_PATH].sort());
   });
 
   test("hidden in production (and anything other than development)", () => {
@@ -90,6 +92,8 @@ describe("Haryana and Bihar pages: local development only", () => {
       assert.equal(areLocalOnlyRoutesEnabled(), false, String(env));
       assert.equal(isRoutePublic(HARYANA_PATH), false);
       assert.equal(isRoutePublic(BIHAR_PATH), false);
+      assert.equal(isRoutePublic(UP_PATH), false);
+      assert.equal(isRoutePublic(MP_PATH), false);
       assert.equal(isRoutePublic("/"), true);
       assert.equal(isRoutePublic("/placement"), true);
     }
@@ -100,5 +104,7 @@ describe("Haryana and Bihar pages: local development only", () => {
     assert.equal(areLocalOnlyRoutesEnabled(), true);
     assert.equal(isRoutePublic(HARYANA_PATH), true);
     assert.equal(isRoutePublic(BIHAR_PATH), true);
+    assert.equal(isRoutePublic(UP_PATH), true);
+    assert.equal(isRoutePublic(MP_PATH), true);
   });
 });

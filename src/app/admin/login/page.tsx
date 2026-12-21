@@ -32,9 +32,15 @@ export default function AdminLoginPage() {
     setIsLoading(false);
 
     if (signInError) {
+      // A server failure (5xx, or no response) has no message. Saying the
+      // password is wrong would hide the real fault, so it gets its own text.
+      const isServerFailure =
+        !signInError.status || signInError.status >= 500;
+
       setError(
-        signInError.message ||
-          "Invalid email or password.",
+        isServerFailure
+          ? "Sign-in is temporarily unavailable. Please try again in a few minutes."
+          : signInError.message || "Invalid email or password.",
       );
       return;
     }

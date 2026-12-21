@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { BadgeCheck, FileCheck2, PenLine } from "lucide-react";
 
-import { BODY_TEXT, CARD, CardCircle, SECTION_TINT, SectionHeading, TEXT_LINK } from "@/components/haryana/HaryanaUi";
+import { BODY_TEXT, CARD, CardCircle, SectionHeading, TEXT_LINK } from "@/components/haryana/HaryanaUi";
+import { HY_TINT } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_APPROVALS } from "@/data/bihar-landing-content";
 
 // DOCX "Is the PGDM Approved? Which Entrance Score is Best?": the three bulleted
-// points as icon cards, then the closing line in a navy band.
+// points as icon cards, then the closing line in a red-edged panel (as on the Haryana page).
 export default function BiharApprovals() {
   const { aicte, aiu, scores } = BIHAR_APPROVALS;
 
   return (
-    <section id="approvals" className={`${SECTION_TINT} scroll-mt-24`}>
+    <section id="approvals" className={`${HY_TINT} scroll-mt-24`}>
       <div className="relative mx-auto max-w-7xl">
         <div className="max-w-3xl">
           <SectionHeading eyebrow={EYEBROWS.approvals} lead={BIHAR_APPROVALS.heading} />
@@ -41,8 +42,8 @@ export default function BiharApprovals() {
           ))}
         </ul>
 
-        <div className="mt-6 rounded-2xl bg-[#071a38] p-7 sm:p-8">
-          <p className="text-base font-semibold leading-7 text-white sm:text-lg">{BIHAR_APPROVALS.noScore}</p>
+        <div className="mt-6 rounded-2xl border border-slate-200 border-l-4 border-l-[#c31e3b] bg-white p-6 sm:p-8">
+          <p className="text-base font-semibold leading-7 text-[#172f59] sm:text-lg">{BIHAR_APPROVALS.noScore}</p>
         </div>
       </div>
     </section>

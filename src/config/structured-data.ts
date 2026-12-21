@@ -5,6 +5,9 @@
 // with the site's content and are left out until the client confirms them.
 
 import { BIHAR_FAQS, BIHAR_PATH, BIHAR_SEO } from "@/data/bihar-landing-content";
+import type { StateLandingContent } from "@/components/state-landing/types";
+import { MP_CONTENT } from "@/data/mp-landing-content";
+import { UP_CONTENT } from "@/data/up-landing-content";
 import { AIOPS_FAQS } from "@/data/ai-analytics-operations-page-content";
 import { careerOpenings } from "@/data/careers";
 import { facultyData } from "@/data/faculty";
@@ -138,6 +141,43 @@ function faqPage(pageUrl: string, visible: readonly VisibleFaq[]): JsonLdObject 
       };
     })
   };
+}
+
+/**
+ * WebPage, BreadcrumbList and FAQPage for a state landing page built from its
+ * content (the Uttar Pradesh and Madhya Pradesh pages; same shape as the Bihar
+ * entry). Not from the client's schema document. The FAQPage uses the list the
+ * page's FAQ section renders, so the markup always matches the visible FAQs.
+ */
+function stateLandingPage(content: StateLandingContent, breadcrumbName: string): JsonLdObject[] {
+  const url = `https://www.fostiima.org${content.path}`;
+
+  return [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": `${url}#webpage`,
+          "url": url,
+          "name": content.seo.title,
+          "description": content.seo.description,
+          "isPartOf": { "@id": "https://www.fostiima.org/#website" },
+          "about": { "@id": "https://www.fostiima.org/#organization" },
+          "inLanguage": "en-IN"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.fostiima.org/" },
+            { "@type": "ListItem", "position": 2, "name": breadcrumbName, "item": url }
+          ]
+        },
+        { ...faqPage(url, content.faq.items), "isPartOf": { "@id": "https://www.fostiima.org/#website" } }
+      ]
+    }
+  ];
 }
 
 /** Page-level JSON-LD keyed by page path (as used for canonicals). */
@@ -319,6 +359,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       ]
     }
   ],
+  [UP_CONTENT.path]: stateLandingPage(UP_CONTENT, "PGDM Colleges in Delhi NCR for UP Students"),
+  [MP_CONTENT.path]: stateLandingPage(MP_CONTENT, "PGDM Colleges in Delhi NCR for Madhya Pradesh Students"),
   "/about-us": [
     {
       "@context": "https://schema.org",

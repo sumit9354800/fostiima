@@ -109,6 +109,8 @@ export const SITE_ROUTES = [
   "/nirf",
   "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
   "/pgdm-colleges-in-delhi-ncr-for-haryana-students",
+  "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students",
+  "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students",
   "/placement",
   "/placement/companies-visited",
   "/placement/final-placements",

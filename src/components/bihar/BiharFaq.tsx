@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { SectionHeading } from "@/components/haryana/HaryanaUi";
+import { HY_TINT } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_FAQ_HEADING, BIHAR_FAQS } from "@/data/bihar-landing-content";
 
 // The accordion from the shared FAQSection (src/components/home/FAQSection.tsx).
@@ -11,16 +12,16 @@ import { EYEBROWS, BIHAR_FAQ_HEADING, BIHAR_FAQS } from "@/data/bihar-landing-co
 // page has its own copy, as the Haryana page does. The page's
 // FAQPage JSON-LD is built from the same BIHAR_FAQS list
 // (src/config/structured-data.ts), and every answer is in the server HTML.
+//
+// Layout as on the Haryana page: eyebrow and heading on the left (sticky on
+// desktop), the accordion on the right.
 export default function BiharFaq() {
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
-    <section id="bihar-faqs" className="relative scroll-mt-24 overflow-hidden bg-[#f5f8fc] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#dbeafe]/50 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-[#fee2e2]/50 blur-3xl" />
-
-      <div className="relative mx-auto max-w-5xl">
-        <div className="mb-10 max-w-3xl">
+    <section id="bihar-faqs" className={`${HY_TINT} scroll-mt-24`}>
+      <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading eyebrow={EYEBROWS.faq} lead={BIHAR_FAQ_HEADING} />
         </div>
 
@@ -74,7 +75,7 @@ export default function BiharFaq() {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="border-t border-slate-100 px-5 pb-5 pt-4 pl-[76px] sm:px-6 sm:pl-[76px]">
+                    <div className="border-t border-slate-100 px-5 pb-5 pt-4 sm:px-6 sm:pl-[76px]">
                       <p className="text-sm leading-7 text-slate-600">{faq.answer}</p>
                     </div>
                   </div>
