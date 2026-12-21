@@ -11,9 +11,8 @@ export const CONTENT_TAGS = {
 
 export type ContentTag = (typeof CONTENT_TAGS)[keyof typeof CONTENT_TAGS];
 
-// Cached content is refreshed in the background at most this often. Admin
 // edits expire the matching tag immediately (see src/lib/prisma.ts).
-export const CONTENT_REVALIDATE_SECONDS = 300;
+export const CONTENT_REVALIDATE_SECONDS = false;
 
 // Which tag each Prisma model's rows feed into. Model names as Prisma reports
 // them in query extensions.

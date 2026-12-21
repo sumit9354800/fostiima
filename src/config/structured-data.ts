@@ -2206,4 +2206,90 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       ...faqPage(`https://www.fostiima.org${BEST_MBA_DELHI_BLOG_PATH}`, BEST_MBA_DELHI_FAQS)
     }
   ],
+  // BlogPosting and FAQPage for this CMS post, values as supplied by the client
+  // (2026-12-21). The five FAQs match the post's visible FAQ section word for
+  // word. Rendered by src/app/(site)/blog/[slug]/page.tsx only while the post
+  // is published.
+  "/blog/mba-colleges-in-delhi-with-low-fees": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://www.fostiima.org/blog/mba-colleges-in-delhi-with-low-fees#blogposting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.fostiima.org/blog/mba-colleges-in-delhi-with-low-fees"
+      },
+      "url": "https://www.fostiima.org/blog/mba-colleges-in-delhi-with-low-fees",
+      "headline": "Affordable MBA Colleges in Delhi 2027: Fees, Admission and Value Compared",
+      "description": "Looking for an affordable MBA in Delhi? Compare MBA fees in Delhi, understand what drives the cost, and learn how to get admission without overspending.",
+      "image": [
+        "https://bdaddtyz0jzeqxij.public.blob.vercel-storage.com/blog/images/1797400862504-Ki3dc4JJLQ0eJhianSred9cT9dnrax.webp"
+      ],
+      "datePublished": "2026-12-16T00:00:00+05:30",
+      "dateModified": "2026-12-16T00:00:00+05:30",
+      "inLanguage": "en-IN",
+      "articleSection": "MBA",
+      "author": {
+        "@type": "Organization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.fostiima.org/logo.webp"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.fostiima.org/blog/mba-colleges-in-delhi-with-low-fees#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which MBA college in Delhi has the lowest fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Government and university-run departments are generally the most affordable, followed by value-focused private PGDM institutes. Fees change yearly, so verify on each official site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the average MBA fee in Delhi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can range from about ₹1 lakh at public institutions to ₹12 lakh or more at premium private schools for the full programme."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get an MBA in Delhi without CAT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Many institutes accept other national or state-level exams such as MAT, CMAT, XAT or ATMA, along with their own selection process."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are low-fee MBA colleges good for placements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily weaker. Evaluate placement records, recruiter quality and internship exposure rather than fees alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an education loan available for MBA in Delhi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, most banks fund MBA programmes at approved institutes, and many colleges help with the paperwork."
+          }
+        }
+      ]
+    }
+  ],
 };
