@@ -14,6 +14,8 @@ const highlights = [
 
       "/home/campus/campus01.webp",
 
+    alt: "MBA students in formal suits seated in red auditorium chairs at FOSTIIMA Delhi, one of the leading MBA colleges in Delhi NCR",
+
     href: "/life-at-fostiima",
 
     eyebrow: "Campus Life",
@@ -31,6 +33,8 @@ const highlights = [
     image:
 
       "/home/campus/campus02.webp",
+
+    alt: "Students attending a lecture in a tiered classroom at FOSTIIMA, an MBA institute in Delhi for those pursuing MBA in Delhi NCR",
 
     href: "/placement",
 
@@ -68,7 +72,7 @@ export default function CampusHighlights() {
               {/* Background */}
               <img
                 src={item.image}
-                alt=""
+                alt={item.alt}
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />

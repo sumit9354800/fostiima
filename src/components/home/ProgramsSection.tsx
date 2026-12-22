@@ -14,6 +14,19 @@ const DEFAULT_HEADING = {
 const DEFAULT_SUBLINE =
   "Designed to build skills, knowledge and leadership for tomorrow's challenges.";
 
+// Client-supplied homepage alt text, keyed by card image. Cards not listed
+// keep the programme title as their alt text.
+const IMAGE_ALT: Readonly<Record<string, string>> = {
+  "/home/programs/programs1.webp":
+    "PGDM students in navy suits walking through the FOSTIIMA Business School campus, one of the leading PGDM colleges in Delhi NCR",
+  "/home/programs/programs2.webp":
+    "PGDM in Marketing Management students at FOSTIIMA in formal suits and ID cards chatting as they walk down a campus hallway",
+  "/home/programs/programs4.webp":
+    "PGDM in Human Resource Management students at FOSTIIMA in formal suits and ID cards smiling together in the campus library",
+  "/home/programs/programs7.webp":
+    "PGDM in AI and Analytics students listening to a speaker present slides from the podium in the FOSTIIMA seminar hall in Delhi",
+};
+
 export default function ProgramsSection({
   heading = DEFAULT_HEADING,
   subline = DEFAULT_SUBLINE,
@@ -96,7 +109,7 @@ export default function ProgramsSection({
               <div className="relative aspect-[1.65/1] overflow-hidden">
                 <img
                   src={program.imageUrl}
-                  alt={program.title}
+                  alt={IMAGE_ALT[program.imageUrl] ?? program.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
