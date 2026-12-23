@@ -30,8 +30,8 @@ const base = buildPageMetadata({
   path: BIHAR_PATH,
 });
 
-// The title already ends in "| FOSTIIMA"; "absolute" keeps buildPageMetadata
-// from appending the site name a second time.
+// The title is the document's title tag exactly; "absolute" keeps
+// buildPageMetadata from appending the site name.
 export const metadata: Metadata = {
   ...base,
   title: { absolute: BIHAR_SEO.title },

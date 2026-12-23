@@ -17,8 +17,8 @@ import type { CtaButton, LabelledItem } from "@/data/haryana-landing-content";
 export const BIHAR_PATH = "/pgdm-colleges-in-delhi-ncr-for-bihar-students";
 
 export const BIHAR_SEO = {
-  /** Document "Description Meta Tag" (the title tag), less its full stop, plus the site name. */
-  title: "Best PGDM Colleges in Delhi NCR for Bihar Students | FOSTIIMA",
+  /** Document "Description Meta Tag" (the title tag), exactly as written: full stop kept, no site name. */
+  title: "Best PGDM Colleges in Delhi NCR for Bihar Students.",
   /** Document "Meta desc", as written. */
   description:
     "Looking for the top PGDM college in Delhi NCR for Bihar students? Check fees, approvals, admission process, and transportation to Dwarka. Apply today.",

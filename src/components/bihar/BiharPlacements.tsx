@@ -6,17 +6,15 @@ import { BODY_TEXT, Eyebrow, TEXT_LINK } from "@/components/haryana/HaryanaUi";
 import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_PLACEMENTS } from "@/data/bihar-landing-content";
 
-const HIGHLIGHT_LABEL = "Average package:";
-
 // The Haryana page's navy placement banner (HaryanaPlacements.tsx): the DOCX
-// heading and intro on the left, the DOCX average package as the large figure
-// on the right, the other three document figures along the bottom. Then the
+// heading and intro on the left, then the four document figures in the
+// document's order (Highest, Average, Median, Placement rate): the first as the
+// large figure on the right, the other three along the bottom. Then the
 // recruiters paragraph, the report link and "Request the Placement Report".
 // The recruiters paragraph has no label in this DOCX, so none is shown.
 export default function BiharPlacements() {
   const { report, recruiters, figures } = BIHAR_PLACEMENTS;
-  const highlight = figures.find((figure) => figure.label === HIGHLIGHT_LABEL) ?? figures[0];
-  const others = figures.filter((figure) => figure !== highlight);
+  const [highlight, ...others] = figures;
 
   return (
     <section id="placements" className={`${HY_WHITE} scroll-mt-24`}>

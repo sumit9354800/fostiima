@@ -27,7 +27,7 @@ describe("Bihar landing page: route and metadata", () => {
   });
 
   test("title and description are the document's; both fit search-result lengths", () => {
-    assert.equal(page.BIHAR_SEO.title, "Best PGDM Colleges in Delhi NCR for Bihar Students | FOSTIIMA");
+    assert.equal(page.BIHAR_SEO.title, "Best PGDM Colleges in Delhi NCR for Bihar Students.");
     assert.equal(
       page.BIHAR_SEO.description,
       "Looking for the top PGDM college in Delhi NCR for Bihar students? Check fees, approvals, admission process, and transportation to Dwarka. Apply today.",
@@ -73,6 +73,11 @@ describe("Bihar landing page: document copy", () => {
     assert.equal(page.BIHAR_ADMISSION.documents.length, 6);
     assert.equal(page.BIHAR_FEES.table.rows.length, 7);
     assert.equal(page.BIHAR_PLACEMENTS.figures.length, 4);
+    // Document order; BiharPlacements renders them in this order.
+    assert.deepEqual(
+      page.BIHAR_PLACEMENTS.figures.map((figure) => figure.label),
+      ["Highest package:", "Average package:", "Median package:", "Placement rate:"],
+    );
     assert.equal(page.BIHAR_TRAVEL.rows.length, 6);
     assert.deepEqual(
       page.BIHAR_TRAVEL.rows.map((row) => row.from),
