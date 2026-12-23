@@ -1,5 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { formatBlogDate, resolvePublishedAt } from "@/lib/blog-date";
 
@@ -71,5 +72,31 @@ describe("formatBlogDate", () => {
     assert.equal(formatBlogDate(undefined), "");
     assert.equal(formatBlogDate(""), "");
     assert.equal(formatBlogDate("not a date"), "");
+  });
+});
+
+// Admin shows the last edit (updatedAt); the public site shows the first
+// publication (publishedAt) and never updatedAt (2026-12-23).
+describe("which date each page shows", () => {
+  const read = (path: string) => readFileSync(path, "utf8");
+
+  test("Admin blog list: 'Updated' column with updatedAt", () => {
+    const source = read("src/app/admin/(protected)/blog/page.tsx");
+
+    assert.match(source, /<th[^>]*>Updated<\/th>/);
+    assert.match(source, /formatBlogDate\(blog\.updatedAt\)/);
+    assert.doesNotMatch(source, /blog\.publishedAt/);
+  });
+
+  test("public blog card and detail page: publishedAt only", () => {
+    for (const path of [
+      "src/components/blog/BlogCard.tsx",
+      "src/app/(site)/blog/[slug]/page.tsx",
+    ]) {
+      const source = read(path);
+
+      assert.match(source, /formatBlogDate\(blog\.publishedAt\)/, path);
+      assert.doesNotMatch(source, /updatedAt/, path);
+    }
   });
 });

@@ -108,6 +108,9 @@ type BlogEditorProps = {
     /** First publication date (ISO string), shown read-only. */
     publishedAt?: string | null;
 
+    /** Last edit date (ISO string), shown read-only. */
+    updatedAt?: string;
+
     metaTitle: string;
 
     metaDescription: string;
@@ -1180,6 +1183,12 @@ export default function BlogEditor({
                   {initialData?.publishedAt && (
                     <p className="mt-2 text-sm text-slate-500">
                       Published on {formatBlogDate(initialData.publishedAt)}
+                    </p>
+                  )}
+
+                  {initialData?.updatedAt && (
+                    <p className="mt-1 text-sm text-slate-500">
+                      Last updated on {formatBlogDate(initialData.updatedAt)}
                     </p>
                   )}
                 </div>

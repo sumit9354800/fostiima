@@ -44,7 +44,7 @@ export default async function AdminBlogPage() {
                 <th className="px-5 py-4">Title</th>
                 <th className="px-5 py-4">Category</th>
                 <th className="px-5 py-4">Status</th>
-                <th className="px-5 py-4">Published</th>
+                <th className="px-5 py-4">Updated</th>
                 <th className="px-5 py-4">Action</th>
               </tr>
             </thead>
@@ -82,7 +82,7 @@ export default async function AdminBlogPage() {
                   </td>
 
                   <td className="px-5 py-4 text-sm text-slate-500">
-                    {formatBlogDate(blog.publishedAt) || "—"}
+                    {formatBlogDate(blog.updatedAt)}
                   </td>
 
                   <td className="px-5 py-4">

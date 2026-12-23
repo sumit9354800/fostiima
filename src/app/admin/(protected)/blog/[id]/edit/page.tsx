@@ -140,6 +140,7 @@ export default async function EditBlogPage({
         author: blog.author,
         status: blog.status,
         publishedAt: blog.publishedAt?.toISOString() ?? null,
+        updatedAt: blog.updatedAt.toISOString(),
         metaTitle: blog.metaTitle || "",
         metaDescription: blog.metaDescription || "",
         keywords: blog.blogKeywords.map(
