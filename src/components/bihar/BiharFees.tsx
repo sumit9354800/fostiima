@@ -5,12 +5,14 @@ import { BODY_TEXT, SectionHeading, TEXT_LINK } from "@/components/haryana/Harya
 import { HY_TINT } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_FEES } from "@/data/bihar-landing-content";
 
-// The DOCX fee table as written (tests/bihar-landing-content.test.ts checks
-// its amounts and dates against src/data/fee-structure.ts), then the
-// inclusions, living-expenses, Loans and Scholarships paragraphs as cards.
+// The document's fee table as written: Amount and Due date columns, seven
+// rows, and its "Total amount" line as the table footer
+// (tests/bihar-landing-content.test.ts checks its amounts and dates against
+// src/data/fee-structure.ts). Then the inclusions, living-expenses, Loans and
+// scholarships paragraphs as cards.
 export default function BiharFees() {
   const { intro, table } = BIHAR_FEES;
-  const { columns, rows } = table;
+  const { columns, rows, total } = table;
 
   return (
     <section id="fees" className={`${HY_TINT} scroll-mt-24`}>
@@ -44,26 +46,22 @@ export default function BiharFees() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {rows.map(([item, amount], index) => {
-                  const isTotal = index === 0;
-
-                  return (
-                    <tr key={item} className={isTotal ? "bg-[#f8faff]" : undefined}>
-                      <th
-                        scope="row"
-                        className={`px-5 py-3.5 sm:px-6 ${isTotal ? "font-bold text-[#172f59]" : "font-medium text-slate-600"}`}
-                      >
-                        {item}
-                      </th>
-                      <td
-                        className={`whitespace-nowrap px-5 py-3.5 font-bold sm:px-6 ${isTotal ? "text-[#c31e3b]" : "text-[#172f59]"}`}
-                      >
-                        {amount}
-                      </td>
-                    </tr>
-                  );
-                })}
+                {rows.map(([amount, due]) => (
+                  <tr key={due}>
+                    <th scope="row" className="whitespace-nowrap px-5 py-3.5 font-bold text-[#172f59] sm:px-6">
+                      {amount}
+                    </th>
+                    <td className="px-5 py-3.5 font-medium text-slate-600 sm:px-6">{due}</td>
+                  </tr>
+                ))}
               </tbody>
+              <tfoot className="border-t border-slate-200 bg-[#f8faff]">
+                <tr>
+                  <td colSpan={columns.length} className="px-5 py-4 font-bold text-[#c31e3b] sm:px-6">
+                    {total}
+                  </td>
+                </tr>
+              </tfoot>
             </table>
           </div>
 
@@ -76,20 +74,23 @@ export default function BiharFees() {
               <p className="mt-3 text-sm leading-6 text-slate-600">{BIHAR_FEES.livingCosts}</p>
             </article>
 
-            {[
-              { ...BIHAR_FEES.loans, Icon: Landmark },
-              { ...BIHAR_FEES.scholarships, Icon: Award },
-            ].map(({ label, text, Icon }) => (
-              <article key={label} className="rounded-2xl border border-slate-200 bg-white p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#123b79]/8 text-[#123b79]">
-                    <Icon size={19} aria-hidden="true" />
-                  </div>
-                  <h3 className="text-lg font-bold text-[#172f59]">{label}</h3>
+            <article className="rounded-2xl border border-slate-200 bg-white p-6">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#123b79]/8 text-[#123b79]">
+                  <Landmark size={19} aria-hidden="true" />
                 </div>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
-              </article>
-            ))}
+                <h3 className="text-lg font-bold text-[#172f59]">{BIHAR_FEES.loans.label}</h3>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{BIHAR_FEES.loans.text}</p>
+            </article>
+
+            {/* The document gives the scholarships line no label, so no heading. */}
+            <article className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-6">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#123b79]/8 text-[#123b79]">
+                <Award size={19} aria-hidden="true" />
+              </div>
+              <p className="text-sm leading-6 text-slate-600">{BIHAR_FEES.scholarships.text}</p>
+            </article>
           </div>
         </div>
       </div>

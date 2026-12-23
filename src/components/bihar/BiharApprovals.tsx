@@ -32,14 +32,19 @@ export default function BiharApprovals() {
             <CardCircle />
           </li>
 
-          {[aiu, scores].map((item, index) => (
-            <li key={item.label} className={CARD}>
-              <CardIcon Icon={index === 0 ? FileCheck2 : PenLine} />
-              <h3 className="mt-6 text-lg font-bold text-[#172f59]">{item.label}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-500">{item.text}</p>
-              <CardCircle />
-            </li>
-          ))}
+          <li className={CARD}>
+            <CardIcon Icon={FileCheck2} />
+            <h3 className="mt-6 text-lg font-bold text-[#172f59]">{aiu.label}</h3>
+            <p className="mt-3 text-sm leading-6 text-slate-500">{aiu.text}</p>
+            <CardCircle />
+          </li>
+
+          {/* The document's entrance-score bullet has no label, so no heading. */}
+          <li className={CARD}>
+            <CardIcon Icon={PenLine} />
+            <p className="mt-6 text-sm leading-6 text-slate-500">{scores.text}</p>
+            <CardCircle />
+          </li>
         </ul>
 
         <div className="mt-6 rounded-2xl border border-slate-200 border-l-4 border-l-[#c31e3b] bg-white p-6 sm:p-8">

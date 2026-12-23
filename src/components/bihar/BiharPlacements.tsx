@@ -10,7 +10,7 @@ const HIGHLIGHT_LABEL = "Average package:";
 
 // The Haryana page's navy placement banner (HaryanaPlacements.tsx): the DOCX
 // heading and intro on the left, the DOCX average package as the large figure
-// on the right, the other two DOCX figures along the bottom. Then the
+// on the right, the other three document figures along the bottom. Then the
 // recruiters paragraph, the report link and "Request the Placement Report".
 // The recruiters paragraph has no label in this DOCX, so none is shown.
 export default function BiharPlacements() {
@@ -44,7 +44,7 @@ export default function BiharPlacements() {
             </dl>
           </div>
 
-          <dl className="mt-10 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-3">
             {others.map((figure) => (
               <div key={figure.label}>
                 <dt className="text-xs font-bold uppercase tracking-[0.16em] text-white/60">{figure.label}</dt>

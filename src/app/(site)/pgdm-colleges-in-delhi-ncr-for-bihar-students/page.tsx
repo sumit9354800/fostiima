@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 
 import BiharAccommodation from "@/components/bihar/BiharAccommodation";
 import BiharAdmission from "@/components/bihar/BiharAdmission";
@@ -14,7 +13,6 @@ import BiharProgramme from "@/components/bihar/BiharProgramme";
 import BiharTravel from "@/components/bihar/BiharTravel";
 import BiharWhyDelhiNcr from "@/components/bihar/BiharWhyDelhiNcr";
 import JsonLd from "@/components/seo/JsonLd";
-import { areLocalOnlyRoutesEnabled } from "@/config/local-only-routes";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { BIHAR_PATH, BIHAR_SEO } from "@/data/bihar-landing-content";
 import { buildPageMetadata } from "@/lib/seo";
@@ -41,11 +39,9 @@ export const metadata: Metadata = {
   twitter: { ...base.twitter, title: BIHAR_SEO.title },
 };
 
+// Public (no longer in src/config/local-only-routes.ts), so it renders in
+// production builds and is listed in /sitemap.xml and the /sitemap page.
 export default function BiharPgdmPage() {
-  // Local development only until the redesign; 404 in production builds
-  // (src/config/local-only-routes.ts).
-  if (!areLocalOnlyRoutesEnabled()) notFound();
-
   return (
     <>
       <JsonLd data={PAGE_STRUCTURED_DATA[BIHAR_PATH]} />

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactInfo from "@/components/contact/ContactInfo";
 import ContactMap from "@/components/contact/ContactMap";
-import ContactForm from "@/components/forms/ContactForm";
+import AdmissionEnquiryForm from "@/components/forms/AdmissionEnquiryForm";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
@@ -24,7 +24,10 @@ export default function ContactUsPage() {
       <div className="bg-[#f8fafc] px-6 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
           <ContactInfo />
-          <ContactForm />
+          {/* The PGDM admission enquiry form (same component as /pgdm-admission).
+              origin="contact-us" keeps these leads labelled as Contact Us
+              submissions in the email and GTM (see the component). */}
+          <AdmissionEnquiryForm origin="contact-us" />
         </div>
       </div>
 

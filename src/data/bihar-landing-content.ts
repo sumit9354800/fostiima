@@ -2,24 +2,14 @@ import type { CtaButton, LabelledItem } from "@/data/haryana-landing-content";
 
 // Content for /pgdm-colleges-in-delhi-ncr-for-bihar-students.
 //
-// Source of truth: "Best PGDM College in Delhi NCR for Bihar Students.docx"
-// (project root). Every string below is copied from that document as written,
-// including its spelling, numbers and claims. Do not reword it here; change the
-// document and copy the text again.
-//
-// Not shown on the page because they are notes to the author or have no value:
-//   - every "[CONFIRM …]" marker and the "(CONFIRM full list; …)" note
-//   - "with [CONFIRM minimum percentage]" in admission step 1
-//   - "Dates: 2027-29 application deadline [CONFIRM]. Admission Day."
-//   - the fee table's "Hostel (optional) | -----------" row (no amount given)
-//   - "[Confirmed criteria, amount and any Bihar-specific options]" (Scholarships)
-//   - "Confirm batch year, and verify all three packages; unusual if median is above average."
-//   - "Placement rate: [CONFIRM]" (no value given)
-//   - "On-campus hostel: [confirm availability, seats/room number, fees, rules]"
-//   - "Rent: (Confirm or remove):"
-//   - "Campus hostel availability is confirmed." at the end of the last FAQ
-//     answer: the hostel bullet above says availability still has to be confirmed
-// Each item is listed in Performance-Audit/bihar-landing-page-2026-12-16.md.
+// Source of truth: the client's updated Bihar page document ("Pasted
+// markdown(7).md", supplied 2026-12-23). It replaces the earlier text from
+// "Best PGDM College in Delhi NCR for Bihar Students.docx". Every string below
+// is copied from the document as written, in its order, including its
+// spelling, punctuation, numbers, placeholders and verification notes (for
+// example "[CONFIRM]" and "(Please verify or delete):"): the client asked for
+// them to be kept exactly. Do not reword them here; change the document and
+// copy the text again. Only trailing spaces at the ends of lines were dropped.
 //
 // Section eyebrows (EYEBROWS) are short navigation labels for the page design;
 // they are not in the document.
@@ -27,11 +17,11 @@ import type { CtaButton, LabelledItem } from "@/data/haryana-landing-content";
 export const BIHAR_PATH = "/pgdm-colleges-in-delhi-ncr-for-bihar-students";
 
 export const BIHAR_SEO = {
-  /** DOCX "Description Meta Tag" (the title tag), less its full stop, plus the site name. */
+  /** Document "Description Meta Tag" (the title tag), less its full stop, plus the site name. */
   title: "Best PGDM Colleges in Delhi NCR for Bihar Students | FOSTIIMA",
-  /** DOCX "Meta Desc", as written. */
+  /** Document "Meta desc", as written. */
   description:
-    "Looking for the best PGDM college in Delhi NCR for Bihar students? Please check fees, approvals, admission procedures, and travel to Dwarka. Apply now.",
+    "Looking for the top PGDM college in Delhi NCR for Bihar students? Check fees, approvals, admission process, and transportation to Dwarka. Apply today.",
 };
 
 export const EYEBROWS = {
@@ -48,7 +38,7 @@ export const EYEBROWS = {
   enquiry: "Enquire",
 } as const;
 
-// DOCX CTAs, mapped to the site's existing forms (src/lib/open-form.ts):
+// Document CTAs, mapped to the site's existing forms (src/lib/open-form.ts):
 // application → Apply Online; counsellor, eligibility, report and hostel
 // requests → Request a Call Back.
 export const CTA = {
@@ -61,32 +51,36 @@ export const CTA = {
 } as const satisfies Record<string, CtaButton>;
 
 export const BIHAR_HERO = {
-  h1: "Best PGDM College in Delhi NCR for Bihar Students: Is Fostiima Dwarka a Good Fit?",
+  h1: "Best PGDM college in Delhi NCR for Bihar students? Would Fostiima Dwarka be a good choice?",
   intro:
-    "Some of the most common queries of Bihar students while they are searching for the best PGDM colleges in Delhi NCR for Bihar students are always “Is it approved?”, “What will the cost be?” and “How far is it from home?” The PGDM course at Fostiima Business School, Dwarka, has been approved by the AICTE, is a two-year course, and is approximately 2 hours away from Patna by air. On this page, you will get to know about Approvals, PGDM Admission 2027-29, Fees, Placements, travel, and accommodation.",
+    'Some of the most frequent questions asked by students from Bihar when looking for the best PGDM colleges in Delhi NCR for Bihar students include: "Is it approved?", "What will be the total cost of my studies?" and "How close is it to my hometown?" The PGDM program offered at Fostiima Business School in Dwarka is an AICTE-approved, two-year full-time course that is located approximately two hours away from Patna via airplane. On this web page, you will find detailed information regarding the college\'s approval status, PGDM admission for the academic years 2027-2029, fees charged for the program, placements provided to graduates, as well as travel options available to students from Bihar and accommodation options available near the campus.',
   buttons: [CTA.applyNow, CTA.talkToCounsellor],
 };
 
 export const BIHAR_WHY = {
   heading: "Why Do Bihar Students Pick the Best PGDM Colleges in Delhi NCR?",
   intro:
-    "Taking a post-graduate course 1,000 km away is a significant decision. Safety, cost and career return are all factors considered by families in Patna, Gaya, Muzaffarpur, Darbhanga and Bhagalpur. Delhi NCR addresses all those concerns.",
+    "Post-graduate studies in an area that is over 1,000 kilometers from where you reside require careful consideration. There are several factors that families from Patna, Gaya, Muzaffarpur, Darbhanga, and Bhagalpur take into account when making this type of decision. These factors include:",
   points: [
     {
-      label: "Strong hiring region.",
-      text: "Delhi, Gurugram and Noida are the preferred locations for recruitment by banks, consulting companies, FMCG organizations, IT services and startups.",
+      label: "High hiring area.",
+      text: "Banks, consulting firms, FMCG companies, IT services, and start-ups have a preference for recruiting in Delhi, Gurugram, and Noida.",
     },
     {
-      label: "Direct links to Bihar.",
-      text: "Everyday connection between Patna and Gaya and Delhi via flight and night train.",
+      label: "Top Hiring Regions.",
+      text: "Delhi, Gurugram & Noida are the top choices for recruitment among banks, consulting firms, Fast Moving Consumer Goods (FMCG) organizations, Information Technology (IT) service providers, and startup companies.",
     },
     {
-      label: "Easy daily life.",
-      text: "Hindi is widely used in most of Delhi, and commuting is made easier by the Metro.",
+      label: "Direct flights to Bihar.",
+      text: "Everyday flights/trains connecting Patna with Gaya and Delhi.",
     },
     {
-      label: "Festival trips are possible.",
-      text: "The journey for Chhath and Holi is booked early, but trains are available for the route.",
+      label: "A simple daily routine.",
+      text: "Most people in Delhi speak Hindi, and the Delhi Metro makes traveling around the city easier.",
+    },
+    {
+      label: "Festival travel.",
+      text: "However, since the route has high demand during Chhath and Holi, the train reservation should be made as far in advance as possible.",
     },
   ] satisfies LabelledItem[],
 };
@@ -99,8 +93,8 @@ export const BIHAR_COMPARE = {
     { label: "Total cost:", text: "Include all of the instalments, plus travel and living expenses." },
     { label: "Placement report:", text: "Inquire about the batch year, average and median packages." },
     {
-      label: "Living arrangements:",
-      text: "Consider the hostel, PG and safety as you'll be living away from home.",
+      label: "Living arrangement:",
+      text: "Think about whether you will live at a hostel, PG or if you need to find a safe place to stay because you are moving away from your family.",
     },
   ] satisfies LabelledItem[],
   outro: "The answers to each of these are provided in the sections below.",
@@ -110,26 +104,45 @@ export const BIHAR_COMPARE = {
 export const BIHAR_PROGRAMME = {
   heading: "What Does Fostiima's PGDM Offer?",
   intro:
-    "PGDM is a two-year management diploma which is a full-time course. Unlike university courses, a PGDM institute can also make the necessary changes in its programs, as per the changing needs of the industry.",
-  /** "Specialisations:" — the names link to the existing programme pages. */
-  specialisations: [
-    { name: "Marketing", href: "/programs/pgdm-marketing" },
-    { name: "Finance", href: "/programs/pgdm-finance" },
-    { name: "HR", href: "/programs/pgdm-human-resource-management" },
-    { name: "Business Analytics", href: "/programs/business-analytics" },
-    { name: "International Business", href: "/programs/international-business" },
-  ],
-  facts: [
-    { label: "Duration:", text: "2 years" },
+    'In 2007, Fostiima was founded by alumni of IIMA. Fostiima is an acronym for "Friends Of Seventy-Three batch of IIMA." There are currently over 35 IIMA and IIT alumni involved in the management of Fostiima, curriculum development, content creation, and teaching.',
+  /**
+   * "Specializations: Marketing, Finance, Human Resource Management, Artificial
+   * Intelligence, Analytics and Operations Management, International Business"
+   * — shown exactly so (", " between names, no full stop); each name links to
+   * its existing programme page.
+   */
+  specialisations: {
+    label: "Specializations:",
+    items: [
+      { name: "Marketing", href: "/programs/pgdm-marketing" },
+      { name: "Finance", href: "/programs/pgdm-finance" },
+      { name: "Human Resource Management", href: "/programs/pgdm-human-resource-management" },
+      { name: "Artificial Intelligence, Analytics and Operations Management", href: "/programs/ai-analytics-operations" },
+      { name: "International Business", href: "/programs/international-business" },
+    ],
+  },
+  /** The next two bullets, full width under Specializations. */
+  details: [
     {
-      label: "Method:",
-      text: "Case studies, simulations, live projects, mentoring from industry professionals",
+      label: "Dual specialization:",
+      text: "Students have the option to complete two specializations that are of equal value.",
     },
-    { label: "Internship:", text: "Two-month summer internship" },
+    {
+      label: "Additional Courses:",
+      text: "Predictive Analytics, Advanced Excel, Digital Marketing, Big Data Analytics, Artificial Intelligence & Prompt Engineering, Blockchain, Power BI/Tableau, Machine Learning and more. Students will receive additional certificates if they achieve a minimum of 75% on the respective exams.",
+    },
+  ] satisfies LabelledItem[],
+  /** The last three bullets, as fact cards. */
+  facts: [
+    {
+      label: "Beyond the classroom:",
+      text: "An international exposure trip (last year's students went to Dubai), industry visits and the Vishwa AI Conclave Summit",
+    },
+    { label: "Duration:", text: "Two years, full-time" },
     { label: "Campus:", text: "Plot No. HAF-1, Dwarka Sector 9, New Delhi 110077" },
   ] satisfies LabelledItem[],
-  /** "The Fostiima PGDM programme page lists the full curriculum." */
-  curriculum: { before: "The ", link: "Fostiima PGDM programme page", after: " lists the full curriculum.", href: "/programs/pgdm" },
+  /** "The Fostiima PGDM programme page has the full curriculum." */
+  curriculum: { before: "The ", link: "Fostiima PGDM programme page", after: " has the full curriculum.", href: "/programs/pgdm" },
   image: {
     src: "/home/campus/campus02.webp",
     width: 743,
@@ -141,38 +154,38 @@ export const BIHAR_PROGRAMME = {
 export const BIHAR_APPROVALS = {
   heading: "Is the PGDM Approved? Which Entrance Score is Best?",
   intro:
-    "Approval includes loans, employer checks, and post-course options. Never take a college's word for it.",
-  /** "The approval records … are posted on Fostiima's accreditation web page." */
+    "Approval of the loan, employment verification by the employer, and potential employment after graduation. Always verify with the college.",
+  /** "The approval records … have been uploaded on Fostiima's accreditation web page." */
   aicte: {
     label: "AICTE:",
-    before: "PGDM is AICTE Approved. The approval records for 2025-26 and 2026-27 are posted on Fostiima's ",
+    before: "PGDM has been approved by AICTE. The approval records for 2025-26 and 2026-27 have been uploaded on Fostiima's ",
     link: "accreditation web page",
     after: ".",
     href: "/awards-accreditation",
   },
   aiu: { label: "AIU:", text: "Fostiima states that AIU treats the two-year PGDM as equal to an MBA." },
+  /** This bullet has no label in the document, so its card has no heading. */
   scores: {
-    label: "Scores accepted:",
-    text: "CAT, XAT, CMAT or FEAT, Fostiima's own test. Whether GMAT, MAT, and ATMA are accepted or not.",
+    text: "Scores that can be submitted to Fostiima include CAT, XAT, CMAT, or FEAT (Fostiima's Own Test). I do not know if GMAT, MAT, and ATMA can also be used for admission.",
   },
   noScore:
-    "If you don't have a score yet, there's no need to worry. Check out the institute-level path with the admissions team.",
+    "If you don't have a score at this time, please do not worry. You can contact our admissions team regarding the institute-level process.",
 };
 
 export const BIHAR_ADMISSION = {
   heading: "How Does PGDM Admission 2027-29 Work for Bihar Students?",
   intro:
-    "For Bihar applicants, a normal process is followed. There is no separate quota for Bihar in Fostiima. Establish confirmation of any provisions at the state level.",
+    "For Bihar applicants, the normal process will be used. Fostiima does not have a separate Bihar quota. Confirm if there are any specific rules/provisions at the State Level.",
   steps: [
     {
-      label: "Check eligibility.",
-      text: "Pass a recognised university. Applications from final-year students might be accepted.",
+      label: "Review if you meet the requirements.",
+      text: "If you have completed a degree at an accredited university. Final-year students may submit an application.",
     },
-    { label: "Apply online.", text: "Add your CAT, XAT, CMAT or FEAT score to the form." },
+    { label: "Apply online.", text: "Add your CAT, XAT, CMAT, or FEAT score to the form." },
     { label: "Take the written test.", text: "Your academic record is reviewed as well." },
     {
-      label: "Attend the GD and personal interview.",
-      text: "Ask if they can do this online for outstation students.",
+      label: "Attend the Group Discussion (GD) and Personal Interview.",
+      text: "Check to see if there is an option to complete these parts of the application process remotely for those who are from outside of town.",
     },
     { label: "Accept the offer.", text: "Pay to reserve a seat." },
   ] satisfies LabelledItem[],
@@ -185,52 +198,58 @@ export const BIHAR_ADMISSION = {
     "Passport-size photographs",
     "Bihar domicile or caste certificate, if a scholarship or loan needs it",
   ],
+  /** The document's last bullet in this section, shown under the papers list. */
+  dates: { label: "Dates:", text: "2027-29 application deadline [CONFIRM]. Admission Day." },
   buttons: [CTA.startApplication],
 };
 
 export const BIHAR_FEES = {
   heading: "What Are the Fees, and Can You Get a Loan or Scholarship?",
-  /** "The Fostiima fee structure has the official schedule." links to the Fee Structure page. */
+  /** "… can be found on the Fostiima website under their fee structure." links to the Fee Structure page. */
   intro: {
-    before: "The total PGDM fee for 2027-29 is ₹11,95,000, paid in instalments. The ",
-    link: "Fostiima fee structure",
-    after: " has the official schedule.",
+    before:
+      "The total cost of the PGDM program (2027-29) will be ₹11,95,000. This amount can be paid in installments. The official schedule for payment can be found on the Fostiima website under their ",
+    link: "fee structure",
+    after: ".",
     href: "/fee-structure",
   },
   table: {
-    columns: ["Item", "Amount / due date"],
+    columns: ["Amount", "Due date"],
     rows: [
-      ["Total fee (2 years)", "₹11,95,000"],
-      ["1st instalment, after offer letter", "₹75,000"],
-      ["2nd instalment, within 30 days of registration", "₹2,50,000"],
-      ["3rd instalment, by 14.08.2027", "₹3,00,000"],
-      ["4th instalment, by 15.01.2028", "₹2,25,000"],
-      ["5th instalment, by 01.04.2028", "₹1,25,000"],
-      ["6th instalment, by 14.06.2028", "₹1,20,000"],
-      ["7th instalment, by 01.08.2028", "₹1,00,000"],
-      ["Application kit", "₹1,200"],
+      ["Rs. 75,000/-", "Payable immediately upon receipt of offer letter"],
+      ["Rs. 2,50,000/-", "Payable within 30 days of registration"],
+      ["Rs. 3,00,000/-", "Payable on or before 14.08.2027"],
+      ["Rs. 2,25,000/-", "Payable on or before 15.01.2028"],
+      ["Rs. 1,25,000/-", "Payable on or before 01.04.2028"],
+      ["Rs. 1,20,000/-", "Payable on or before 14.06.2028"],
+      ["Rs. 1,00,000/-", "Payable on or before 01.08.2028"],
     ],
+    /** The table's closing line, across both columns. */
+    total: "Total amount: Rs. 11,95,000/-",
   },
   inclusions:
-    "The fee includes a laptop, books and study material, a leadership camp and an international exposure programme. A passport will be required.",
-  livingCosts: "Add living expenses to this too, since you will be away from home.",
+    "Fees include a laptop computer, books and study materials, a leadership camp, and an international travel opportunity. An active passport is necessary.",
+  livingCosts: "Also include the costs of being on your own (living expenses) as you will be away from home.",
   loans: {
     label: "Loans:",
-    text: "PGDM courses are funded by the nationalised banks that have branches in Bihar and are approved by AICTE. Loans up to ₹4 lakh are processed without providing any security and the greater amount is processed according to banks' norms. Inquire if this programme is covered by the Bihar Student Credit Card scheme.",
+    text: "PGDM programs receive funding from Nationalized Banks that have branch locations throughout Bihar and are accredited through the All India Council for Technical Education (AICTE). Up to ₹4 lakhs of loan money can be obtained with no requirement of collateral and amounts above that will be based on each individual bank's rules. Ask whether or not the program being applied for is eligible for the Bihar Student Credit Card Scheme.",
   },
-  scholarships: { label: "Scholarships:", text: "Fostiima offers scholarships to deserving students." },
+  /** This line has no label in the document, so its card has no heading. */
+  scholarships: { text: "Fostiima provides scholarships to students who deserve it." },
 };
 
 export const BIHAR_PLACEMENTS = {
   heading: "What Do Verified Placement Figures Show?",
-  intro: "The figures are taken from the placement report by Fostiima.",
+  intro:
+    "The data was derived from the Fostiima placement report. Please confirm the batch year and then review all three of your packages to ensure there are no unusual trends in comparison to the national averages (i.e., if the median package is higher than the average package).",
   figures: [
     { label: "Highest package:", value: "₹30 LPA" },
     { label: "Average package:", value: "₹11.20 LPA" },
     { label: "Median package:", value: "₹11.60 LPA" },
+    { label: "Placement rate:", value: "100%" },
   ],
   recruiters:
-    "The recruiters mentioned were: Deloitte, KPMG, Colgate-Palmolive, Mondelēz, Wipro, Infosys, Axis Bank, ICICI Bank, Kotak Mahindra Bank, IndusInd Bank, Tata Chemicals and others.",
+    "The hiring companies that were mentioned included Deloitte, KPMG, Colgate-Palmolive, Mondelez International, Wipro, Infosys Technologies, Axis Bank, ICICI Bank, Kotak Mahindra Bank, IndusInd Bank, Tata Chemicals and several others.",
   /** "Refer to the placement report for batch information." */
   report: { before: "Refer to the ", link: "placement report", after: " for batch information.", href: "/placement/final-placements" },
   buttons: [CTA.placementReport],
@@ -239,7 +258,7 @@ export const BIHAR_PLACEMENTS = {
 export const BIHAR_TRAVEL = {
   heading: "Getting from Patna and Other Bihar Cities to Dwarka",
   intro:
-    "Most students take an overnight train to Delhi and then transfer to a metro. Use these as a guideline and confirm with current timetables before booking.",
+    "Students typically travel via an overnight train to Delhi, followed by a metro ride. These directions are provided as a general reference; please check current schedules prior to making reservations.",
   columns: ["Start", "Way to reach Delhi", "Approx. time"],
   rows: [
     {
@@ -274,28 +293,27 @@ export const BIHAR_TRAVEL = {
     },
   ],
   nearCampus:
-    "The metro to Dwarka from New Delhi station takes about 45 minutes. The campus is approximately 15 km from the airport and 22 km from New Delhi station by road. The distance between the stations of Dwarka Sector 9 and 10 is approximately 0.7 to 1 km.",
-  important: {
-    label: "Important:",
-    text: "Many trains run overnight, arriving in the morning, so make sure you have your first night's sleep sorted before you leave.",
-  },
+    "The campus is roughly 15 km from Delhi airport by road. Dwarka Sector 9 and Sector 10 metro stations are around 0.7 to 1 km from the campus.",
 };
 
 export const BIHAR_STAY = {
-  heading: "Living in Dwarka: Hostels, PGs and First-Week Tips",
+  heading: "Living in Dwarka: Hostels, PGs",
   intro:
-    "Students from nearby states may be able to commute from home. This is important for students from Bihar; that is, you will most likely reside in the vicinity of the campus. The layout of Wards in Dwarka makes the process of house-hunting relatively easy.",
+    "Students who live in other states can possibly travel back and forth between their homes and the college. This is very important for students from Bihar, because they are likely to stay close to campus. In Dwarka, the way Wards are set up makes finding a place to live fairly simple.",
   options: [
-    { label: "PGs and flats:", text: "Single, double or triple sharing in adjoining PGs or flats." },
+    { label: "On-campus hostel:", text: "[confirm availability, seats/room number, fees, rules]" },
+    {
+      label: "PG accommodation / Flat share:",
+      text: "Individual, two-person, or three-person occupancy within adjacent PG accommodations or shared apartments. Rental charges: (Please verify or delete):",
+    },
     {
       label: "Food:",
-      text: "Tiffin service, mess options and local food are available. Inquire about vegetarian options if necessary.",
+      text: "Mess service, tiffin services, and local food can be found. Ask about vegetarian alternatives if you need to.",
     },
     {
       label: "Safety:",
-      text: "Choose a registered PG, ask if they have CCTV, and ask if curfew is enforced; have a relative check it if possible.",
+      text: "Hire a registered PG, inquire about their use of CCTV, and find out whether there are any curfews in place; consider having someone from your family inspect the facility.",
     },
-    { label: "First Week:", text: "Come early and settle your room, metro card, and local bank account." },
   ] satisfies LabelledItem[],
   buttons: [CTA.hostelDetails],
 };
@@ -307,43 +325,44 @@ export const BIHAR_FAQS = [
     id: "bihar-best-pgdm-colleges",
     question: "Which are the best PGDM colleges in Delhi NCR for Bihar students?",
     answer:
-      "No one college is right for everybody. Check AICTE approval, full cost, placement reports, and hostel facilities. Considering its metro connectivity and industry-driven PGDM, Fostiima in Dwarka is a must-add to your list. If you're unable to visit, request a virtual campus tour.",
+      "A college is not always the best option for everyone. You should consider the following factors when selecting a college: AICTE approval, total expenses, placement statistics, and residential accommodation. In addition to being connected to the metro system and providing an industry-based PGDM program, Fostiima in Dwarka would be a good addition to your list of potential colleges. If you are unable to physically visit the campus, you may ask for a virtual tour of the campus.",
   },
   {
     id: "bihar-apply-from-bihar",
     question: "Can I apply from Bihar for PGDM admission 2027-29?",
     answer:
-      "Yes. There is no restriction for students from any state, and they are required to have a graduation degree along with a valid CAT, XAT, CMAT, or FEAT score. Inquire with the admissions office about interviews for outstation students conducted online, and confirm the interview date that is currently open before travelling.",
+      "Yes. There is no geographic limitation for students applying to this program. All applicants must hold a bachelor's degree and submit either a valid CAT, XAT, CMAT, or FEAT score. Applicants should contact the admissions office to determine if there will be an option for them to take part in an online interview. Applicants should also verify the current date of the interview prior to making travel arrangements.",
   },
   {
     id: "bihar-travel-from-patna",
     question: "How long does it take to reach Dwarka from Patna?",
     answer:
-      "The airfare from Patna to Delhi takes about 1:40 minutes to 2 hours. It takes approximately 12 hours by train. Count the time it takes to get to and from the airport or metro. Obtain the current timetables of the trains and planes before making a reservation.",
+      "The average flight time from Patna to Delhi is between one hour and forty minutes and two hours. The average train travel time is about twelve hours. Take into account how long it will take you to reach and leave the airport or metro. Find out what the current schedules are for trains and flights prior to booking.",
   },
   {
     id: "bihar-cost-and-loan",
-    question: "What does the PGDM cost, and can I borrow for it?",
+    question: "What does the PGDM cost, and can I take a loan for it?",
     answer:
-      "The total is ₹11,95,000 for 2027-29, in instalments. Nationalised banks provide education loans, which can be availed up to ₹4 lakh without any collateral. Loans are issued according to the rules of the bank if they are larger. Inquire about the acceptance of the Bihar Student Credit Card.",
+      "The total cost is INR 1,195,000 for the years 2027-2029, to be paid in installments. Nationalized banks offer education loans; however, if you require a loan of less than INR 4 lakhs, you will not have to provide any form of collateral. Loans greater than INR 4 lakhs are disbursed based on the rules and regulations set by each individual bank. You may also want to ask whether your institution accepts the Bihar Student Credit Card.",
   },
   {
     id: "bihar-pgdm-mba",
     question: "Does the PGDM count as an MBA?",
     answer:
-      "According to Fostiima, the PGDM program at AIU is a two-year program that's equivalent to an MBA. If you're applying for a government position or a PhD, always refer to the employer's or university's own eligibility conditions first.",
+      "The PGDM program at AIU is a two-year course and is equivalent to an MBA as stated by Fostiima. Always check with the organization that you are applying to (i.e., a government job) or school (i.e., a PhD) to see what their specific requirements are prior to applying.",
   },
   {
     id: "bihar-dwarka-safety",
     question: "Will I be safe living in Dwarka?",
     answer:
-      "Dwarka is a metro-connected planned residential area with shops and plenty of PGs. Safety varies from property to property, so please discuss CCTV, curfew timings, and meals before paying a deposit.",
+      "Dwarka is an urban residential area that has been developed as a metro-connected community with many stores and PG accommodations. The safety of the various PG accommodations can vary from property to property; therefore, it would be beneficial to ask about CCTV, curfew hours, and meal options prior to making a down payment. Hostels on campus are available.",
   },
 ] as const;
 
 export const BIHAR_ENQUIRY = {
   heading: "Enquiry Form",
-  text: "Applying from Bihar? Share your information with our admissions team, and they will call you back with dates, fees, and scholarship information.",
-  // The site's existing enquiry forms: Request a Call Back and Apply Online.
+  text: "Our Admissions Team will contact you if you apply from Bihar. They will provide you with application deadlines, program costs, and available scholarships.",
+  // The document gives no buttons here; the existing two (the site's Request a
+  // Call Back and Apply Online forms) are kept.
   buttons: [CTA.talkToCounsellor, CTA.applyNow],
 };

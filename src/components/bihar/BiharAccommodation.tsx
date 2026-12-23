@@ -3,10 +3,10 @@ import { Eyebrow } from "@/components/haryana/HaryanaUi";
 import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_STAY } from "@/data/bihar-landing-content";
 
-// DOCX "Living in Dwarka: Hostels, PGs and First-Week Tips" in the Haryana
-// page's navy hostel/PG strip (HaryanaAccommodation.tsx). On this page it stays
-// its own section, in its own place after Travel: eyebrow, H2 and intro beside
-// the "Get Hostel Details" button, then the four DOCX tips.
+// Document "Living in Dwarka: Hostels, PGs" in the Haryana page's navy
+// hostel/PG strip (HaryanaAccommodation.tsx). On this page it stays its own
+// section, in its own place after Travel: eyebrow, H2 and intro beside the
+// "Get Hostel Details" button, then the document's four bullets.
 export default function BiharAccommodation() {
   return (
     <section id="accommodation" className={`${HY_WHITE} scroll-mt-24`}>

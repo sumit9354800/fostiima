@@ -1,4 +1,4 @@
-import { MoonStar, TrainFront } from "lucide-react";
+import { TrainFront } from "lucide-react";
 
 import { BODY_TEXT, SectionHeading } from "@/components/haryana/HaryanaUi";
 import { HY_TINT } from "@/components/haryana/haryana-layout";
@@ -10,9 +10,9 @@ const DT = "text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400";
 // one white card per starting city, in the table's order, each showing the
 // row's route and approximate time under the table's three column names.
 // There is no highway grouping here (the Bihar rows have none). Below: the
-// near-campus paragraph and the "Important:" note.
+// near-campus paragraph.
 export default function BiharTravel() {
-  const { columns, rows, nearCampus, important } = BIHAR_TRAVEL;
+  const { columns, rows, nearCampus } = BIHAR_TRAVEL;
 
   return (
     <section id="travel" className={`${HY_TINT} scroll-mt-24`}>
@@ -43,17 +43,9 @@ export default function BiharTravel() {
           ))}
         </ul>
 
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          <div className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
-            <TrainFront size={22} className="mt-1 shrink-0 text-[#c31e3b]" aria-hidden="true" />
-            <p className="text-sm leading-7 text-slate-600 sm:text-[15px]">{nearCampus}</p>
-          </div>
-          <div className="flex gap-4 rounded-2xl border border-slate-200 border-l-4 border-l-[#c31e3b] bg-white p-6 sm:p-7">
-            <MoonStar size={22} className="mt-1 shrink-0 text-[#c31e3b]" aria-hidden="true" />
-            <p className="text-sm leading-7 text-slate-600 sm:text-[15px]">
-              <strong className="font-bold text-[#172f59]">{important.label}</strong> {important.text}
-            </p>
-          </div>
+        <div className="mt-6 flex gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+          <TrainFront size={22} className="mt-1 shrink-0 text-[#c31e3b]" aria-hidden="true" />
+          <p className="text-sm leading-7 text-slate-600 sm:text-[15px]">{nearCampus}</p>
         </div>
       </div>
     </section>

@@ -1,13 +1,13 @@
-import { Briefcase, CalendarHeart, Languages, TrainFront } from "lucide-react";
+import { Briefcase, Building2, CalendarHeart, Languages, TrainFront } from "lucide-react";
 
 import { BODY_TEXT, CARD, CardCircle, CardNumber, SectionHeading } from "@/components/haryana/HaryanaUi";
 import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import { EYEBROWS, BIHAR_WHY } from "@/data/bihar-landing-content";
 
-const ICONS = [Briefcase, TrainFront, Languages, CalendarHeart];
+const ICONS = [Briefcase, Building2, TrainFront, Languages, CalendarHeart];
 
 // Layout of the reference page's "The FOSTIIMA Difference" section: heading
-// beside the intro, then four numbered icon cards (one per DOCX bullet).
+// beside the intro, then one numbered icon card per document bullet (five).
 export default function BiharWhyDelhiNcr() {
   return (
     <section id="why-delhi-ncr" className={`${HY_WHITE} scroll-mt-24`}>
@@ -26,7 +26,7 @@ export default function BiharWhyDelhiNcr() {
           <p className={BODY_TEXT}>{BIHAR_WHY.intro}</p>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {BIHAR_WHY.points.map((point, index) => {
             const Icon = ICONS[index];
 

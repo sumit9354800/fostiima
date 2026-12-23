@@ -19,6 +19,18 @@ export const QUALIFYING_EXAM_OPTIONS = [
   "SNAP",
 ] as const;
 
+// Where the admission form is embedded, when that is not one of the form's
+// usual admission pages. Sent by the form as `origin` and checked against
+// this list by the API. No origin = the form's usual admission placements
+// (/pgdm-admission and the state landing pages), exactly as before.
+export const ENQUIRY_ORIGINS = ["contact-us"] as const;
+
+export type EnquiryOrigin = (typeof ENQUIRY_ORIGINS)[number];
+
+export const ENQUIRY_ORIGIN_LABELS: Record<EnquiryOrigin, string> = {
+  "contact-us": "Contact Us page",
+};
+
 export function isOneOf<T extends string>(
   options: readonly T[],
   value: string,

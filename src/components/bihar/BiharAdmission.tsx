@@ -7,8 +7,9 @@ import { EYEBROWS, BIHAR_ADMISSION } from "@/data/bihar-landing-content";
 
 // The DOCX's five numbered steps as the Haryana page's admission timeline
 // (HaryanaAdmission.tsx): numbered red circles joined by a line, horizontal on
-// desktop and vertical on phones. Then "Papers to have on hand:" and the
-// "Start Your Application" button in a white panel.
+// desktop and vertical on phones. Then "Papers to have on hand:", the
+// document's "Dates:" line and the "Start Your Application" button in a white
+// panel.
 //
 // The Haryana page also shows a duration / total fee / scholarships strip
 // here. Those values sit in other sections of this page's DOCX, so the strip
@@ -70,6 +71,10 @@ export default function BiharAdmission() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
+                <strong className="font-bold text-[#172f59]">{BIHAR_ADMISSION.dates.label}</strong>{" "}
+                {BIHAR_ADMISSION.dates.text}
+              </p>
             </div>
 
             <HaryanaCtaButtons buttons={BIHAR_ADMISSION.buttons} tone="light" />

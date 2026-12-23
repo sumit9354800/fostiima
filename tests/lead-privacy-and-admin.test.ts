@@ -3,7 +3,7 @@
 
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 import {
@@ -183,10 +183,18 @@ describe("isConfirmedLeadResponse (success-only lead events)", () => {
 });
 
 describe("Form submit flow: lead events fire once, after success, before /thank-you", () => {
+  // The Contact Us page now uses AdmissionEnquiryForm (origin="contact-us"),
+  // so this one form fires "admission" or "contact" through `leadType`; the
+  // old ContactForm component was removed (December 2026).
   const forms = [
-    { file: "src/components/forms/AdmissionEnquiryForm.tsx", call: 'pushLeadEvent(window, "admission")' },
-    { file: "src/components/forms/ContactForm.tsx", call: 'pushLeadEvent(window, "contact")' },
+    { file: "src/components/forms/AdmissionEnquiryForm.tsx", call: "pushLeadEvent(window, leadType)" },
   ];
+
+  test('AdmissionEnquiryForm: lead type is "contact" only for origin="contact-us", else "admission"', () => {
+    const text = readFileSync(path.resolve("src/components/forms/AdmissionEnquiryForm.tsx"), "utf8");
+    assert.ok(text.includes('const leadType: LeadType = origin === "contact-us" ? "contact" : "admission";'));
+    assert.ok(!existsSync(path.resolve("src/components/forms/ContactForm.tsx")), "old ContactForm removed");
+  });
 
   for (const { file, call } of forms) {
     test(`${path.basename(file)}: exactly one lead event, between the success check and router.push`, () => {

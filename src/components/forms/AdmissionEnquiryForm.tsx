@@ -12,7 +12,11 @@ import {
 } from "lucide-react";
 import { INDIAN_STATES } from "@/data/indian-states";
 import { normalizeIndianMobile } from "@/lib/phone";
-import { isConfirmedLeadResponse, pushLeadEvent } from "@/lib/lead-events";
+import {
+  isConfirmedLeadResponse,
+  pushLeadEvent,
+  type LeadType,
+} from "@/lib/lead-events";
 import { createSubmissionGuard } from "@/lib/submission-guard";
 import TurnstileWidget, {
   TURNSTILE_SITE_KEY,
@@ -23,6 +27,7 @@ import {
   GRADUATION_STATUS_OPTIONS,
   QUALIFYING_EXAM_LABEL,
   QUALIFYING_EXAM_OPTIONS,
+  type EnquiryOrigin,
 } from "@/lib/admission-form-options";
 
 // Simple visual CAPTCHA. For strong bot protection, also validate a server-side
@@ -86,8 +91,26 @@ const initialValues: FormValues = {
   consent: false,
 };
 
-export default function AdmissionEnquiryForm() {
+type AdmissionEnquiryFormProps = {
+  // Where the form is embedded, when it is not one of its usual admission
+  // pages. Omitted on /pgdm-admission and the state landing pages, which keep
+  // the original behaviour exactly. "contact-us" (the Contact Us page):
+  // - the API labels the notification email "Contact Us page";
+  // - GTM gets the Contact page's existing `contact_lead` event (not
+  //   `generate_lead`), and the Google Ads admission conversion and the
+  //   admission Thank You dataLayer push are not sent, so Contact Us
+  //   enquiries are not counted as PGDM admission-page leads.
+  origin?: EnquiryOrigin;
+};
+
+export default function AdmissionEnquiryForm({
+  origin,
+}: AdmissionEnquiryFormProps = {}) {
   const router = useRouter();
+  // GTM lead type: Contact Us keeps its own event; everything else is an
+  // admission lead, as before.
+  const leadType: LeadType = origin === "contact-us" ? "contact" : "admission";
+  const isAdmissionPlacement = origin === undefined;
   const [values, setValues] = useState<FormValues>(initialValues);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -195,6 +218,7 @@ export default function AdmissionEnquiryForm() {
           mobile: cleanedMobile,
           ...(attribution ? { attribution } : {}),
           ...(TURNSTILE_SITE_KEY ? { turnstileToken } : {}),
+          ...(origin ? { origin } : {}),
         }),
       });
 
@@ -217,9 +241,11 @@ export default function AdmissionEnquiryForm() {
       // One GTM lead event, only after the API confirmed the lead was saved.
       // No personal data: no email, phone, name or attribution (see
       // src/lib/lead-events.ts). Never throws, so navigation is not blocked.
-      pushLeadEvent(window, "admission");
+      // "admission" (generate_lead) on admission pages; "contact"
+      // (contact_lead) on Contact Us.
+      pushLeadEvent(window, leadType);
 
-      if (typeof (
+      if (isAdmissionPlacement && typeof (
         window as Window & {
           gtag?: (
             command: string,
@@ -246,13 +272,16 @@ export default function AdmissionEnquiryForm() {
       // Client requirement (Thank You DataLayer): the submitted email and
       // phone, pushed once after the API confirmed the enquiry, immediately
       // before navigating to /thank-you. Values are the ones sent to the API.
-      const submittedEmail = values.email;
-      const submittedPhone = cleanedMobile;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        email: submittedEmail,
-        phone: submittedPhone,
-      });
+      // Admission pages only (the Contact Us page never sent it).
+      if (isAdmissionPlacement) {
+        const submittedEmail = values.email;
+        const submittedPhone = cleanedMobile;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          email: submittedEmail,
+          phone: submittedPhone,
+        });
+      }
 
       // Common Thank You page; carries the UTM parameters only.
       router.push(thankYouPath(attribution));

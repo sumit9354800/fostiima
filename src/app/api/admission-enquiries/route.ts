@@ -8,6 +8,8 @@ import {
 } from "@/lib/lead-attribution";
 import { isTurnstileEnforced, verifyTurnstile } from "@/lib/turnstile";
 import {
+  ENQUIRY_ORIGINS,
+  ENQUIRY_ORIGIN_LABELS,
   GRADUATION_STATUS_OPTIONS,
   QUALIFYING_EXAM_LABEL,
   QUALIFYING_EXAM_OPTIONS,
@@ -31,6 +33,8 @@ type AdmissionEnquiryBody = {
   source?: unknown;
   attribution?: unknown;
   turnstileToken?: unknown;
+  // Optional embed location (ENQUIRY_ORIGINS), e.g. "contact-us".
+  origin?: unknown;
 };
 
 function cleanText(value: unknown, maxLength: number): string {
@@ -62,6 +66,8 @@ function createAdmissionEmail(data: {
   qualifyingExam: string;
   remarks: string;
   attributionRows: [string, string][];
+  // Label of the embed location (ENQUIRY_ORIGIN_LABELS), when one was sent.
+  submittedFrom?: string;
 }) {
   const row = (label: string, value: string) => `
     <tr>
@@ -101,6 +107,7 @@ function createAdmissionEmail(data: {
               </div>
               <p style="margin-top:24px;font-weight:700;color:#061a3a">Lead Attribution</p>
               <table style="width:100%;border-collapse:collapse">
+                ${data.submittedFrom ? row("Submitted From", data.submittedFrom) : ""}
                 ${data.attributionRows.map(([label, value]) => row(label, value)).join("")}
               </table>
               <p style="margin-top:24px;color:#94a3b8;font-size:12px">
@@ -143,6 +150,11 @@ export async function POST(request: Request) {
     const { attribution, classification, source } = resolveLeadAttribution(
       body.attribution,
     );
+    // Embed location. Unknown values are ignored (treated as no origin), so
+    // a tampered value can never break a real enquiry or reach the email.
+    const originValue = cleanText(body.origin, 50);
+    const origin = isOneOf(ENQUIRY_ORIGINS, originValue) ? originValue : null;
+    const submittedFrom = origin ? ENQUIRY_ORIGIN_LABELS[origin] : undefined;
 
     if (
       !fullName ||
@@ -298,7 +310,9 @@ export async function POST(request: Request) {
         from: fromEmail,
         to: [toEmail],
         replyTo: email,
-        subject: `New Admission Enquiry — ${fullName}`,
+        subject: submittedFrom
+          ? `New Admission Enquiry (${submittedFrom}) — ${fullName}`
+          : `New Admission Enquiry — ${fullName}`,
         html: createAdmissionEmail({
           fullName,
           mobile,
@@ -310,6 +324,7 @@ export async function POST(request: Request) {
           qualifyingExam,
           remarks,
           attributionRows: attributionSummary(attribution, classification),
+          submittedFrom,
         }),
       });
 
