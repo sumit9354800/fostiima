@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { prisma } from "@/lib/prisma";
 import BlogEditor from "@/components/admin/blog/BlogEditor";
+import { parseCtaData, parseListData } from "@/lib/blog-blocks";
 
 type EditBlogPageProps = {
   params: Promise<{
@@ -116,6 +117,40 @@ export default async function EditBlogPage({
           typeof data.caption === "string"
             ? data.caption
             : block.content || "",
+      };
+    }
+
+    // Lists keep their items and bullet/numbered style. Before this, a saved
+    // list fell through to an empty paragraph, which the editor then dropped
+    // on the next save.
+    if (block.type === "list") {
+      const list = parseListData(block.data);
+
+      return {
+        id: block.id,
+        type: "list" as const,
+        content: "",
+        list: {
+          items: list.items.length > 0 ? list.items : [""],
+          ordered: list.ordered,
+        },
+      };
+    }
+
+    if (block.type === "cta") {
+      const cta = parseCtaData(block.data);
+      const raw = data as { text?: unknown; buttonLabel?: unknown; buttonHref?: unknown };
+
+      return {
+        id: block.id,
+        type: "cta" as const,
+        content: "",
+        // An unusable saved CTA still loads its values so they can be fixed.
+        cta: cta ?? {
+          text: typeof raw.text === "string" ? raw.text : "",
+          buttonLabel: typeof raw.buttonLabel === "string" ? raw.buttonLabel : "",
+          buttonHref: typeof raw.buttonHref === "string" ? raw.buttonHref : "",
+        },
       };
     }
 

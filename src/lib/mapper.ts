@@ -1,5 +1,6 @@
 import { BlogStatus } from "@/generated/prisma/enums";
 import type { BlogPost } from "@/types/blog";
+import { parseCtaData, parseListData } from "@/lib/blog-blocks";
 
 type DbBlogBlock = {
   id: string;
@@ -95,16 +96,18 @@ export function mapBlocks(
                 : undefined,
           };
 
-        case "list":
-          return {
-            type: "list",
-            items: Array.isArray(data?.items)
-              ? data.items.filter(
-                  (item: unknown): item is string =>
-                    typeof item === "string",
-                )
-              : [],
-          };
+        case "list": {
+          const list = parseListData(data);
+          return list.ordered
+            ? { type: "list", items: list.items, ordered: true }
+            : { type: "list", items: list.items };
+        }
+
+        case "cta": {
+          const cta = parseCtaData(data);
+          // A CTA without a usable button label or safe link is not shown.
+          return cta ? { type: "cta", ...cta } : null;
+        }
 
         case "table":
           return {
@@ -135,7 +138,8 @@ export function mapBlocks(
             content: block.content ?? "",
           };
       }
-    }) as BlogPost["content"];
+    })
+    .filter((block) => block !== null) as BlogPost["content"];
 }
 
 export function mapDbBlogPost(

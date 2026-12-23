@@ -28,6 +28,12 @@ import {
   BEST_MBA_DELHI_BLOG_PATH,
   BEST_MBA_DELHI_FAQS,
 } from "@/data/best-mba-colleges-delhi-blog-content";
+import {
+  MBA_ENTRANCE_EXAMS_2027_BLOG,
+  MBA_ENTRANCE_EXAMS_2027_FAQS,
+  MBA_ENTRANCE_EXAMS_2027_PATH,
+  MBA_ENTRANCE_EXAMS_2027_URL,
+} from "@/data/mba-entrance-exams-2027-blog-content";
 import { HR_FAQS } from "@/data/pgdm-hr-page-content";
 import { PLACEMENT_FAQS } from "@/data/placement-page-content";
 import { MKT_FAQS } from "@/data/pgdm-marketing-page-content";
@@ -2204,6 +2210,48 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
     {
       "@context": "https://schema.org",
       ...faqPage(`https://www.fostiima.org${BEST_MBA_DELHI_BLOG_PATH}`, BEST_MBA_DELHI_FAQS)
+    }
+  ],
+  // BlogPosting and FAQPage for the Blog 3 CMS post
+  // (src/data/mba-entrance-exams-2027-blog-content.ts, from
+  // FOSTIIMA_Blog_3_MBA_Entrance_Exams_2027_FINAL.docx). The FAQPage uses the
+  // same six FAQ objects the visible FAQ section is built from. Rendered by
+  // src/app/(site)/blog/[slug]/page.tsx only while the post is published.
+  // datePublished, dateModified and image are left out on purpose: the post is
+  // not published yet and no cover image is approved. Add them once known.
+  [MBA_ENTRANCE_EXAMS_2027_PATH]: [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": `${MBA_ENTRANCE_EXAMS_2027_URL}#blogposting`,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": MBA_ENTRANCE_EXAMS_2027_URL
+      },
+      "url": MBA_ENTRANCE_EXAMS_2027_URL,
+      "headline": MBA_ENTRANCE_EXAMS_2027_BLOG.headline,
+      "description": MBA_ENTRANCE_EXAMS_2027_BLOG.metaDescription,
+      "author": {
+        "@type": "Organization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/"
+      },
+      "publisher": {
+        "@type": "EducationalOrganization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.fostiima.org/logo.webp"
+        }
+      },
+      "articleSection": MBA_ENTRANCE_EXAMS_2027_BLOG.category,
+      "inLanguage": "en-IN",
+      "keywords": MBA_ENTRANCE_EXAMS_2027_BLOG.keywords.join(", ")
+    },
+    {
+      "@context": "https://schema.org",
+      ...faqPage(MBA_ENTRANCE_EXAMS_2027_URL, MBA_ENTRANCE_EXAMS_2027_FAQS)
     }
   ],
   // BlogPosting and FAQPage for this CMS post, values as supplied by the client

@@ -19,6 +19,17 @@ export type BlogImageBlock = {
 export type BlogListBlock = {
   type: "list";
   items: string[];
+  // true renders a numbered list (<ol>); lists saved without it are bullets.
+  ordered?: boolean;
+};
+
+export type BlogCtaBlock = {
+  type: "cta";
+  // Optional lead-in text (inline HTML, sanitized like paragraphs).
+  text: string;
+  buttonLabel: string;
+  // Site-relative path or https URL (see isSafeCtaHref).
+  buttonHref: string;
 };
 
 export type BlogTableBlock = {
@@ -32,7 +43,8 @@ export type BlogContentBlock =
   | BlogParagraphBlock
   | BlogImageBlock
   | BlogListBlock
-  | BlogTableBlock;
+  | BlogTableBlock
+  | BlogCtaBlock;
 
 export type BlogPost = {
   id: string;

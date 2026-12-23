@@ -32,8 +32,20 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { formatBlogDate } from "@/lib/blog-date";
+import { getCoverImageError } from "@/lib/blog-editor-validation";
+import {
+  isSafeCtaHref,
+  serializeListData,
+  type CtaBlockData,
+} from "@/lib/blog-blocks";
 
-type BlockType = "heading" | "paragraph" | "image" | "table";
+type BlockType = "heading" | "paragraph" | "image" | "table" | "list" | "cta";
+
+type ListData = {
+  items: string[];
+
+  ordered: boolean;
+};
 
 type TableData = {
   headers: string[];
@@ -57,6 +69,10 @@ type BlogBlock = {
   caption?: string;
 
   table?: TableData;
+
+  list?: ListData;
+
+  cta?: CtaBlockData;
 };
 
 type FormState = {
@@ -172,6 +188,12 @@ const EMPTY_BLOCK = (type: BlockType = "paragraph"): BlogBlock => ({
           rows: [["", ""]],
         },
       }
+    : {}),
+
+  ...(type === "list" ? { list: { items: [""], ordered: false } } : {}),
+
+  ...(type === "cta"
+    ? { cta: { text: "", buttonLabel: "", buttonHref: "" } }
     : {}),
 });
 
@@ -769,6 +791,36 @@ export default function BlogEditor({
     );
   };
 
+  const updateList = (
+    blockId: string,
+
+    update: (list: ListData) => ListData,
+  ) => {
+    setBlocks((previous) =>
+      previous.map((block) =>
+        block.id === blockId && block.type === "list" && block.list
+          ? { ...block, list: update(block.list) }
+          : block,
+      ),
+    );
+  };
+
+  const updateCta = (
+    blockId: string,
+
+    field: keyof CtaBlockData,
+
+    value: string,
+  ) => {
+    setBlocks((previous) =>
+      previous.map((block) =>
+        block.id === blockId && block.type === "cta" && block.cta
+          ? { ...block, cta: { ...block.cta, [field]: value } }
+          : block,
+      ),
+    );
+  };
+
   const removeBlock = (id: string) => {
     setBlocks((previous) => {
       if (previous.length === 1) {
@@ -893,8 +945,27 @@ export default function BlogEditor({
       return;
     }
 
-    if (!form.coverImage.trim()) {
-      alert("Cover image is required.");
+    // Required for publishing only; drafts can be saved without a cover.
+    const coverImageError = getCoverImageError(form.status, form.coverImage);
+
+    if (coverImageError) {
+      alert(coverImageError);
+
+      return;
+    }
+
+    const invalidCta = blocks.find(
+      (block) =>
+        block.type === "cta" &&
+        block.cta &&
+        (block.cta.buttonLabel.trim() || block.cta.buttonHref.trim()) &&
+        (!block.cta.buttonLabel.trim() || !isSafeCtaHref(block.cta.buttonHref)),
+    );
+
+    if (invalidCta) {
+      alert(
+        "Each call-to-action needs button text and a button link that starts with / or https://.",
+      );
 
       return;
     }
@@ -902,6 +973,16 @@ export default function BlogEditor({
     const cleanBlocks = blocks
 
       .filter((block) => {
+        if (block.type === "list") {
+          return Boolean(
+            block.list && serializeListData(block.list.items, block.list.ordered).items.length > 0,
+          );
+        }
+
+        if (block.type === "cta") {
+          return Boolean(block.cta?.buttonLabel.trim() && block.cta.buttonHref.trim());
+        }
+
         if (block.type === "table") {
           return Boolean(
             block.table &&
@@ -923,7 +1004,7 @@ export default function BlogEditor({
         content:
           block.type === "image"
             ? block.caption?.trim() || ""
-            : block.type === "table"
+            : block.type === "table" || block.type === "list" || block.type === "cta"
               ? ""
               : block.content.trim(),
 
@@ -944,7 +1025,17 @@ export default function BlogEditor({
 
                   rows: block.table?.rows || [],
                 }
-              : undefined,
+              : block.type === "list" && block.list
+                ? serializeListData(block.list.items, block.list.ordered)
+                : block.type === "cta" && block.cta
+                  ? {
+                      text: block.cta.text.trim(),
+
+                      buttonLabel: block.cta.buttonLabel.trim(),
+
+                      buttonHref: block.cta.buttonHref.trim(),
+                    }
+                  : undefined,
       }));
 
     if (!cleanBlocks.length) {
@@ -1334,6 +1425,24 @@ export default function BlogEditor({
                   <ImagePlus size={15} />
                   Image
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => addBlock("list")}
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600"
+                >
+                  <List size={15} />
+                  List
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => addBlock("cta")}
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#123b79]/20 bg-white px-3 py-2 text-xs font-bold text-[#123b79]"
+                >
+                  <Plus size={15} />
+                  Call to action
+                </button>
               </div>
             </div>
 
@@ -1354,7 +1463,13 @@ export default function BlogEditor({
                             ? "Paragraph"
                             : block.type === "image"
                               ? "Image"
-                              : "Table"}
+                              : block.type === "list"
+                                ? block.list?.ordered
+                                  ? "Numbered list"
+                                  : "Bullet list"
+                                : block.type === "cta"
+                                  ? "Call to action"
+                                  : "Table"}
                       </span>
                     </div>
 
@@ -1424,6 +1539,125 @@ export default function BlogEditor({
                       className="w-full resize-y rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold leading-7 text-slate-800 outline-none focus:border-[#123b79]"
                     />
                   ) : null}
+                  {block.type === "list" && block.list && (
+                    <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-3">
+                      <div
+                        role="radiogroup"
+                        aria-label="List style"
+                        className="flex flex-wrap gap-2"
+                      >
+                        {[
+                          { ordered: false, label: "Bullets", Icon: List },
+                          { ordered: true, label: "Numbers", Icon: ListOrdered },
+                        ].map(({ ordered, label, Icon }) => (
+                          <button
+                            key={label}
+                            type="button"
+                            role="radio"
+                            aria-checked={block.list?.ordered === ordered}
+                            onClick={() =>
+                              updateList(block.id, (list) => ({ ...list, ordered }))
+                            }
+                            className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-bold ${
+                              block.list?.ordered === ordered
+                                ? "border-[#123b79] bg-[#123b79] text-white"
+                                : "border-slate-200 bg-white text-slate-600"
+                            }`}
+                          >
+                            <Icon size={14} />
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <ol className="space-y-2">
+                        {block.list.items.map((item, itemIndex) => (
+                          <li key={itemIndex} className="flex items-start gap-2">
+                            <span className="mt-2.5 w-6 shrink-0 text-right text-xs font-semibold text-slate-400">
+                              {block.list?.ordered ? `${itemIndex + 1}.` : "•"}
+                            </span>
+                            <textarea
+                              value={item}
+                              rows={2}
+                              aria-label={`List item ${itemIndex + 1}`}
+                              placeholder="List item (simple HTML such as <strong> and <a href> is allowed)"
+                              onChange={(event) =>
+                                updateList(block.id, (list) => ({
+                                  ...list,
+                                  items: list.items.map((value, i) =>
+                                    i === itemIndex ? event.target.value : value,
+                                  ),
+                                }))
+                              }
+                              className="min-w-0 flex-1 resize-y rounded-md border border-slate-200 px-3 py-2 text-sm leading-6 text-slate-800 outline-none focus:border-[#123b79]"
+                            />
+                            <button
+                              type="button"
+                              title="Remove item"
+                              aria-label={`Remove list item ${itemIndex + 1}`}
+                              disabled={(block.list?.items.length ?? 0) <= 1}
+                              onClick={() =>
+                                updateList(block.id, (list) => ({
+                                  ...list,
+                                  items: list.items.filter((_, i) => i !== itemIndex),
+                                }))
+                              }
+                              className="mt-1 rounded-md p-2 text-red-500 transition hover:bg-red-50 disabled:opacity-30"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateList(block.id, (list) => ({
+                            ...list,
+                            items: [...list.items, ""],
+                          }))
+                        }
+                        className="inline-flex items-center gap-2 rounded-md border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-600"
+                      >
+                        <Plus size={14} />
+                        Add item
+                      </button>
+                    </div>
+                  )}
+                  {block.type === "cta" && block.cta && (
+                    <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-3">
+                      <label className="block text-xs font-semibold text-slate-600">
+                        Lead-in text (optional; simple HTML such as &lt;strong&gt; and &lt;a href&gt; is allowed)
+                        <textarea
+                          value={block.cta.text}
+                          rows={3}
+                          onChange={(event) => updateCta(block.id, "text", event.target.value)}
+                          className="mt-1 w-full resize-y rounded-md border border-slate-200 px-3 py-2 text-sm font-normal leading-6 text-slate-800 outline-none focus:border-[#123b79]"
+                        />
+                      </label>
+                      <div className="grid gap-3 md:grid-cols-2">
+                        <label className="block text-xs font-semibold text-slate-600">
+                          Button text
+                          <input
+                            value={block.cta.buttonLabel}
+                            onChange={(event) => updateCta(block.id, "buttonLabel", event.target.value)}
+                            placeholder="Apply Now"
+                            className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm font-normal outline-none focus:border-[#123b79]"
+                          />
+                        </label>
+                        <label className="block text-xs font-semibold text-slate-600">
+                          Button link (starts with / or https://)
+                          <input
+                            value={block.cta.buttonHref}
+                            onChange={(event) => updateCta(block.id, "buttonHref", event.target.value)}
+                            placeholder="/how-to-apply"
+                            className="mt-1 h-10 w-full rounded-md border border-slate-200 px-3 text-sm font-normal outline-none focus:border-[#123b79]"
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  )}
                   {block.type === "image" && (
                     <div className="grid gap-3 rounded-lg border border-slate-200 bg-white p-3 md:grid-cols-[1fr_220px]">
                       <div className="space-y-3">

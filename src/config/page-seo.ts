@@ -317,6 +317,15 @@ export const PAGE_SEO: Readonly<Record<string, PageSeo>> = {
     ogTitle: "Best Placement MBA Colleges in India: ROI vs Placements",
     ogDescription: "Judge the best placement MBA colleges in India by median pay, role quality and payback period, not just the highest offer.",
   },
+  "/blog/mba-entrance-exams-2027-cat-vs-xat-vs-cmat-vs-mat": {
+    // FOSTIIMA_Blog_3_MBA_Entrance_Exams_2027_FINAL.docx (December 2026), section 1.
+    // Primary keyword: mba entrance exams 2027
+    title: "MBA Entrance Exams 2027: CAT vs XAT vs CMAT vs MAT",
+    description: "Not sure which MBA entrance exam to take for 2027? Compare CAT, XAT, CMAT, MAT and CUET PG on pattern, difficulty, dates and college options.",
+    keywords: "mba entrance exams 2027, cat vs xat vs cmat vs mat, which mba entrance exam, mba entrance exam comparison",
+    ogTitle: "MBA Entrance Exams 2027: CAT vs XAT vs CMAT vs MAT",
+    ogDescription: "A simple side-by-side comparison of CAT, XAT, CMAT, MAT and CUET PG, with a clear way to pick the exam that fits your profile.",
+  },
   "/blog/mba-colleges-in-delhi-fee-structure": {
     // SEO sheet (November 2026), row 19. Primary keyword: mba colleges in delhi with fees
     title: "MBA Colleges in Delhi with Fees: Admission Guide",

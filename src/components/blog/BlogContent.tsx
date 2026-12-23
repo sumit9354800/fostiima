@@ -179,11 +179,14 @@ export default function BlogContent({
               </figure>
             );
 
-          case "list":
+          case "list": {
+            // Numbered lists render as <ol>; every other list (including
+            // lists saved before "ordered" existed) stays a bullet <ul>.
+            const ListTag = block.ordered ? "ol" : "ul";
             return (
-              <ul
+              <ListTag
                 key={index}
-                className="mb-6 mt-3 list-disc space-y-2 pl-6 text-base leading-7 text-[#30415f] sm:leading-8"
+                className={`mb-6 mt-3 ${block.ordered ? "list-decimal" : "list-disc"} space-y-2 pl-6 text-base leading-7 text-[#30415f] sm:leading-8`}
               >
                 {block.items.map((item, itemIndex) =>
                   // An item that contains a supported inline tag (for
@@ -207,7 +210,35 @@ export default function BlogContent({
                     </li>
                   ),
                 )}
-              </ul>
+              </ListTag>
+            );
+          }
+
+          case "cta":
+            return (
+              <aside
+                key={index}
+                aria-label={block.buttonLabel}
+                className="my-8 rounded-xl border border-[#dbe3ee] bg-[#f4f7fb] px-5 py-6 text-left sm:my-10 sm:px-7 sm:py-7"
+              >
+                {block.text && (
+                  <p
+                    className="mb-5 text-base font-semibold leading-7 text-[#183f78] [overflow-wrap:anywhere] sm:leading-8"
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeParagraphHtml(block.text),
+                    }}
+                  />
+                )}
+                {/* "!" overrides the blog article's [&_a] link colour and
+                    underline (src/app/(site)/blog/[slug]/page.tsx), which
+                    would otherwise turn the button text red. */}
+                <a
+                  href={block.buttonHref}
+                  className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#061a3a] px-6 py-3 text-sm font-bold text-white! no-underline! transition-colors hover:bg-[#183f78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#183f78]"
+                >
+                  {block.buttonLabel}
+                </a>
+              </aside>
             );
 
           case "table":
