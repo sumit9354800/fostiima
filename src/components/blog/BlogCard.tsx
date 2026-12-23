@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { formatBlogDate } from "@/lib/blog-date";
 import type { BlogPost } from "@/types/blog";
 
 // Hosts listed in images.remotePatterns (next.config.ts). Covers from any
@@ -114,7 +115,7 @@ export default function BlogCard({ blog, eagerImage = false }: BlogCardProps) {
               <span className="h-1 w-1 rounded-full bg-[#e5b83f]" />
 
               <span className="text-md font-medium text-slate-500">
-                {blog.publishedAt}
+                {formatBlogDate(blog.publishedAt)}
               </span>
             </>
           )}

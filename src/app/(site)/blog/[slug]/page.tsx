@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import BlogContent from "@/components/blog/BlogContent";
 import JsonLd from "@/components/seo/JsonLd";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
+import { formatBlogDate } from "@/lib/blog-date";
 import { getBlogBySlug } from "@/lib/queries";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 
@@ -119,13 +120,7 @@ export default async function BlogDetailPage({
                     dateTime={blog.publishedAt}
                     className="text-sm font-medium text-[#b8c5d8]"
                   >
-                    {new Date(
-                      blog.publishedAt,
-                    ).toLocaleDateString("en-IN", {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                    })}
+                    {formatBlogDate(blog.publishedAt)}
                   </time>
                 </>
               )}

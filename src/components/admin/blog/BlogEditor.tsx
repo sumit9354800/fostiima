@@ -31,6 +31,8 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { formatBlogDate } from "@/lib/blog-date";
+
 type BlockType = "heading" | "paragraph" | "image" | "table";
 
 type TableData = {
@@ -102,6 +104,9 @@ type BlogEditorProps = {
     author: string;
 
     status: "draft" | "published";
+
+    /** First publication date (ISO string), shown read-only. */
+    publishedAt?: string | null;
 
     metaTitle: string;
 
@@ -1171,6 +1176,12 @@ export default function BlogEditor({
 
                     <option value="published">Published</option>
                   </select>
+
+                  {initialData?.publishedAt && (
+                    <p className="mt-2 text-sm text-slate-500">
+                      Published on {formatBlogDate(initialData.publishedAt)}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

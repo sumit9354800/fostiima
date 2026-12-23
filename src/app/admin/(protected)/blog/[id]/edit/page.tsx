@@ -139,6 +139,7 @@ export default async function EditBlogPage({
         coverImageAlt: blog.coverImageAlt,
         author: blog.author,
         status: blog.status,
+        publishedAt: blog.publishedAt?.toISOString() ?? null,
         metaTitle: blog.metaTitle || "",
         metaDescription: blog.metaDescription || "",
         keywords: blog.blogKeywords.map(

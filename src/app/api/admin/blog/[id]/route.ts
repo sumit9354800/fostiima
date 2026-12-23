@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { BlogStatus } from "@/generated/prisma/client";
+import { resolvePublishedAt } from "@/lib/blog-date";
 
 type RouteContext = {
   params: Promise<{
@@ -124,7 +125,6 @@ export async function PATCH(
       coverImage,
       coverImageAlt,
       author,
-      publishedAt,
       status,
       metaTitle,
       metaDescription,
@@ -148,7 +148,7 @@ export async function PATCH(
 
     const existingBlog = await prisma.blogPost.findUnique({
       where: { id },
-      select: { id: true },
+      select: { id: true, publishedAt: true },
     });
 
     if (!existingBlog) {
@@ -198,12 +198,12 @@ export async function PATCH(
           coverImageAlt: coverImageAlt?.trim() || title.trim(),
           author: author?.trim() || "FOSTIIMA Business School",
 
-          publishedAt:
-            blogStatus === BlogStatus.published
-              ? publishedAt
-                ? new Date(publishedAt)
-                : new Date()
-              : null,
+          // The first publication date: kept on every edit and when the post
+          // is moved to Draft; set only on the first publish.
+          publishedAt: resolvePublishedAt(
+            existingBlog.publishedAt,
+            blogStatus === BlogStatus.published ? "published" : "draft",
+          ),
 
           status: blogStatus,
           metaTitle: metaTitle?.trim() || null,
