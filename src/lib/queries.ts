@@ -113,7 +113,12 @@ export const getBlogBySlug = cache(
 
       return mapDbBlogPost(post);
     },
-    ["blog-by-slug"],
+    // Bump the version whenever the shape of the cached post changes. The key
+    // is built from this callback's source and these parts only, so mapper
+    // changes alone do not change it, and on Vercel cached entries outlive a
+    // deployment. v2 (2026-12-24): posts include updatedAt (BlogPosting
+    // dateModified); v1 entries were cached without it.
+    ["blog-by-slug", "v2"],
     { tags: [CONTENT_TAGS.blog], revalidate: CONTENT_REVALIDATE_SECONDS },
   ),
 );

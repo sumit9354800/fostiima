@@ -2214,11 +2214,13 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
   ],
   // BlogPosting and FAQPage for the Blog 3 CMS post
   // (src/data/mba-entrance-exams-2027-blog-content.ts, from
-  // FOSTIIMA_Blog_3_MBA_Entrance_Exams_2027_FINAL.docx). The FAQPage uses the
-  // same six FAQ objects the visible FAQ section is built from. Rendered by
+  // FOSTIIMA_Blog_3_MBA_Entrance_Exams_2027_FINAL.docx). Rendered by
   // src/app/(site)/blog/[slug]/page.tsx only while the post is published.
-  // datePublished, dateModified and image are left out on purpose: the post is
-  // not published yet and no cover image is approved. Add them once known.
+  // datePublished, dateModified and image are not written here: the page adds
+  // them from the database (publishedAt, updatedAt and the stored cover image;
+  // withBlogPostingDates and withBlogPostingImage). The FAQPage uses the same
+  // six questions and answers as the visible FAQ section, without the visible
+  // "Q1."–"Q6." numbering.
   [MBA_ENTRANCE_EXAMS_2027_PATH]: [
     {
       "@context": "https://schema.org",
@@ -2251,7 +2253,13 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
     },
     {
       "@context": "https://schema.org",
-      ...faqPage(MBA_ENTRANCE_EXAMS_2027_URL, MBA_ENTRANCE_EXAMS_2027_FAQS)
+      ...faqPage(
+        MBA_ENTRANCE_EXAMS_2027_URL,
+        MBA_ENTRANCE_EXAMS_2027_FAQS.map((faq) => ({
+          ...faq,
+          question: faq.question.replace(/^Q\d+\.\s+/, ""),
+        })),
+      )
     }
   ],
   // BlogPosting and FAQPage for this CMS post, values as supplied by the client

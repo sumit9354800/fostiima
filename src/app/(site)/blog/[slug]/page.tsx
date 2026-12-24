@@ -7,6 +7,7 @@ import BlogContent from "@/components/blog/BlogContent";
 import JsonLd from "@/components/seo/JsonLd";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { formatBlogDate, withBlogPostingDates } from "@/lib/blog-date";
+import { withBlogPostingImage } from "@/lib/blog-structured-data";
 import { getBlogBySlug } from "@/lib/queries";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 
@@ -75,14 +76,18 @@ export default async function BlogDetailPage({
     <main className="min-h-screen bg-[#f8fafc]">
       {/* Per-post JSON-LD from src/config/structured-data.ts, published posts
           only. BlogPosting dates come from the database: datePublished is the
-          first publication (publishedAt), dateModified the last save. */}
+          first publication (publishedAt), dateModified the last save. A
+          BlogPosting with no image in its config gets the stored cover. */}
       <JsonLd
         data={
           blog.status === "published"
-            ? withBlogPostingDates(
-                PAGE_STRUCTURED_DATA[`/blog/${blog.slug}`],
-                blog.publishedAt,
-                blog.updatedAt,
+            ? withBlogPostingImage(
+                withBlogPostingDates(
+                  PAGE_STRUCTURED_DATA[`/blog/${blog.slug}`],
+                  blog.publishedAt,
+                  blog.updatedAt,
+                ),
+                blog.coverImage,
               )
             : undefined
         }

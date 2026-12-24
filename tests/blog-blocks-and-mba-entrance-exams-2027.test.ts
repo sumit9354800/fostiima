@@ -7,6 +7,8 @@ import BlogContent from "@/components/blog/BlogContent";
 import { PAGE_SEO } from "@/config/page-seo";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { isSafeCtaHref, parseCtaData, parseListData, serializeListData } from "@/lib/blog-blocks";
+import { withBlogPostingDates } from "@/lib/blog-date";
+import { withBlogPostingImage } from "@/lib/blog-structured-data";
 import { mapBlocks } from "@/lib/mapper";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 import type { BlogPost } from "@/types/blog";
@@ -282,7 +284,7 @@ describe("Blog 3 SEO", () => {
 describe("Blog 3 structured data", () => {
   const nodes = (PAGE_STRUCTURED_DATA[MBA_ENTRANCE_EXAMS_2027_PATH] ?? []) as Record<string, unknown>[];
 
-  test("one BlogPosting and one FAQPage, no invented dates or image", () => {
+  test("one BlogPosting and one FAQPage; dates and image are not hard-coded", () => {
     assert.deepEqual(nodes.map((node) => node["@type"]), ["BlogPosting", "FAQPage"]);
     const post = nodes[0];
     assert.equal(post.headline, MBA_ENTRANCE_EXAMS_2027_BLOG.headline);
@@ -290,19 +292,52 @@ describe("Blog 3 structured data", () => {
     assert.equal(post.url, MBA_ENTRANCE_EXAMS_2027_URL);
     assert.equal((post.mainEntityOfPage as { "@id": string })["@id"], MBA_ENTRANCE_EXAMS_2027_URL);
     assert.equal(post.articleSection, "MBA Entrance Exams");
+    // Added from the database when the page renders (next test).
     assert.equal("datePublished" in post, false);
     assert.equal("dateModified" in post, false);
     assert.equal("image" in post, false);
   });
 
-  test("FAQPage equals the six visible FAQs exactly", () => {
+  test("as rendered: dates from publishedAt/updatedAt in +05:30, image = stored cover", () => {
+    // The production record's values (read-only audit, 2026-12-24).
+    const cover =
+      "https://bdaddtyz0jzeqxij.public.blob.vercel-storage.com/blog/images/1798090593539-CaPwmiT1XW5ktvkRw6QfQBYy3VRf8F.webp";
+    // Same calls as src/app/(site)/blog/[slug]/page.tsx.
+    const rendered = withBlogPostingImage(
+      withBlogPostingDates(nodes, "2026-12-24T05:33:21.886Z", "2026-12-24T05:38:29.686Z"),
+      cover,
+    ) as Record<string, unknown>[];
+
+    assert.deepEqual(rendered.map((node) => node["@type"]), ["BlogPosting", "FAQPage"]);
+    assert.equal(rendered[0].datePublished, "2026-12-24T11:03:21+05:30");
+    assert.equal(rendered[0].dateModified, "2026-12-24T11:08:29+05:30");
+    assert.deepEqual(rendered[0].image, { "@type": "ImageObject", url: cover });
+    assert.equal("image" in rendered[1], false);
+    // The config object itself is not modified.
+    assert.equal("image" in nodes[0], false);
+  });
+
+  test("FAQPage: the six visible FAQs, without the visible Q1.–Q6. numbering", () => {
     const faq = nodes[1] as { "@id": string; mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
     assert.equal(faq["@id"], `${MBA_ENTRANCE_EXAMS_2027_URL}#faq`);
     const visible = MBA_ENTRANCE_EXAMS_2027_BLOCKS.flatMap((block, index, list) =>
       block.type === "heading" && block.level === 3 ? [[block.content, list[index + 1].content]] : [],
     );
     assert.equal(visible.length, 6);
-    assert.deepEqual(faq.mainEntity.map((entry) => [entry.name, entry.acceptedAnswer.text]), visible);
+
+    assert.deepEqual(faq.mainEntity.map((entry) => entry.name), [
+      "Which MBA entrance exam is the easiest to crack?",
+      "Can I still take an entrance exam for 2027 admission after CAT?",
+      "Is CAT compulsory for MBA or PGDM admission in Delhi NCR?",
+      "Can one entrance exam score be used for many colleges?",
+      "Should I take CMAT or MAT?",
+      "Is a CUET PG score valid for PGDM colleges?",
+    ]);
+    // Same questions as the visible headings, minus "Qn. "; answers identical.
+    assert.deepEqual(
+      faq.mainEntity.map((entry, index) => [`Q${index + 1}. ${entry.name}`, entry.acceptedAnswer.text]),
+      visible,
+    );
   });
 
   test("no other entry duplicates this post's JSON-LD", () => {
