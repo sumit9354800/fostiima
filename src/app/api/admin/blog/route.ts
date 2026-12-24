@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { BlogStatus } from "@/generated/prisma/client";
+import { resolvePublishedAt } from "@/lib/blog-date";
 
 type IncomingBlock = {
   type?: string;
@@ -104,7 +105,6 @@ export async function POST(request: Request) {
       coverImage,
       coverImageAlt,
       author,
-      publishedAt,
       status,
       metaTitle,
       metaDescription,
@@ -168,12 +168,13 @@ export async function POST(request: Request) {
         coverImageAlt: coverImageAlt?.trim() || title.trim(),
         author: author?.trim() || "FOSTIIMA Business School",
 
-        publishedAt:
-          blogStatus === BlogStatus.published
-            ? publishedAt
-              ? new Date(publishedAt)
-              : new Date()
-            : null,
+        // Same rule as the update route: a new post published now gets the
+        // current time as its first publication date; a draft gets none. A
+        // client-sent publishedAt is ignored.
+        publishedAt: resolvePublishedAt(
+          null,
+          blogStatus === BlogStatus.published ? "published" : "draft",
+        ),
 
         status: blogStatus,
         metaTitle: metaTitle?.trim() || null,

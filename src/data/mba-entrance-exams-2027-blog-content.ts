@@ -10,8 +10,6 @@
 //
 // Deliberately NOT included (see the Blog 3 implementation report):
 // - the author notes (SEO details, cannibalisation fix, fact-check notes);
-// - the sentence linking to /mba-colleges-in-delhi-without-cat (page does not
-//   exist yet: held until it is live);
 // - the DOCX's embedded JPG (not approved as the cover) and the two graphics
 //   (files not supplied). Their alt texts are kept in MBA_ENTRANCE_EXAMS_2027_IMAGES.
 
@@ -200,8 +198,10 @@ export const MBA_ENTRANCE_EXAMS_2027_BLOCKS: readonly CmsBlockPayload[] = [
   p(`No. CAT is required for the IIMs and some other institutes, but many AICTE-approved PGDM colleges accept XAT, CMAT or MAT as well, and some use their own selection process. Before you plan, check the college’s eligibility rules, for example in our ${link("https://www.fostiima.org/blog/mba-eligibility-admission-criteria-minimum-qualification-and-percentage-entrance-exams-2024", "MBA eligibility criteria guide")}.`),
 
   h2("What your score unlocks at FOSTIIMA"),
-  // The DOCX's last sentence (link to /mba-colleges-in-delhi-without-cat) is held.
-  p(`FOSTIIMA Business School in Dwarka offers a two-year, AICTE-approved ${link("https://www.fostiima.org/programs/pgdm", "PGDM")}. The entrance scores accepted for the 2027–29 batch, the documents you need and the group discussion and interview stages are listed on the ${link("https://www.fostiima.org/how-to-apply", "How to Apply")} page, and you can view the institute’s approval records on the ${link("https://www.fostiima.org/awards-accreditation", "awards and accreditation")} page.`),
+  // Includes the DOCX's last sentence and link exactly as written. The linked
+  // page (/mba-colleges-in-delhi-without-cat) did not exist yet on 2026-12-23;
+  // the sentence itself says "Once our dedicated page is live".
+  p(`FOSTIIMA Business School in Dwarka offers a two-year, AICTE-approved ${link("https://www.fostiima.org/programs/pgdm", "PGDM")}. The entrance scores accepted for the 2027–29 batch, the documents you need and the group discussion and interview stages are listed on the ${link("https://www.fostiima.org/how-to-apply", "How to Apply")} page, and you can view the institute’s approval records on the ${link("https://www.fostiima.org/awards-accreditation", "awards and accreditation")} page. Once our dedicated page is live, you can also read about ${link("https://www.fostiima.org/mba-colleges-in-delhi-without-cat", "MBA colleges in Delhi without CAT")}.`),
 
   h2("Quick decision checklist"),
   {

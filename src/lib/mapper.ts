@@ -29,6 +29,7 @@ type DbBlogPost = {
   coverImageAlt: string;
   author: string;
   publishedAt: Date | null;
+  updatedAt?: Date;
   status: BlogStatus;
   metaTitle: string | null;
   metaDescription: string | null;
@@ -157,6 +158,7 @@ export function mapDbBlogPost(
     publishedAt: post.publishedAt
       ? post.publishedAt.toISOString()
       : "",
+    ...(post.updatedAt ? { updatedAt: post.updatedAt.toISOString() } : {}),
     status: post.status,
     content: mapBlocks(post.blocks),
 

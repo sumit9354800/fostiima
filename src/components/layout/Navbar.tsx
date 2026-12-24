@@ -69,6 +69,13 @@ function DesktopMenuItem({ item }: DesktopMenuProps) {
   return (
     <div
       className="group relative flex h-full shrink-0 items-center"
+      // Keyboard focus inside the menu opens it, so a focused item is never
+      // invisible. A mouse click is not :focus-visible and still toggles.
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible")) {
+          setIsOpen(true);
+        }
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
           setIsOpen(false);
@@ -144,22 +151,26 @@ function DesktopSubMenuItem({ item }: DesktopMenuProps) {
     );
   }
 
+  // Opens on hover, and on focus (keyboard, or a tap on a touch screen) so
+  // its links are never focusable while hidden.
   return (
     <div className="group/sub relative">
-      <div
-        className={`flex min-h-10 cursor-default items-center justify-between gap-5 px-4 py-2.5 text-[12px] font-medium leading-tight ${
+      <button
+        type="button"
+        aria-haspopup="true"
+        className={`flex min-h-10 w-full cursor-default items-center justify-between gap-5 px-4 py-2.5 text-left text-[12px] font-medium leading-tight ${
           isActive
             ? "text-[#c31e3b]"
-            : "text-slate-700 group-hover/sub:text-[#c31e3b]"
+            : "text-slate-700 group-hover/sub:text-[#c31e3b] group-focus-within/sub:text-[#c31e3b]"
         }`}
       >
         <span>{item.label}</span>
 
         <ChevronDown size={13} className="-rotate-90" aria-hidden="true" />
-      </div>
+      </button>
 
       {/* Second-level dropdown */}
-      <div className="pointer-events-none absolute left-full top-0 ml-1 min-w-[230px] translate-x-2 opacity-0 transition-all duration-200 group-hover/sub:pointer-events-auto group-hover/sub:translate-x-0 group-hover/sub:opacity-100 min-[1450px]:min-w-[245px]">
+      <div className="invisible pointer-events-none absolute left-full top-0 ml-1 min-w-[230px] translate-x-2 opacity-0 transition-all duration-200 group-hover/sub:visible group-hover/sub:pointer-events-auto group-hover/sub:translate-x-0 group-hover/sub:opacity-100 group-focus-within/sub:visible group-focus-within/sub:pointer-events-auto group-focus-within/sub:translate-x-0 group-focus-within/sub:opacity-100 min-[1450px]:min-w-[245px]">
         <div className="border border-slate-200 bg-white py-2 shadow-[0_18px_50px_rgba(15,23,42,0.12)]">
           {item.children?.map((child) => (
             <Link

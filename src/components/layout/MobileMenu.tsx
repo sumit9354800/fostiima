@@ -48,7 +48,7 @@ function MobileMenuItem({ item, level = 0, onNavigate }: MobileMenuItemProps) {
           transition-colors
           hover:bg-slate-50
           hover:text-[#c31e3b]
-          ${level > 0 ? "pl-9" : ""}
+          ${level === 1 ? "pl-9" : level > 1 ? "pl-13" : ""}
         `}
       >
         <span>{item.label}</span>
@@ -86,7 +86,7 @@ function MobileMenuItem({ item, level = 0, onNavigate }: MobileMenuItemProps) {
           transition-colors
           hover:bg-slate-50
           hover:text-[#c31e3b]
-          ${level > 0 ? "pl-9" : ""}
+          ${level === 1 ? "pl-9" : level > 1 ? "pl-13" : ""}
         `}
         aria-expanded={isOpen}
       >

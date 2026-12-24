@@ -2114,8 +2114,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
           "url": "https://www.fostiima.org/logo.webp"
         }
       },
-      "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      // datePublished / dateModified: added from the database when the page
+      // renders (withBlogPostingDates in src/lib/blog-date.ts).
       "articleSection": "PGDM",
       "inLanguage": "en-IN",
       "keywords": "PGDM Business Analytics, PGDM course in Delhi, PGDM Business Analytics syllabus, Fostiima Business School PGDM fees, CUET PG MBA syllabus, business analytics career scope"
@@ -2201,8 +2201,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
           "url": "https://www.fostiima.org/logo.webp"
         }
       },
-      "datePublished": BEST_MBA_DELHI_BLOG.datePublished,
-      "dateModified": BEST_MBA_DELHI_BLOG.dateModified,
+      // datePublished / dateModified: added from the database when the page
+      // renders (withBlogPostingDates in src/lib/blog-date.ts).
       "articleSection": BEST_MBA_DELHI_BLOG.category,
       "inLanguage": "en-IN",
       "keywords": BEST_MBA_DELHI_BLOG.keywords
@@ -2273,8 +2273,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       "image": [
         "https://bdaddtyz0jzeqxij.public.blob.vercel-storage.com/blog/images/1797400862504-Ki3dc4JJLQ0eJhianSred9cT9dnrax.webp"
       ],
-      "datePublished": "2026-12-16T00:00:00+05:30",
-      "dateModified": "2026-12-16T00:00:00+05:30",
+      // datePublished / dateModified: added from the database when the page
+      // renders (withBlogPostingDates in src/lib/blog-date.ts).
       "inLanguage": "en-IN",
       "articleSection": "MBA",
       "author": {

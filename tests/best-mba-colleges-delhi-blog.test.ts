@@ -42,7 +42,7 @@ describe("Best MBA Colleges in Delhi blog: schema mirrors the DOCX content", () 
     );
   });
 
-  test("BlogPosting keeps the original publication date; FAQPage mirrors the visible FAQs", () => {
+  test("BlogPosting has no hard-coded dates (added from the database); FAQPage mirrors the visible FAQs", () => {
     const nodes = (PAGE_STRUCTURED_DATA[BEST_MBA_DELHI_BLOG_PATH] ?? []) as Record<string, unknown>[];
     assert.deepEqual(nodes.map((node) => node["@type"]), ["BlogPosting", "FAQPage"]);
     const [post, faq] = nodes as [
@@ -50,7 +50,8 @@ describe("Best MBA Colleges in Delhi blog: schema mirrors the DOCX content", () 
       { "@id": string; mainEntity: { name: string; acceptedAnswer: { text: string } }[] },
     ];
     assert.equal(post.headline, BEST_MBA_DELHI_BLOG.headline);
-    assert.equal(post.datePublished, "2026-11-12");
+    assert.equal("datePublished" in post, false);
+    assert.equal("dateModified" in post, false);
     assert.equal(
       (post.mainEntityOfPage as { "@id": string })["@id"],
       "https://www.fostiima.org/blog/best-mba-colleges-in-delhi-ncr-comparing-roi-placement-packages-and-fees",

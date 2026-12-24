@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import BlogContent from "@/components/blog/BlogContent";
 import JsonLd from "@/components/seo/JsonLd";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
-import { formatBlogDate } from "@/lib/blog-date";
+import { formatBlogDate, withBlogPostingDates } from "@/lib/blog-date";
 import { getBlogBySlug } from "@/lib/queries";
 import { buildPageMetadata, withPageSeo } from "@/lib/seo";
 
@@ -73,11 +73,17 @@ export default async function BlogDetailPage({
 
   return (
     <main className="min-h-screen bg-[#f8fafc]">
-      {/* Per-post JSON-LD from src/config/structured-data.ts, published posts only. */}
+      {/* Per-post JSON-LD from src/config/structured-data.ts, published posts
+          only. BlogPosting dates come from the database: datePublished is the
+          first publication (publishedAt), dateModified the last save. */}
       <JsonLd
         data={
           blog.status === "published"
-            ? PAGE_STRUCTURED_DATA[`/blog/${blog.slug}`]
+            ? withBlogPostingDates(
+                PAGE_STRUCTURED_DATA[`/blog/${blog.slug}`],
+                blog.publishedAt,
+                blog.updatedAt,
+              )
             : undefined
         }
       />

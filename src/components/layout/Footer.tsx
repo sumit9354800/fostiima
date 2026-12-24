@@ -17,6 +17,7 @@ import {
   otherLinks,
   quickLinks,
   socialLinks,
+  stateAdmissionLinks,
 } from "@/config/footer";
 
 type FooterLink = {
@@ -179,9 +180,17 @@ export default function Footer() {
           <FooterLinkList title="Important Links" links={importantLinks} />
 
           {/* ===================================================
-              OTHER LINKS
+              OTHER LINKS + PGDM ADMISSIONS BY STATE
+              (stacked in the fourth column, so the grid is unchanged)
           ==================================================== */}
-          <FooterLinkList title="Others Links" links={otherLinks} />
+          <div className="space-y-10">
+            <FooterLinkList title="Others Links" links={otherLinks} />
+
+            <FooterLinkList
+              title="PGDM Admissions by State"
+              links={stateAdmissionLinks}
+            />
+          </div>
         </div>
 
         {/* =====================================================

@@ -13,8 +13,8 @@ export const BEST_MBA_DELHI_BLOG = {
   description: "Compare the best MBA colleges in Delhi NCR on fees, placement packages and ROI, and learn how to pick the right B-school for your career goals.",
   image: "https://bdaddtyz0jzeqxij.public.blob.vercel-storage.com/images/1792387057468-kjksJcDmwDjEcJL44GoF8r10INZw6P.jpg",
   category: "Best MBA Colleges in Delhi NCR",
-  datePublished: "2026-11-12",
-  dateModified: "2026-12-19",
+  // No dates here: the BlogPosting dates come from the database when the page
+  // renders (publishedAt / updatedAt, via withBlogPostingDates).
   // Primary and secondary keywords from the DOCX.
   keywords: "best mba colleges in delhi, best mba colleges in delhi ncr, best institute for mba in delhi, top mba colleges in delhi, top 10 mba colleges in delhi",
 } as const;

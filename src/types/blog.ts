@@ -55,7 +55,10 @@ export type BlogPost = {
   coverImage: string;
   coverImageAlt: string;
   author: string;
+  /** First publication date (ISO), "" if never published. Shown on the public site. */
   publishedAt: string;
+  /** Last successful save (ISO). Used only for JSON-LD dateModified, never shown as the publication date. */
+  updatedAt?: string;
   status: "draft" | "published";
 
   content: BlogContentBlock[];

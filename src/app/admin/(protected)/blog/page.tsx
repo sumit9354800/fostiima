@@ -38,13 +38,14 @@ export default async function AdminBlogPage() {
 
       <div className="overflow-hidden border border-slate-200 bg-white">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[850px] border-collapse">
+          <table className="w-full min-w-[980px] border-collapse">
             <thead>
               <tr className="bg-[#061a3a] text-left text-sm text-white">
                 <th className="px-5 py-4">Title</th>
                 <th className="px-5 py-4">Category</th>
                 <th className="px-5 py-4">Status</th>
-                <th className="px-5 py-4">Updated</th>
+                <th className="px-5 py-4">Published On</th>
+                <th className="px-5 py-4">Last Updated On</th>
                 <th className="px-5 py-4">Action</th>
               </tr>
             </thead>
@@ -81,8 +82,15 @@ export default async function AdminBlogPage() {
                     </span>
                   </td>
 
-                  <td className="px-5 py-4 text-sm text-slate-500">
-                    {formatBlogDate(blog.updatedAt)}
+                  {/* Dates only, in IST. Published On = first publication
+                      (publishedAt, kept on later edits); Last Updated On =
+                      latest save (updatedAt). */}
+                  <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-500">
+                    {formatBlogDate(blog.publishedAt) || "Not published"}
+                  </td>
+
+                  <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-500">
+                    {formatBlogDate(blog.updatedAt) || "—"}
                   </td>
 
                   <td className="px-5 py-4">

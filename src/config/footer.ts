@@ -118,6 +118,15 @@ export const otherLinks: FooterLink[] = [
   },
 ];
 
+// "PGDM Admissions by State". Add a state only once its page is public (not
+// in src/config/local-only-routes.ts).
+export const stateAdmissionLinks: FooterLink[] = [
+  {
+    label: "Bihar",
+    href: "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
+  },
+];
+
 export const socialLinks = [
   {
     label: "Facebook",

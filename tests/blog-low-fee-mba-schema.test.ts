@@ -93,8 +93,11 @@ describe("Low-fee MBA colleges in Delhi blog: structured data", () => {
     );
   });
 
-  test("BlogPosting equals the supplied object", () => {
-    assert.deepEqual(entry[0], SUPPLIED_BLOG_POSTING);
+  test("BlogPosting equals the supplied object, less its dates (added from the database)", () => {
+    const { datePublished, dateModified, ...rest } = SUPPLIED_BLOG_POSTING;
+
+    assert.ok(datePublished && dateModified);
+    assert.deepEqual(entry[0], rest);
   });
 
   test("FAQPage equals the supplied object", () => {

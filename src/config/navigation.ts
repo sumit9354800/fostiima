@@ -93,6 +93,17 @@ export const navigationItems: NavigationItem[] = [
         label: "Fee Structure",
         href: "/fee-structure",
       },
+      // State landing pages. Add a state here only once its page is public
+      // (not in src/config/local-only-routes.ts).
+      {
+        label: "Students from Other States",
+        children: [
+          {
+            label: "Bihar",
+            href: "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
+          },
+        ],
+      },
       // {
       //   label: "Testimonials",
       //   href: "/testimonials",

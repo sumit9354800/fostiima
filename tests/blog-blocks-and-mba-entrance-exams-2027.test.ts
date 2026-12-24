@@ -188,7 +188,7 @@ describe("Blog 3 content payload (from the DOCX)", () => {
     }
   });
 
-  test("links: the 11 approved targets are present; the held link and author notes are not", () => {
+  test("links: all 12 DOCX links are present; author notes are not", () => {
     const hrefs = [...all.matchAll(/href=\\"([^"\\]+)\\"/g)].map((match) => match[1]);
     assert.deepEqual([...new Set(hrefs)].sort(), [
       "https://www.fostiima.org/awards-accreditation",
@@ -200,11 +200,12 @@ describe("Blog 3 content payload (from the DOCX)", () => {
       "https://www.fostiima.org/blog/the-cuet-pg-mba-syllabus-2025-preparation",
       "https://www.fostiima.org/blog/xat-2025-notification-registration-exam-dates-pattern-syllabus-preparation-tips",
       "https://www.fostiima.org/how-to-apply",
+      "https://www.fostiima.org/mba-colleges-in-delhi-without-cat",
       "https://www.fostiima.org/programs/pgdm",
     ]);
-    // 12 DOCX links minus the held one = 11 (How to Apply appears twice).
-    assert.equal(hrefs.length, 11);
-    assert.doesNotMatch(all, /mba-colleges-in-delhi-without-cat|dedicated page is live/);
+    // 12 DOCX links (How to Apply appears twice).
+    assert.equal(hrefs.length, 12);
+    assert.match(all, /Once our dedicated page is live, you can also read about <a href=\\"https:\/\/www\.fostiima\.org\/mba-colleges-in-delhi-without-cat\\">MBA colleges in Delhi without CAT<\/a>\./);
     assert.doesNotMatch(all, /Cannibali[sz]ation|Fact check|Title tag|Meta description|Robots|Primary keyword|marked ###/i);
     assert.doesNotMatch(all, /image1\.jpg|blog-images\//);
   });

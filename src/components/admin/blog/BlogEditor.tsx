@@ -1271,16 +1271,22 @@ export default function BlogEditor({
                     <option value="published">Published</option>
                   </select>
 
-                  {initialData?.publishedAt && (
-                    <p className="mt-2 text-sm text-slate-500">
-                      Published on {formatBlogDate(initialData.publishedAt)}
-                    </p>
-                  )}
+                  {/* Dates only, in IST. Published On = first publication
+                      (publishedAt, kept on later edits); Last Updated On =
+                      latest save (updatedAt). Shown when editing a post. */}
+                  {initialData && (
+                    <>
+                      <p className="mt-2 text-sm text-slate-500">
+                        Published On:{" "}
+                        {formatBlogDate(initialData.publishedAt) ||
+                          "Not published yet"}
+                      </p>
 
-                  {initialData?.updatedAt && (
-                    <p className="mt-1 text-sm text-slate-500">
-                      Last updated on {formatBlogDate(initialData.updatedAt)}
-                    </p>
+                      <p className="mt-1 text-sm text-slate-500">
+                        Last Updated On:{" "}
+                        {formatBlogDate(initialData.updatedAt) || "—"}
+                      </p>
+                    </>
                   )}
                 </div>
               </div>
