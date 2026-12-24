@@ -52,25 +52,15 @@ const CONTAINER_IDS: ReadonlySet<string> = new Set(
   FORM_KEYS.map((key) => FORMS[key].containerId),
 );
 
-// Auto-open: the Brochure form on the homepage after 1 s, the Apply form on
-// every other page after 5 s. Each is shown at most once per browser-tab
-// session and has its own flag, so an Apply popup seen on another page does
-// not stop the homepage Brochure popup (and vice versa). The Apply key is
-// unchanged from before, so existing sessions keep their Apply state.
-const AUTO_OPEN: Record<
-  "home" | "other",
-  { form: FormKey; delayMs: number; storageKey: string }
-> = {
-  home: {
-    form: "brochure",
-    delayMs: 1000,
-    storageKey: "fostiima_brochure_popup_shown",
-  },
-  other: {
-    form: "apply",
-    delayMs: 5000,
-    storageKey: "fostiima_apply_popup_shown",
-  },
+// Auto-open: the Apply form on every page except the homepage, after 5 s,
+// at most once per browser-tab session. The homepage opens no popup by
+// itself (its 1 s automatic Brochure popup was removed on 24 Dec 2026); its
+// Download Brochure button still opens the Brochure form. The Apply key is
+// unchanged, so existing sessions keep their Apply state.
+const AUTO_OPEN: { form: FormKey; delayMs: number; storageKey: string } = {
+  form: "apply",
+  delayMs: 5000,
+  storageKey: "fostiima_apply_popup_shown",
 };
 
 function loadScript(src: string): Promise<void> {
@@ -187,17 +177,16 @@ export default function FloatingActions() {
     return () => observer.disconnect();
   }, []);
 
-  /* Auto-open once per session: Brochure on the homepage, Apply elsewhere.
+  /* Auto-open Apply once per session on every page except the homepage.
      Re-runs only when the visitor moves onto or off the homepage, so the
      Apply timer keeps running across other pages as before, and a pending
-     timer is cleared when the page type changes. */
+     timer is cleared when the visitor moves to the homepage. */
   const pathname = usePathname();
   const isHome = pathname === "/";
 
   useEffect(() => {
-    const { form, delayMs, storageKey } = isHome
-      ? AUTO_OPEN.home
-      : AUTO_OPEN.other;
+    if (isHome) return;
+    const { form, delayMs, storageKey } = AUTO_OPEN;
 
     let alreadyShown = false;
     try {
