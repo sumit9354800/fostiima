@@ -90,7 +90,7 @@ export const BIHAR_COMPARE = {
   intro: "For all of the colleges, check these four points:",
   checks: [
     { label: "Approval:", text: "Check AICTE Status on the AICTE Portal." },
-    { label: "Total cost:", text: "Include all of the instalments, plus travel and living expenses." },
+    { label: "Total cost:", text: "Include all of the installments , plus travel and living expenses." },
     { label: "Placement report:", text: "Inquire about the batch year, average and median packages." },
     {
       label: "Living arrangement:",
