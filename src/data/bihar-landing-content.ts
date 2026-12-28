@@ -165,7 +165,7 @@ export const BIHAR_APPROVALS = {
   },
   aiu: { label: "AIU:", text: "Fostiima states that AIU treats the two-year PGDM as equal to an MBA." },
   /** This bullet has no label in the document, so its card has no heading. */
-  scores: {
+  scores: { label: "SCORE:",
     text: "Scores that can be submitted to Fostiima include CAT, XAT, CMAT, or FEAT (Fostiima's Own Test). I do not know if GMAT, MAT, and ATMA can also be used for admission.",
   },
   noScore:
@@ -199,7 +199,7 @@ export const BIHAR_ADMISSION = {
     "Bihar domicile or caste certificate, if a scholarship or loan needs it",
   ],
   /** The document's last bullet in this section, shown under the papers list. */
-  dates: { label: "Dates:", text: "2027-29 application deadline [CONFIRM]. Admission Day." },
+  
   buttons: [CTA.startApplication],
 };
 
