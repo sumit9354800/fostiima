@@ -6,8 +6,8 @@ import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import type { StateLandingContent } from "@/components/state-landing/types";
 
 // Haryana/Bihar admission timeline: the DOCX steps as numbered red circles
-// joined by a line (horizontal on desktop, vertical on phones), then the DOCX
-// documents list, any DOCX lines after it, and "Start Your Application" in a
+// joined by a line (horizontal on desktop, vertical on phones), any DOCX
+// lines after the steps, then the DOCX documents list, any DOCX lines after it, and "Start Your Application" in a
 // white panel.
 export default function StateAdmission({ content }: { content: StateLandingContent }) {
   const { admission, eyebrows } = content;
@@ -48,6 +48,12 @@ export default function StateAdmission({ content }: { content: StateLandingConte
             );
           })}
         </ol>
+
+        {admission.afterSteps?.map((line) => (
+          <p key={line} className={`mt-8 max-w-3xl ${BODY_TEXT}`}>
+            {line}
+          </p>
+        ))}
 
         <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
           <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">

@@ -102,6 +102,10 @@ export const navigationItems: NavigationItem[] = [
             label: "Bihar",
             href: "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
           },
+          {
+            label: "Madhya Pradesh",
+            href: "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students",
+          },
         ],
       },
       // {

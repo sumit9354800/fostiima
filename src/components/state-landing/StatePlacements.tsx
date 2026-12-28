@@ -12,8 +12,9 @@ const BOTTOM_COLS: Record<number, string> = { 1: "", 2: "sm:grid-cols-2", 3: "sm
 
 // The Haryana/Bihar navy placement banner: the DOCX heading and intro on the
 // left, the DOCX figure named by placements.highlight large on the right, the
-// other DOCX figures along the bottom. Then the recruiters paragraph and the
-// report sentence with "Request the Placement Report".
+// other DOCX figures along the bottom. Then the recruiters paragraph (and any
+// DOCX lines after it) and the report sentence (if any) with "Request the
+// Placement Report".
 export default function StatePlacements({ content }: { content: StateLandingContent }) {
   const { placements, eyebrows } = content;
   const { figures, recruiters, report } = placements;
@@ -70,12 +71,19 @@ export default function StatePlacements({ content }: { content: StateLandingCont
                 <p className="text-sm leading-7 text-slate-600">{recruiters.text}</p>
               </div>
             )}
+            {placements.afterRecruiters?.map((item) => (
+              <p key={item.label} className="mt-4 border-t border-slate-100 pt-4 text-sm leading-7 text-slate-600">
+                <strong className="font-bold text-[#172f59]">{item.label}</strong> {item.text}
+              </p>
+            ))}
           </div>
 
           <div className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 bg-[#f5f8fc] p-6 sm:p-7">
-            <p className={BODY_TEXT}>
-              <Rich value={report} />
-            </p>
+            {report && (
+              <p className={BODY_TEXT}>
+                <Rich value={report} />
+              </p>
+            )}
             <HaryanaCtaButtons buttons={placements.buttons} tone="light" />
           </div>
         </div>

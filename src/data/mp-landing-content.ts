@@ -3,44 +3,32 @@ import type { CtaButton, StateLandingContent } from "@/components/state-landing/
 
 // Content for /pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students.
 //
-// Source of truth: "Best PGDM College in Delhi NCR for Madhya Pradesh Students.docx"
-// (project root). Every string below is copied from that document as written,
+// Source of truth: the Madhya Pradesh page content supplied on 28 Dec 2026
+// ("Pasted markdown(8).md"), which replaces the earlier
+// "Best PGDM College in Delhi NCR for Madhya Pradesh Students.docx". Every
+// string below is copied from that document as written, in its order,
 // including its spelling, punctuation, numbers and claims. Do not reword it
 // here; change the document and copy the text again. No text from the
 // Haryana, Bihar or Uttar Pradesh pages is used.
 //
-// Not shown on the page because they are notes to the author or have no value
-// (as on the Haryana and Bihar pages):
-//   - every "[CONFIRM …]" marker, "(to be confirmed)" and "[Send and endorse an official letter]"
-//   - "with [CONFIRM minimum percentage]" in admission step 1
-//   - "The application deadline for Dates is 2027-29 [CONFIRM]. Admissions open date (to be confirmed)."
-//   - the fee table's "Hostel (optional) | ------" row (no amount given)
-//   - "The year is confirmed in a batch – check all three packages – a median
-//     above the average is unusual." (placements intro): the author note the
-//     Bihar page also leaves out
-//   - "Placement rate: [CONFIRM]" (no value given)
-//   - "Campus hostel: [CONFIRM availability, seats, room types, fees and rules]"
-//   - "Rent: [CONFIRM or remove]"
-//   - "Campus hostel availability:" at the end of the last FAQ answer (no value given)
-// Each item is listed in Performance-Audit/mp-landing-page-design-implementation-2026-12-21.md.
-//
-// Kept as written although the client may want to check them (see that report):
-// the Bhopal/Indore FAQ answer, which names "Lucknow Jn"; the line "schedule is
-// provided in the following."; and "AI, Analytics & Operations" in the
-// specialisations.
+// The document's bracketed buttons ([Apply Now], [Talk to a Counsellor],
+// [Check Your Eligibility], [Start Your Application], [Hostel Information])
+// and its "Request the Placement Report." line are the page's buttons
+// (MP_CTA). Items the client may want to check are kept as written and listed
+// in the release report, not corrected here.
 
 export const MP_PATH = "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students";
 
-// DOCX CTAs, mapped to the site's existing forms (src/lib/open-form.ts), as on
-// the Bihar page: application → Apply Online; the other requests → Request a
-// Call Back.
+// Document CTAs, mapped to the site's existing forms (src/lib/open-form.ts), as
+// on the Bihar page: application → Apply Online; the other requests → Request
+// a Call Back.
 export const MP_CTA = {
   applyNow: { label: "Apply Now", form: "apply" },
   talkToCounsellor: { label: "Talk to a Counsellor", form: "callback" },
   checkEligibility: { label: "Check Your Eligibility", form: "callback" },
   startApplication: { label: "Start Your Application", form: "apply" },
   placementReport: { label: "Request the Placement Report", form: "callback" },
-  hostelDetails: { label: "Get Hostel Details", form: "callback" },
+  hostelInformation: { label: "Hostel Information", form: "callback" },
 } as const satisfies Record<string, CtaButton>;
 
 const CAMPUS = "Plot No. HAF-1, Dwarka Sector 9, New Delhi 110077";
@@ -82,24 +70,24 @@ export const MP_CONTENT: StateLandingContent = {
   key: "mp",
   path: MP_PATH,
   seo: {
-    /** DOCX "Title tag", as written. */
+    /** Document "Title tag", as written. */
     title: "Best PGDM College in Delhi NCR for Madhya Pradesh Students",
-    /** DOCX "Meta description", as written. */
+    /** Document "Meta Desc", as written (190 characters). */
     description:
-      "Looking for the best PGDM college in Delhi NCR for Madhya Pradesh students? See fees, approvals, admission steps and Dwarka travel. Apply now.",
+      "If you are looking for the best PGDM college in Delhi NCR for Madhya Pradesh students, you are in the right place. Check fees, approvals, admission procedure and travel in Dwarka. Apply now.",
   },
   eyebrows: STATE_EYEBROWS,
   hero: {
-    h1: "PGDM in Delhi NCR for Madhya Pradesh Students: Fostiima Dwarka (2027-29)",
+    h1: "Best PGDM College in Delhi NCR for Madhya Pradesh Students: Is Fostiima Dwarka Worth a Look?",
     accent: "Madhya Pradesh",
     intro:
-      "If you are comparing the best PGDM colleges in Delhi NCR for Madhya Pradesh students, Fostiima Dwarka is one to shortlist: an AICTE-approved, two-year PGDM with direct air and rail links from Bhopal, Indore and Gwalior. When it comes to the best PGDM colleges in Delhi NCR for MP students, this page includes approvals, PGDM admission 2027-29, college fees, placements, and living and travelling in Dwarka.",
+      "Fostiima Business School, Dwarka is a good place to consider. It has an AICTE approved, two-year PGDM, established by the alumni of IIM Ahmedabad in 2007 and is 20-25 minutes by metro from Dwarka to New Delhi Railway Station. When it comes to best PGDM colleges in Delhi NCR for Madhya Pradesh students, this page provides information about approvals, admission for 2027-29, fees, scholarships, placements, travel from Bhopal, Indore and Gwalior and where to stay.",
     buttons: [MP_CTA.applyNow, MP_CTA.talkToCounsellor],
     address: CAMPUS,
   },
   routeMap: {
     cities: TRAVEL_ROWS.map((row) => row.from),
-    // Ways of travel named in the DOCX travel table (trains, "flight", "Metro").
+    // Ways of travel named in the document's travel table (trains, "flight", "Metro").
     modes: ["Train", "Flight", "Metro"],
     title: "Schematic map of routes from Madhya Pradesh cities to FOSTIIMA, Dwarka Sector 9",
     description:
@@ -108,47 +96,45 @@ export const MP_CONTENT: StateLandingContent = {
   why: {
     heading: "Madhya Pradesh to Delhi NCR: Why Students Make the Move",
     intro:
-      "There are strong cities in Madhya Pradesh for education but students want a more spacious corporate vicinity where they can intern and get their first jobs. Delhi NCR provides that; and the commute from home is much less than what most families anticipate.",
+      "While Madhya Pradesh has good colleges, many students are looking for bigger corporate localities for internships and initial jobs. They get that in Delhi NCR and the journey home is not as long as many families think.",
     points: [
       {
-        label: "Fast links from home.",
-        text: "The Vande Bharat or Gatimaan train takes around 3.5 hours to reach Gwalior from Delhi. There are direct flights between Bhopal and Indore.",
+        label: "Quick links to home.",
+        text: "Gwalior is approximately a three and a half hours train journey from Delhi and flights are available from Bhopal and Indore.",
       },
       {
-        label: "Hiring close to campus.",
-        text: "Students get visits from Banks, Consulting Firms, FMCG companies, IT services and Startups of the Delhi region such as Gurugram and Noida.",
+        label: "Utilizing work-study.",
+        text: "Getting the job within the local area. Delhi, Gurugram and Noida are the preferred cities for recruitment by banks, consulting firms, FMCG companies, IT services and start-ups.",
       },
       {
-        label: "One city, many options.",
-        text: "Relatively short travel for students to attend industry events, seminars and networking sessions.",
+        label: "One city, many events.",
+        text: "No long travel is required for students for the seminars, conclaves and industry visits.",
       },
       {
-        label: "Parent-friendly.",
-        text: "A planned residential area like Dwarka is easier for families to check out in a single visit.",
+        label: "Easy for parents to assess.",
+        text: "The residential area of Dwarka is a planned area, where the families can visit once and stay.",
       },
     ],
   },
   compare: {
-    heading: "How Do You Compare PGDM Colleges?",
-    intro: "Look at four things in each of your college choices:",
+    heading: "How Should You Compare PGDM Colleges?",
+    intro: "For each of the schools you are considering:",
     checks: [
-      { label: "Approval:", text: "Check the AICTE approval on the AICTE Portal." },
-      { label: "Full cost:", text: "Add all instalments and living expenses." },
-      {
-        label: "Placements:",
-        text: "Ask for the report, including the batch year, average package and median package.",
-      },
-      { label: "Stay and travel:", text: "Look at hostel, PG, and how often you can get home." },
+      { label: "Approval:", text: "Check whether the college is approved by AICTE or not from the AICTE website." },
+      { label: "Total cost:", text: "Include all payments, travel and living expenses." },
+      { label: "Placement report:", text: "Inquire about the batch year, average and median packages." },
+      { label: "Stay and travel:", text: "Look for hostel or PG options and how often you can get home." },
     ],
-    outro: "The sections below answer these for Fostiima.",
+    outro: "The sections below answer each of these for Fostiima.",
     buttons: [MP_CTA.checkEligibility],
   },
   programme: {
-    heading: "What Does the Fostiima PGDM Cover?",
+    heading: "What Does Fostiima's PGDM Cover?",
     intro:
-      "The PGDM is a full-time 2-year Management diploma. A PGDM institute can easily make course changes when the industry changes its needs as this is not dependent on the university syllabus.",
-    // "Specialisations: Marketing, Finance, HR, Business Analytics and International Business, AI, Analytics & Operations";
-    // the names link to the existing programme pages (as on the Bihar page).
+      "Fostiima's name stands for \"Friends Of Seventy-Three Batch of IIMA\". More than 35 alumni of IIM and IIT lead the management, curriculum design, content development and teaching of the Fostiima's. The curriculum is benchmarked on the IIMs and gets updated periodically.",
+    // "Specialisations: Marketing, Finance, Human Resources, AI, Analytics &
+    // Operation Management, International Business." The names link to the
+    // existing programme pages (as on the Bihar page); the text is unchanged.
     specialisations: {
       label: "Specialisations:",
       parts: [
@@ -156,25 +142,34 @@ export const MP_CONTENT: StateLandingContent = {
         { text: ", " },
         { text: "Finance", href: "/programs/pgdm-finance" },
         { text: ", " },
-        { text: "HR", href: "/programs/pgdm-human-resource-management" },
+        { text: "Human Resources", href: "/programs/pgdm-human-resource-management" },
         { text: ", " },
-        { text: "Business Analytics", href: "/programs/business-analytics" },
-        { text: " and " },
+        { text: "AI, Analytics & Operation Management", href: "/programs/ai-analytics-operations" },
+        { text: ", " },
         { text: "International Business", href: "/programs/international-business" },
-        { text: ", " },
-        { text: "AI, Analytics & Operations", href: "/programs/ai-analytics-operations" },
+        { text: "." },
       ],
     },
     facts: [
-      { label: "Duration:", text: "Two years" },
-      { label: "Teaching:", text: "Case study, simulation, live projects and mentoring from professionals" },
-      { label: "Internship:", text: "Two months Summer Internship" },
+      {
+        label: "Dual specialisation:",
+        text: "Students may choose two specialisations and they are given the same weightage in both specialisations.",
+      },
+      {
+        label: "Additional courses:",
+        text: "Predictive Analytics, Advanced Excel, Digital Marketing, Big Data Analytics, AI and Prompt Engineering, Block Chain, Power BI/Tableau, Machine Learning and more. Students who scored more than 75% will be awarded individual certificates.",
+      },
+      {
+        label: "Non-lecture activities:",
+        text: "Industry visits, Vishwa AI Conclave Summit 2026, team-building trips, international exposure trip (last year's batch to Dubai)",
+      },
+      { label: "Duration:", text: "Two years, full time" },
       { label: "Campus:", text: CAMPUS },
     ],
     curriculum: {
       before: "The ",
       link: "Fostiima PGDM programme page",
-      after: " has the complete curriculum.",
+      after: " has the full curriculum.",
       href: "/programs/pgdm",
     },
     image: {
@@ -185,90 +180,107 @@ export const MP_CONTENT: StateLandingContent = {
     },
   },
   approvals: {
-    heading: "Is the PGDM Approved, and Which Exams Are Accepted?",
-    intro: "Approval is important for loans, checks from employer and further study. Always, Always check for yourself.",
+    heading: "Is the PGDM Approved? Which Exams Count?",
+    intro:
+      "Approval applies to loans, your employer check and options after your course. Please always double check it.",
     items: [
       {
         label: "AICTE:",
-        // "webpage for accreditation" links to the site's accreditation page.
+        // "accreditation page" links to the site's accreditation page.
         text: {
-          before:
-            "The PGDM is AICTE-approved. Fostiima maintains records of its approvals for both 2025-26 and 2026-27 on its ",
-          link: "webpage for accreditation",
+          before: "The PGDM is approved by AICTE. Fostiima posts their records on their ",
+          link: "accreditation page",
           after: ".",
           href: "/awards-accreditation",
         },
       },
-      { label: "AIU:", text: "Fostiima states that AIU treats the two-year PGDM as equal to an MBA." },
-      { label: "Entrance scores:", text: "CAT, XAT, CMAT or FEAT, Fostiima's own test." },
+      { label: "AIU:", text: "The PGDM is accredited by the AIU as equivalent to the MBA of Indian universities." },
+      {
+        label: "Entrance scores:",
+        text: "CAT, XAT or CMAT. Expected cutoffs are 70 percentile for CAT/XAT, and 85 percentile for CMAT.",
+      },
     ],
-    closing: "If you don't have a score, inquire about the institute-level route.",
   },
   admission: {
     heading: "PGDM Admission 2027-29: Steps for Madhya Pradesh Applicants",
-    intro:
-      "Each state has an identical procedure. Fostiima does not have an MP quota. Confirm any state level provisions.",
+    intro: "The process for the applicants of Madhya Pradesh is the same as that for others.",
     steps: [
       {
         label: "Check eligibility.",
-        text: "Completed degree from a recognised University. There may be opportunities for final year students to apply.",
+        text: "A Bachelor's degree from any discipline in a UGC recognised university with 50% marks or an equivalent CGPA. The application is open for all students from the final year and students who are waiting for their results.",
       },
-      { label: "Apply online.", text: "Fill in CAT, XAT, CMAT or FEAT score." },
-      { label: "Sit the written test.", text: "Your academic record is reviewed as well." },
-      { label: "Attend the GD and personal interview.", text: "Check if outstation candidates can attend online." },
-      { label: "Accept the offer.", text: "Pre-pay for your seat." },
+      {
+        label: "Apply online.",
+        text: "Fill in the form on fostiima.org and upload your documents and a passport-size photograph. The application fee is Rs. 1200 that can be paid through card, net banking, UPI, PhonePe or Paytm.",
+      },
+      {
+        label: "Selection.",
+        text: "The short listed candidates are tested on their performance in the school and graduation and their CAT/XAT/CMAT score, writing skill, group discussion and their personal or Online interview.",
+      },
+      {
+        label: "Offer letter.",
+        text: "Applicants who successfully apply to this program will receive an Admission Offer Letter.",
+      },
+      {
+        label: "Registration.",
+        text: "Make the fee payment of ₹75,000 within the stipulation mentioned in the offer letter. Tickets go to first come, first served.",
+      },
     ],
-    documentsHeading: "Documents to keep ready:",
+    afterSteps: [
+      "Experience and extra-curricular achievements are of particular interest to candidates with at least 2 years' relevant work experience.",
+    ],
+    documentsHeading: "Documents to have prepared:",
     documents: [
       "Class 10 and 12 marksheets",
       "Graduation marksheets or provisional certificate",
-      "Entrance exam scorecard",
-      "Aadhaar or PAN",
-      "Passport-size photographs",
+      "CAT/ XAT/ CMAT scorecard",
+      "Passport-size photograph",
+      "Madhya Pradesh local certificate or category certificate (for eligibility of scholarship)",
     ],
-    notes: ["Scholarship will require a certificate of domicile / category certificate of Madhya Pradesh"],
     buttons: [MP_CTA.startApplication],
   },
   fees: {
     heading: "Fees, Education Loans and Scholarships",
-    // "The Fostiima fee structure has the official schedule." links to the Fee Structure page.
+    // "Fostiima fee structure" links to the Fee Structure page.
     intro: {
-      before: "The total PGDM fee for 2027-29 is ₹11,95,000, paid in instalments. The ",
+      before: "The total fee for two years is ₹11,95,000. See the latest details of the ",
       link: "Fostiima fee structure",
-      after: " has the official schedule.",
+      after: ".",
       href: "/fee-structure",
     },
-    beforeTable: "schedule is provided in the following.",
     table: {
-      columns: ["Item", "Amount / due date"],
+      columns: ["Amount", "Due date"],
+      amountColumn: 0,
       rows: [
-        ["Total fee (2 years)", "₹11,95,000"],
-        ["1st instalment, after offer letter", "₹75,000"],
-        ["2nd instalment, within 30 days of registration", "₹2,50,000"],
-        ["3rd instalment, by 14.08.2027", "₹3,00,000"],
-        ["4th instalment, by 15.01.2028", "₹2,25,000"],
-        ["5th instalment, by 01.04.2028", "₹1,25,000"],
-        ["6th instalment, by 14.06.2028", "₹1,20,000"],
-        ["7th instalment, by 01.08.2028", "₹1,00,000"],
-        ["Application kit", "₹1,200"],
+        ["Rs. 75,000/-", "Payable immediately upon receipt of offer letter"],
+        ["Rs. 2,50,000/-", "Payable within 30 days of registration"],
+        ["Rs. 3,00,000/-", "Payable on or before 14.08.2027"],
+        ["Rs. 2,25,000/-", "Payable on or before 15.01.2028"],
+        ["Rs. 1,25,000/-", "Payable on or before 01.04.2028"],
+        ["Rs. 1,20,000/-", "Payable on or before 14.06.2028"],
+        ["Rs. 1,00,000/-", "Payable on or before 01.08.2028"],
       ],
+      // "Total amount: Rs. 11,95,000/-", the line after the table rows.
+      total: { label: "Total amount:", amount: "Rs. 11,95,000/-" },
     },
-    inclusions:
-      "This course covers a laptop, books and study material, a leadership camp and international exposure programme. They will require a passport.",
     cards: [
       {
-        label: "Loans:",
-        text: "Nationalised banks with branches in Madhya Pradesh offer finance for the PGDM courses approved by the AICTE. There are no collateral requirements for loans up to ₹4 lakh; loans amounting to more than that are processed according to each bank's rules. Determine if any MP state education scheme is applicable.",
+        label: "Scholarships:",
+        points: [
+          "Academic scholarship: Rs. 25,000 for 60% or higher all throughout Class 10, Class 12 and graduation",
+          "Single Mother Concession: Rs. 50,000",
+          "Select Group (PGDM 2027-29): CAT percentile of more than 75 and 60% or above. The fee is Rs. 12,75,000. Committed placement opportunities listed on the website range from 10 to 25 LPA.",
+        ],
       },
       {
-        label: "Scholarships:",
-        text: "Scholarships are provided to deserving students by Fostiima. You should confirm the criteria, amounts and any MP-specific options.",
+        label: "Loans:",
+        text: "The nationalised banks with branches in Madhya Pradesh provide education loans for the PGDM courses recognized by AICTE. There is no collateral for loans up to ₹4 lakh and larger loans are processed according to each bank's norms. See if there is any MP state education scheme to which they might be entitled.",
       },
     ],
   },
   placements: {
-    heading: "Placements: What the Verified Figures Show",
-    intro: "The figures are based on the placement report of Fostiima.",
+    heading: "Placements",
+    intro: "These numbers are from Fostiima's Admission Portal 2027-29.",
     figures: [
       { label: "Highest package:", value: "₹30 LPA" },
       { label: "Average package:", value: "₹11.20 LPA" },
@@ -276,92 +288,86 @@ export const MP_CONTENT: StateLandingContent = {
     ],
     highlight: "Average package:",
     recruiters: {
-      text: "Top recruiters in the list include Deloitte, KPMG, Colgate Palmolive, Mondelēz, Wipro, Infosys, Axis Bank, ICICI Bank, Kotak Mahindra Bank, IndusInd Bank, Tata Chemicals and more.",
+      label: "Recruiters mentioned:",
+      text: "Deloitte, KPMG, BlackRock, Axis Bank, ICICI Bank, Kotak Mahindra Bank, IDFC First Bank, Aditya Birla Group, Nestlé, Mondelēz, Wipro, TCS, Asian Paints, ITC Hotels, Hero, Decathlon, Zomato and others.",
     },
-    // "placement report" links to the Final Placements page, as on the Bihar page.
-    report: {
-      before: "Check the ",
-      link: "placement report",
-      after: " for batch information.",
-      href: "/placement/final-placements",
-    },
+    // After the recruiters in the document.
+    afterRecruiters: [{ label: "Placement rate:", text: "100%" }],
+    // "Request the Placement Report." is the section's button.
     buttons: [MP_CTA.placementReport],
   },
   travel: {
-    heading: "How Do You Travel to Dwarka from Bhopal, Indore and Gwalior?",
+    heading: "How to Reach Dwarka from Bhopal, Indore and Gwalior",
     intro:
-      "Times below are approximate and based on typical schedules. Always verify the live train and airline schedules before making a trip.",
+      "Dwarka was in the south-west part of Delhi and was connected to the Blue Line. Dwarka is 20-25 minutes from New Delhi Railway Station via the Airport metro. The following are approximate times. Please refer to live timetables before making a booking.",
     columns: ["From", "Route", "Approx. time"],
     rows: TRAVEL_ROWS,
     nearCampus: {
-      label: "Near the campus:",
-      text: "Dwarka Sector 9 metro station and Dwarka Sector 10 metro station are approximately 0.7 to 1 km away. The airport is about 15 km by road, and New Delhi railway station is about 22 km.",
+      text: "The airport metro is approximately 20 minutes by road towards New Delhi railway Station.",
     },
   },
   stay: {
     heading: "Where Will You Stay? Dwarka Hostel and PG Options",
     intro:
-      "Unlike students from other schools, MP students are unable to travel home, so your housing plan is as important as your course. Planned sectors of Dwarka are easy to look.",
+      "Since most MP students can't commute to college, you need to include housing in your planning. Dwarka is divided into sectors which makes it easier to look for accommodation.",
     options: [
-      { label: "PGs and shared flats:", text: "Sharing Singles, Doubles and Triples in the surrounding areas." },
+      { text: "On campus hostel - You'll have to find out if there are any rooms available, what the cost is, etc." },
+      { text: "PGs and flats to share in the surrounding sectors. Rent would be for a single, double or triple room." },
       {
-        label: "Food:",
-        text: "Mess, tiffin services and local eateries are readily available. If necessary, inquire about vegetarian alternatives.",
+        text: "There are many places to eat in the area, including messes and tiffin services. If you are vegetarian, you should ask about that when looking at your options.",
       },
       {
-        label: "Safety checks:",
-        text: "select a registered PG, inquire CCTV/ curfew, visit with parent if possible.",
+        text: "When choosing a PG, it would be best to go with one that is registered. You should also ask about other security measures they have in place, such as CCTV, and what time curfew is.",
       },
       {
-        label: "Quick visits to Gwalior:",
-        text: "Weekend trips home for the students from Gwalior. Students from Bhopal and Indore might want to consider flying.",
+        text: "Students from Gwalior may be able to get home relatively easily to visit. Students from Bhopal and Indore may prefer to fly.",
       },
     ],
-    buttons: [MP_CTA.hostelDetails],
+    buttons: [MP_CTA.hostelInformation],
   },
   faq: {
-    heading: "Madhya Pradesh FAQs: Best PGDM Colleges in Delhi NCR",
+    heading: "Frequently Asked Questions",
     items: [
       {
         id: "mp-best-pgdm-colleges",
-        question: "Which are the best PGDM colleges in Delhi NCR for Madhya Pradesh students?",
+        question: "What are the best PGDM colleges in Delhi NCR for students from MP?",
         answer:
-          "There's no one college that's right for everyone. Check out AICTE approval, overall fees, verified placement records, and accommodation. A shortlisted option is Fostiima at Dwarka, which has a PGDM and is also connected to metro. Check out the campus or request a virtual tour before making a decision.",
+          "It depends on the individual. You should compare various aspects of the colleges you are considering, including if they are approved by AICTE, the total cost to attend, and the placement record of the college. One college you may want to look at is Fostiima in Dwarka. The campus is accessible by metro, and the PGDM program there was developed by alumni of IIMs and IITs. You could arrange to take a tour of the campus, or possibly view a virtual tour.",
       },
       {
-        id: "mp-apply-2027-29",
-        question: "Is there any opportunity for Madhya Pradesh students to apply for PGDM admission 2027-29?",
+        id: "mp-eligibility-2027-29",
+        question: "What do I need to be eligible to apply for PGDM in 2027-29?",
         answer:
-          "Yes. Students from any state can apply with a graduation degree and a valid CAT, XAT, CMAT or FEAT score. Inquire with admissions staff regarding the deadlines and if they can be attended virtually.",
+          "You must have a bachelor's degree from a university recognized by UGC, with at least 50% overall marks. Students in their final year of a bachelor's degree may also apply. Fostiima considers scores on the CAT, XAT and CMAT. This year they are expecting applicants to have at least a 70th percentile on the CAT and XAT, and an 85th percentile on the CMAT.",
       },
       {
         id: "mp-bhopal-indore-travel",
-        question: "How long does it take to reach Dwarka from Bhopal or Indore?",
+        question: "How long does it take to get to Dwarka from Bhopal or Indore?",
         answer:
-          "The Vande Bharat train departs from Bhopal at the time of 07:40 hours and takes around 7.5 hours to reach in Lucknow Jn. Vande Bharat is available from Bhopal and takes around 7.5 hours and around 1 and 25 minutes to reach in Lucknow Jn. The Indore flights take about 1.5 hours and trains 12 hours or more. Include metro times in Dwarka. Check schedules prior to booking.",
+          "From Bhopal, by Vande Bharat it takes about 7.5 hours, by plane 1 hour 25 minutes. From Indore, by plane about 1.5 hours, by train 12 hours or more. Add on time to get to Dwarka by metro. Check schedules before you book.",
       },
       {
-        id: "mp-fee-and-loan",
-        question: "What is the total PGDM fee and am I eligible for a loan?",
+        id: "mp-total-cost-scholarships",
+        question: "What is the total cost, and are there any scholarships?",
         answer:
-          "The total fee is ₹11,95,000 for 2027-29, paid in instalments. Nationalised banks provide education loans and up to a limit of ₹4 lakh is granted without any security. Bigger loans are based on bank rules. Inquire on an any MP state scheme.",
+          "Total cost for 2 years is Rs. 11,95,000. Fostiima offers a Rs. 25,000 scholarship to students with 60% or better throughout their academic career, and a Rs. 50,000 concession to single mothers. Students with high CAT/XAT scores may be eligible for up to Rs. 4.50 lakh in scholarship to join the Select Group.",
       },
       {
         id: "mp-pgdm-mba-equivalence",
-        question: "Is PGDM equivalent to MBA in Fostiima?",
+        question: "Is a PGDM the same as an MBA?",
         answer:
-          "AIU has given its two-year PGDM status of equivalence to an MBA, Fostiima says. Organisations have their own rules governing who can apply for a job or a PhD – check with the organisation first if you want one.",
+          "Fostiima's PGDM has been equated to an MBA of Indian universities by the AIU. If you intend to pursue a PGDM or apply for a job with the government, you should first check that entity's requirements.",
       },
       {
         id: "mp-dwarka-safety",
-        question: "Is Dwarka a safe place for students away from home?",
+        question: "Is Dwarka safe for students living away from home?",
         answer:
-          "Dwarka is a planned residential colony having access to metro, markets and numerous PGs. Safety of the property depends on the property, so please investigate CCTV, curfew and food facilities before paying a deposit.",
+          "Dwarka has many areas with residential, commercial, and other facilities, including PGs, accessible by metro. Before giving any money to a PG, find out what their policies are regarding students coming and going, and preparation of meals. There are also hostels on campus.",
       },
     ],
   },
   enquiry: {
     heading: "Enquiry Form",
-    text: "Are you planning to apply from MP? Provide your information and our staff will contact you with dates, fees and scholarship details.",
+    text: "If you are from Madhya Pradesh and are interested in applying, please provide your contact information and one of our representatives will call you to give you more information on costs and dates, and to explain the scholarships available.",
   },
 };

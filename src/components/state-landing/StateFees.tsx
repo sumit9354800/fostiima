@@ -5,12 +5,16 @@ import { HY_TINT } from "@/components/haryana/haryana-layout";
 import { Rich } from "@/components/state-landing/Rich";
 import type { StateLandingContent } from "@/components/state-landing/types";
 
-// Haryana/Bihar fees layout: the DOCX fee table (first row, the total, in
-// red), and beside it the DOCX inclusions paragraph (if any) and the labelled
-// paragraphs (loans, scholarships) as cards.
+// Haryana/Bihar fees layout: the DOCX fee table (the total in red: the first
+// row, or the DOCX total after the rows when the content gives one), and
+// beside it the DOCX inclusions paragraph (if any) and the labelled paragraphs
+// or lists (loans, scholarships) as cards, in DOCX order.
 export default function StateFees({ content }: { content: StateLandingContent }) {
   const { fees, eyebrows } = content;
-  const { columns, rows } = fees.table;
+  const { columns, rows, total } = fees.table;
+  const amountColumn = fees.table.amountColumn ?? 1;
+  // Without a separate total line, the first row is the total (as before).
+  const totalIndex = total ? -1 : 0;
 
   return (
     <section id="fees" className={`${HY_TINT} scroll-mt-24`}>
@@ -43,26 +47,34 @@ export default function StateFees({ content }: { content: StateLandingContent })
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {rows.map(([item, amount], index) => {
-                  const isTotal = index === 0;
+                {rows.map(([first, second], index) => {
+                  const isTotal = index === totalIndex;
+                  // The amount cell is bold and kept on one line; the other
+                  // cell is the row's label.
+                  const labelClass = isTotal ? "font-bold text-[#172f59]" : "font-medium text-slate-600";
+                  const amountClass = `whitespace-nowrap font-bold ${isTotal ? "text-[#c31e3b]" : "text-[#172f59]"}`;
 
                   return (
-                    <tr key={item} className={isTotal ? "bg-[#f8faff]" : undefined}>
-                      <th
-                        scope="row"
-                        className={`px-5 py-3.5 sm:px-6 ${isTotal ? "font-bold text-[#172f59]" : "font-medium text-slate-600"}`}
-                      >
-                        {item}
+                    <tr key={`${first}|${second}`} className={isTotal ? "bg-[#f8faff]" : undefined}>
+                      <th scope="row" className={`px-5 py-3.5 sm:px-6 ${amountColumn === 0 ? amountClass : labelClass}`}>
+                        {first}
                       </th>
-                      <td
-                        className={`whitespace-nowrap px-5 py-3.5 font-bold sm:px-6 ${isTotal ? "text-[#c31e3b]" : "text-[#172f59]"}`}
-                      >
-                        {amount}
+                      <td className={`px-5 py-3.5 sm:px-6 ${amountColumn === 1 ? amountClass : labelClass}`}>
+                        {second}
                       </td>
                     </tr>
                   );
                 })}
               </tbody>
+              {total && (
+                <tfoot>
+                  <tr className="border-t border-slate-100 bg-[#f8faff]">
+                    <th scope="row" colSpan={2} className="px-5 py-3.5 font-bold text-[#172f59] sm:px-6">
+                      {total.label} <span className="whitespace-nowrap text-[#c31e3b]">{total.amount}</span>
+                    </th>
+                  </tr>
+                </tfoot>
+              )}
             </table>
           </div>
 
@@ -76,8 +88,8 @@ export default function StateFees({ content }: { content: StateLandingContent })
               </article>
             )}
 
-            {fees.cards.map(({ label, text }, index) => {
-              const Icon = index === 0 ? Landmark : Award;
+            {fees.cards.map(({ label, text, points }) => {
+              const Icon = /loan/i.test(label) ? Landmark : Award;
 
               return (
                 <article key={label} className="rounded-2xl border border-slate-200 bg-white p-6">
@@ -87,7 +99,17 @@ export default function StateFees({ content }: { content: StateLandingContent })
                     </div>
                     <h3 className="text-lg font-bold text-[#172f59]">{label}</h3>
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>
+                  {text && <p className="mt-3 text-sm leading-6 text-slate-600">{text}</p>}
+                  {points && (
+                    <ul className="mt-3 space-y-2">
+                      {points.map((point) => (
+                        <li key={point} className="flex gap-3 text-sm leading-6 text-slate-600">
+                          <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c31e3b]" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               );
             })}

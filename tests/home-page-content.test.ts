@@ -82,19 +82,20 @@ describe("State landing pages (Haryana, Bihar, UP, MP): local development only",
   };
   afterEach(() => setEnv(original));
 
-  test("the list is exactly the three unpublished state landing pages (Bihar is published)", () => {
-    assert.deepEqual([...LOCAL_ONLY_ROUTES].sort(), [HARYANA_PATH, MP_PATH, UP_PATH].sort());
+  test("the list is exactly the two unpublished state landing pages (Bihar and MP are published)", () => {
+    assert.deepEqual([...LOCAL_ONLY_ROUTES].sort(), [HARYANA_PATH, UP_PATH].sort());
     assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(BIHAR_PATH));
+    assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(MP_PATH));
   });
 
-  test("hidden in production (and anything other than development); Bihar is public", () => {
+  test("hidden in production (and anything other than development); Bihar and MP are public", () => {
     for (const env of ["production", "test", undefined]) {
       setEnv(env);
       assert.equal(areLocalOnlyRoutesEnabled(), false, String(env));
       assert.equal(isRoutePublic(HARYANA_PATH), false);
       assert.equal(isRoutePublic(BIHAR_PATH), true);
       assert.equal(isRoutePublic(UP_PATH), false);
-      assert.equal(isRoutePublic(MP_PATH), false);
+      assert.equal(isRoutePublic(MP_PATH), true);
       assert.equal(isRoutePublic("/"), true);
       assert.equal(isRoutePublic("/placement"), true);
     }

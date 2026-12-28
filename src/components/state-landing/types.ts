@@ -70,12 +70,15 @@ export type StateLandingContent = {
     heading: string;
     intro: string;
     items: { label: string; text: RichText }[];
-    closing: string;
+    /** A closing line, if the document has one. */
+    closing?: string;
   };
   admission: {
     heading: string;
     intro: string;
     steps: LabelledItem[];
+    /** Lines the document places between the steps and the documents list. */
+    afterSteps?: string[];
     documentsHeading: string;
     documents: string[];
     /** Lines the DOCX places after the documents list. */
@@ -87,9 +90,22 @@ export type StateLandingContent = {
     intro: RichText;
     /** A line the DOCX places between the intro and the table. */
     beforeTable?: string;
-    table: { columns: [string, string]; rows: [string, string][] };
+    table: {
+      columns: [string, string];
+      rows: [string, string][];
+      /** Which column holds the amounts (default 1, the second). */
+      amountColumn?: 0 | 1;
+      /**
+       * The total, when the document gives it as a line after the table rows
+       * ("Total amount: …"). It is shown as the table's last, highlighted,
+       * full-width row. Without it, the first row is the total (as on the
+       * Uttar Pradesh page).
+       */
+      total?: { label: string; amount: string };
+    };
     inclusions?: string;
-    cards: LabelledItem[];
+    /** Labelled paragraphs or lists (loans, scholarships), in document order. */
+    cards: { label: string; text?: string; points?: string[] }[];
   };
   placements: {
     heading: string;
@@ -98,7 +114,10 @@ export type StateLandingContent = {
     /** Label of the figure shown large in the banner. */
     highlight: string;
     recruiters: { label?: string; text: string };
-    report: RichText;
+    /** Labelled lines the document places after the recruiters. */
+    afterRecruiters?: LabelledItem[];
+    /** The report sentence, if the document has one beside the button. */
+    report?: RichText;
     buttons: CtaButton[];
   };
   travel: {
@@ -109,7 +128,8 @@ export type StateLandingContent = {
     rows: { from: string; route: string; time?: string }[];
     nearCampus: { label?: string; text: string };
   };
-  stay: { heading: string; intro: string; options: LabelledItem[]; outro?: string; buttons: CtaButton[] };
+  /** Options with a label are shown as label and text; options without one as text only. */
+  stay: { heading: string; intro: string; options: { label?: string; text: string }[]; outro?: string; buttons: CtaButton[] };
   faq: { heading: string; items: StateFaqItem[] };
   /** Buttons only if the DOCX gives any for this section. */
   enquiry: { heading: string; text: string; buttons?: CtaButton[] };

@@ -32,11 +32,11 @@ export default function StateAccommodation({ content }: { content: StateLandingC
           className={`mt-8 grid gap-6 border-t border-white/10 pt-8 ${OPTION_COLS[stay.options.length] ?? "sm:grid-cols-2"}`}
         >
           {stay.options.map((option) => (
-            <li key={option.label} className="flex gap-3">
+            <li key={option.label ?? option.text} className="flex gap-3">
               <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f4c542]" />
               <div>
-                <h3 className="text-base font-bold text-white">{option.label}</h3>
-                <p className="mt-1 text-sm leading-6 text-white/70">{option.text}</p>
+                {option.label && <h3 className="text-base font-bold text-white">{option.label}</h3>}
+                <p className={`${option.label ? "mt-1 " : ""}text-sm leading-6 text-white/70`}>{option.text}</p>
               </div>
             </li>
           ))}

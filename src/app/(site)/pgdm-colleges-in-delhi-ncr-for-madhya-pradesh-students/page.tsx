@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Briefcase, Home, Plane, Presentation } from "lucide-react";
 
 import JsonLd from "@/components/seo/JsonLd";
@@ -15,21 +14,20 @@ import StatePlacements from "@/components/state-landing/StatePlacements";
 import StateProgramme from "@/components/state-landing/StateProgramme";
 import StateTravel from "@/components/state-landing/StateTravel";
 import StateWhy from "@/components/state-landing/StateWhy";
-import { areLocalOnlyRoutesEnabled } from "@/config/local-only-routes";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { MP_CONTENT, MP_PATH } from "@/data/mp-landing-content";
 import { buildPageMetadata } from "@/lib/seo";
 
 // Madhya Pradesh location landing page, in the Haryana/Bihar landing-page
-// design. Content is from "Best PGDM College in Delhi NCR for Madhya Pradesh
-// Students.docx", in the document's order (src/data/mp-landing-content.ts).
+// design. Content is from the Madhya Pradesh page document supplied on
+// 28 Dec 2026, in the document's order (src/data/mp-landing-content.ts).
 // The site layout already wraps every page in <main>; the floating actions,
 // header, footer, WhatsApp and chatbot come from the layout.
 
 const { seo } = MP_CONTENT;
 const base = buildPageMetadata({ title: seo.title, description: seo.description, path: MP_PATH });
 
-// The DOCX title is used as written; "absolute" keeps buildPageMetadata from
+// The document's title tag is used as written; "absolute" keeps buildPageMetadata from
 // appending the site name (which would take it past 65 characters).
 export const metadata: Metadata = {
   ...base,
@@ -38,14 +36,12 @@ export const metadata: Metadata = {
   twitter: { ...base.twitter, title: seo.title },
 };
 
-// One icon per DOCX "Why" bullet: fast links, hiring, events, parents.
+// One icon per "Why" bullet: links home, jobs, events, parents.
 const WHY_ICONS = [Plane, Briefcase, Presentation, Home];
 
+// Public (no longer in src/config/local-only-routes.ts), so it renders in
+// production builds and is listed in /sitemap.xml and the /sitemap page.
 export default function MadhyaPradeshPgdmPage() {
-  // Local development only for now; 404 in production builds
-  // (src/config/local-only-routes.ts).
-  if (!areLocalOnlyRoutesEnabled()) notFound();
-
   return (
     <>
       <JsonLd data={PAGE_STRUCTURED_DATA[MP_PATH]} />

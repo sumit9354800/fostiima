@@ -8,7 +8,7 @@ import type { StateLandingContent } from "@/components/state-landing/types";
 const ICONS = [BadgeCheck, FileCheck2, PenLine];
 
 // Haryana/Bihar approvals layout: the DOCX bullets as icon cards, then the
-// DOCX closing line in a red-edged panel.
+// DOCX closing line (if any) in a red-edged panel.
 export default function StateApprovals({ content }: { content: StateLandingContent }) {
   const { approvals, eyebrows } = content;
 
@@ -39,9 +39,11 @@ export default function StateApprovals({ content }: { content: StateLandingConte
           })}
         </ul>
 
-        <div className="mt-6 rounded-2xl border border-slate-200 border-l-4 border-l-[#c31e3b] bg-white p-6 sm:p-8">
-          <p className="text-base font-semibold leading-7 text-[#172f59] sm:text-lg">{approvals.closing}</p>
-        </div>
+        {approvals.closing && (
+          <div className="mt-6 rounded-2xl border border-slate-200 border-l-4 border-l-[#c31e3b] bg-white p-6 sm:p-8">
+            <p className="text-base font-semibold leading-7 text-[#172f59] sm:text-lg">{approvals.closing}</p>
+          </div>
+        )}
       </div>
     </section>
   );
