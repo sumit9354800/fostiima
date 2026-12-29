@@ -1,69 +1,52 @@
+import { STATE_EYEBROWS } from "@/components/state-landing/eyebrows";
+import type { StateLandingContent } from "@/components/state-landing/types";
 import type { SiteFormKey } from "@/lib/open-form";
 
-// Content for /pgdm-colleges-in-delhi-ncr-for-haryana-students.
+// Content for /pgdm-colleges-in-delhi-ncr-for-haryana-students (local-only:
+// src/config/local-only-routes.ts).
 //
-// Source of truth: "Best PGDM College in Delhi NCR for Haryana Students.docx"
-// (project root). Every string below is copied from that document as written,
-// including its spelling, numbers and claims. Do not reword it here; change the
-// document and copy the text again.
+// Source of truth: the Haryana page content supplied on 29 Dec 2026, which
+// replaces the earlier "Best PGDM College in Delhi NCR for Haryana
+// Students.docx". Every string below is copied from that document as written,
+// in its order, including its spelling, punctuation, numbers and claims. Do not
+// reword it here; change the document and copy the text again. No text from
+// the Bihar, Uttar Pradesh or Madhya Pradesh pages is used.
 //
-// Not shown on the page because they are notes to the author, not page text:
-//   - every "[CONFIRM …]" marker and "(confirm trimester or semester pattern)"
-//   - "Confirm batch year; if median is above average, then it is uncommon."
-//   - "Bank or NBFC tie-ups" (an unfinished note after the Loans paragraph)
-//   - the second Scholarships sentence ("The points and the quantity … shall be confirmed.")
-//   - "Write and sign the letter to the AIU."
-//   - "Campus hostel: Confirm availability, seats, room, fees, rules."
-//   - "Rent: CONFIRM or remove:"
-//   - "Dates: Application deadline for 2027-29 [CONFIRM]. The date when …"
-//   - the fee table's "Hostel (optional) | ------" row (no amount given)
-//   - "with at least [CONFIRM percentage]" in admission step 1
-//   - "Availability of campus hostels." at the end of the last FAQ answer
-// The Gurugram travel row repeats its metro time inside the Route column; the
-// repeat is shown once, in the time column. Each item is listed in
-// Performance-Audit/haryana-landing-page-2026-12-14.md for the content team.
+// Differences from the document (local only; each is listed in the task report
+// for the content team to confirm before the page is published):
+//   - Select Group scholarship line: the document's garbled "The fee is Rs.
+//     The lists agreed to place placement opportunities in the 10-25 LPA
+//     range: 12,75,000." is shown as "The fee is Rs. 12,75,000. The lists
+//     agreed to place placement opportunities in the 10-25 LPA range." (same
+//     words and figures, reordered). Its "CAT percentile above 75, XAT
+//     percentile above 60" is shown as "CAT/XAT percentile above 75", the
+//     Select Group cutoff in the site's fee data (src/data/fee-structure.ts:
+//     "CAT / XAT Exams: 75 Percentile or more").
+//   - Hostel section: the bullet "Campus hostel: [Confirm availability, how
+//     many seats are available, types of rooms, fees and rules]" is an
+//     editorial placeholder with no page text, so it is not shown.
+//   - Placements intro: "Verify batch year; if median is higher than average,
+//     then it is rare." is a note to the author (as in the earlier document),
+//     so it is not shown.
+//   - Travel table, Gurugram: the document repeats the row's metro time inside
+//     the Route column; it is shown once, in the time column.
+//   - "Entrance test- CAT, XAT or CMAT." is shown with the label "Entrance
+//     test:" like the other labelled lines; the text is unchanged.
+//   - The title tag keeps the existing page's "| FOSTIIMA" suffix.
 //
-// Section eyebrows (EYEBROWS) are short navigation labels for the page design;
-// they are not in the document.
+// The document's bracketed buttons are the page's buttons (CTA). The enquiry
+// section gives no buttons; the site's enquiry form is shown there.
 
 export const HARYANA_PATH = "/pgdm-colleges-in-delhi-ncr-for-haryana-students";
 
-export const HARYANA_SEO = {
-  /** DOCX "Title tag" plus the site name, as the brief suggests. */
-  title: "Best PGDM College in Delhi NCR for Haryana Students | FOSTIIMA",
-  /** DOCX "Meta description", as written. */
-  description:
-    "Find the Top PGDM college for Haryana students in Delhi NCR. Check fees, approval, admission procedure and Dwarka travel. Apply now.",
-};
-
+/** A button that opens one of the site's existing forms (src/lib/open-form.ts). Shared by the state pages. */
 export type CtaButton = { label: string; form: SiteFormKey };
+/** A bold label followed by text. Shared by the state pages. */
 export type LabelledItem = { label: string; text: string };
 
-/** Splits "You stay near home. Parents may …" into its first sentence and the rest, for card layouts. */
-export function splitLead(bullet: string): LabelledItem {
-  const end = bullet.indexOf(". ");
-  return end === -1
-    ? { label: bullet, text: "" }
-    : { label: bullet.slice(0, end + 1), text: bullet.slice(end + 2) };
-}
-
-export const EYEBROWS = {
-  why: "Why Delhi NCR",
-  compare: "Comparing Colleges",
-  programme: "PGDM Programme",
-  approvals: "Approvals & Entrance Exams",
-  admission: "Admission Process",
-  fees: "Fees, Loans & Scholarships",
-  placements: "Placements",
-  travel: "Travel to Dwarka",
-  stay: "Hostel & PG",
-  faq: "FAQs",
-  enquiry: "Enquire",
-} as const;
-
-// DOCX CTAs, mapped to the site's existing forms (src/lib/open-form.ts):
-// application → Apply Online; counsellor, eligibility, report and hostel
-// requests → Request a Call Back.
+// Document CTAs, mapped to the site's existing forms (src/lib/open-form.ts), as
+// on the other state pages: application → Apply Online; counsellor,
+// eligibility, report and hostel requests → Request a Call Back.
 export const CTA = {
   applyNow: { label: "Apply Now", form: "apply" },
   talkToCounsellor: { label: "Talk to a Counsellor", form: "callback" },
@@ -73,266 +56,373 @@ export const CTA = {
   hostelDetails: { label: "Get Hostel Details", form: "callback" },
 } as const satisfies Record<string, CtaButton>;
 
-export const HARYANA_HERO = {
-  h1: "PGDM in Delhi NCR for Haryana Students: Fostiima Dwarka   (2027-29)",
-  intro:
-    "A good management programme is not far away for students of Haryana. The Fostiima Business School at Dwarka is a two-year PGDM with AICTA approval, a metro ride away from both Gurugram and Faridabad and among the best PGDM colleges in Delhi NCR for the residents of Haryana. Learn more about the fees, approvals, admission process, placements, travel routes and accommodation options here.",
-  buttons: [CTA.applyNow, CTA.talkToCounsellor],
-};
+const CAMPUS = "Plot No. HAF-1, Dwarka Sector 9, New Delhi 110077";
 
-export const HARYANA_WHY = {
-  heading: "What Makes Delhi NCR a Natural Choice for Haryana Students?",
-  intro:
-    "For many families from Haryana, it's not a choice of studying in NCR, but how close to home. Gurugram, Faridabad, and Sonipat lie within the area while Rohtak, Panipat and Karnal are just a few minutes away.",
-  points: [
-    "You stay near home. Parents may tour the campus and you can return again a weekend later and not travel far.",
-    "Jobs are close by. Internships and live projects are accessible in the corporate towers of Gurugram and Delhi's business districts.",
-    "Travel is simple. The cities of Haryana are connected to south-west Delhi by Metro lines, highways and Dwarka Expressway.",
-    "Costs can stay lower. Students from the nearby districts are able to compare commuting with paying for the hostel.",
-  ],
-};
-
-export const HARYANA_COMPARE = {
-  heading: "How Should You Compare PGDM Colleges?",
-  intro: "Apply the four checks to all colleges you are considering:",
-  checks: [
-    { label: "Approval:", text: "Get AICTE Status at AICTE Portal." },
-    { label: "Total cost:", text: "Add up every installment, not only the first payment." },
-    { label: "Placement data:", text: "Ask for the report, the batch year and both average and median packages." },
-    { label: "Daily life:", text: "Work out travel time from home, and if a hostel or PG is suitable for you." },
-  ] satisfies LabelledItem[],
-  outro: "Below are answers to each of these questions for Fostiima.",
-  buttons: [CTA.checkEligibility],
-};
-
-export const HARYANA_PROGRAMME = {
-  heading: "What Will You Study in Fostiima's PGDM?",
-  intro:
-    "PGDM is a full time 2-year management diploma. PGDM institutes are not affiliated with any universities syllabus so they can adjust the courses swiftly when the industry changes.",
-  /** "Specialisations:" — the names link to the existing programme pages. */
-  specialisations: [
-    { name: "Marketing", href: "/programs/pgdm-marketing" },
-    { name: "Finance", href: "/programs/pgdm-finance" },
-    { name: "HR", href: "/programs/pgdm-human-resource-management" },
-    { name: "Business Analytics", href: "/programs/business-analytics" },
-    { name: "International Business", href: "/programs/international-business" },
-  ],
-  facts: [
-    { label: "Duration:", text: "Two years" },
-    {
-      label: "Student learning:",
-      text: "Case discussions, simulations, projects with companies and mentoring by industry professionals",
-    },
-    { label: "Internship:", text: "A two-month summer internship" },
-    { label: "Address:", text: "Plot No. HAF-1, Dwarka Sector 9, New Delhi 110077" },
-  ] satisfies LabelledItem[],
-  /** "The Fostiima PGDM programme page has the full curriculum." */
-  curriculum: { before: "The ", link: "Fostiima PGDM programme page", after: " has the full curriculum.", href: "/programs/pgdm" },
-  image: {
-    src: "/home/campus/campus02.webp",
-    width: 743,
-    height: 305,
-    alt: "PGDM students in a classroom at FOSTIIMA Business School, Dwarka, New Delhi",
+const TRAVEL_ROWS = [
+  {
+    from: "Rohtak / Bahadurgarh",
+    route: "Green Line to Kirti Nagar, then Blue Line towards Dwarka; or drive via NH-9",
+    time: "About 2 h 20 min by train and metro; about 1 hour by car (around 60 km)",
   },
-};
-
-export const HARYANA_APPROVALS = {
-  heading: "Is Fostiima's PGDM Approved? Which Exams Count?",
-  intro:
-    "Approval will impact the loan, your degree's credibility with employers and your chances upon graduation. Check it for yourself at all times.",
-  aicte: {
-    label: "AICTE:",
-    before: "Fostiima's PGDM is AICTE-approved, and the college lists its 2025-26 and 2026-27 records on its ",
-    link: "accreditation page",
-    after: ".",
-    href: "/awards-accreditation",
+  {
+    from: "Gurugram",
+    // The document repeats "About 1 h 30 min to 1 h 50 min by metro" here; shown once, in the time column.
+    route: "Yellow Line to Rajiv Chowk, then Blue Line; or drive via Dwarka Expressway",
+    time: "About 1 h 30 min to 1 h 50 min by metro; about 20 to 25 min by car in light traffic",
   },
-  aiu: { label: "AIU:", text: "Fostiima says AIU treats its two-year PGDM as equal to an MBA." },
-  exams: {
-    label: "Entrance scores:",
-    text: "CAT, XAT, CMAT or FEAT, Fostiima's own test. Check if GMAT, MAT and ATMA are accepted.",
+  {
+    from: "Faridabad",
+    route: "Violet Line to Mandi House, then Blue Line",
+    time: "About 1 h 40 min from Old Faridabad; about 1 h 55 min from Ballabhgarh",
   },
-  noScore: "No score yet? Inquire from the admissions team about the institute-level path.",
-};
+  {
+    from: "Sonipat",
+    route: "Bus or road to Delhi, then Metro",
+    time: "About 2 hours by bus and metro; about 1 hour by car (around 59 km)",
+  },
+  {
+    from: "Panipat",
+    route: "Train or bus to Delhi, then Metro",
+    time: "About 3 hours in total (train about 1 hour, then about 45 min on the metro)",
+  },
+  {
+    from: "Karnal",
+    route: "Train to Delhi, then Metro",
+    time: "About 3 to 4 hours in total (train about 2 hours, then the metro)",
+  },
+  {
+    from: "Ambala",
+    route: "Train to Delhi, then Metro",
+    time: "About 3 to 4 hours in total (train about 2 hours, then the metro)",
+  },
+  {
+    from: "Hisar",
+    route: "Train or bus to Delhi, then Metro",
+    time: "About 5 to 5.5 hours by train and metro; about 2.5 to 3 hours by road",
+  },
+];
 
-export const HARYANA_ADMISSION = {
-  heading: "How Do Haryana Students Get PGDM Admission for 2027-29?",
-  intro: "All states follow the same procedures. No separate Haryana route is published by Fostiima.",
-  steps: [
-    { title: "Confirm you qualify.", text: "To get a job, one must have a recognised university degree. Final year students may apply." },
-    { title: "Submit the application.", text: "Add your CAT, XAT, CMAT or FEAT score." },
-    { title: "Sit the written test.", text: "The academic record is also looked at by Fostiima." },
-    { title: "Attend the group discussion and interview.", text: "(ONLINE or in class)" },
-    { title: "Accept the offer.", text: "Please pay the first installment in order to secure your seat." },
-  ],
-  documentsHeading: "Keep these ready:",
-  documents: [
-    "Class 10 and 12 marksheets",
-    "Graduation marksheets or provisional certificate",
-    "Entrance scorecard",
-    "Aadhaar or PAN",
-    "Passport-size photographs",
-    "Haryana domicile certificate (if required by the scholarship)",
-  ],
-  buttons: [CTA.startApplication],
-};
-
-export const HARYANA_FEES = {
-  heading: "What Does the PGDM Cost, and How Can You Pay?",
-  intro:
-    "The full PGDM fee for 2027-29 is ₹11,95,000, split into instalments. Official Fostiima fee schedule is provided in the following.",
-  table: {
-    columns: ["Item", "Amount / due date"],
-    rows: [
-      ["Total fee (2 years)", "₹11,95,000"],
-      ["1st instalment, after offer letter", "₹75,000"],
-      ["2nd instalment, within 30 days of registration", "₹2,50,000"],
-      ["3rd instalment, by 14.08.2027", "₹3,00,000"],
-      ["4th instalment, by 15.01.2028", "₹2,25,000"],
-      ["5th instalment, by 01.04.2028", "₹1,25,000"],
-      ["6th instalment, by 14.06.2028", "₹1,20,000"],
-      ["7th instalment, by 01.08.2028", "₹1,00,000"],
-      ["Application kit", "₹1,200"],
+export const HARYANA_CONTENT: StateLandingContent = {
+  key: "haryana",
+  path: HARYANA_PATH,
+  seo: {
+    /** Document "Title tag" plus the existing page's site-name suffix. */
+    title: "Best PGDM College in Delhi NCR for Haryana Students | FOSTIIMA",
+    /** Document "Meta description", as written. */
+    description:
+      "Looking for the best PGDM college in Delhi NCR for Haryana students? Check fees, approvals, admission procedure and travel plan to Dwarka. Apply now.",
+  },
+  eyebrows: STATE_EYEBROWS,
+  hero: {
+    h1: "Best PGDM College in Delhi NCR for Haryana Students: Is Fostiima Dwarka Right for You?",
+    accent: "Haryana",
+    intro:
+      "Haryana students can reach an established PGDM campus without leaving the NCR. Fostiima Business School, established by the alumni of IIM Ahmedabad back in 2007, offers a PGDM program of two years duration approved by AICTE and is only a metro ride from Gurugram and Faridabad. If you are looking at the top PGDM colleges in Delhi NCR for Haryana students, then this page covers approvals, admission 2027-29, fees, scholarships, placements, travel to and from Rohtak from nearby cities and where to stay.",
+    buttons: [CTA.applyNow, CTA.talkToCounsellor],
+    address: CAMPUS,
+  },
+  routeMap: {
+    cities: TRAVEL_ROWS.map((row) => row.from),
+    // Ways of travel named in the document's travel table (metro, train, bus and road).
+    modes: ["Metro", "Train", "Road"],
+    title: "Schematic map of routes from Haryana cities to FOSTIIMA, Dwarka Sector 9",
+    description:
+      "From Rohtak / Bahadurgarh, Gurugram, Faridabad, Sonipat, Panipat, Karnal, Ambala and Hisar to FOSTIIMA, Dwarka Sector 9, by the metro, train, bus and road routes in the travel table below.",
+  },
+  why: {
+    heading: "Why Do Haryana Students Choose Delhi NCR for PGDM?",
+    intro:
+      "The term \"going to Delhi for a PGDM\" for Haryana families is more like an hour and two hours' travel, not a move to another state. The region includes Gurugram, Faridabad and Sonipat and Rohtak, Panipat and Karnal are within a day's reach.",
+    points: [
+      {
+        label: "Home stays close.",
+        text: "You do not have to make a long trip to visit the campus, and parents can return for one on a weekend.",
+      },
+      {
+        label: "Corporate belt nearby.",
+        text: "Internships and industry visits to Delhi's business districts and Gurugram's offices are possible.",
+      },
+      {
+        label: "Real choice on where to live.",
+        text: "Gurugram / Bahadurgarh students can compare hostel / PG commuting.",
+      },
+      {
+        label: "Rail and Road Options.",
+        text: "The cities of Haryana are linked to south-west Delhi by metro lines, highways and Dwarka Expressway.",
+      },
     ],
   },
-  inclusions:
-    "The fee includes a laptop, books and study material, a leadership camp and an international exposure programme. Passport is required.",
-  loans: {
-    label: "Loans:",
-    text: "Nationalised banks finance PGDM courses approved by AICTE and with branches in Haryana. Up to ₹4 lakh can be sanctioned without any collateral and beyond that, it is subject to each bank's rules.",
+  compare: {
+    heading: "What Should You Check Before Shortlisting?",
+    intro: "For each of the four points, compare them to all of the colleges:",
+    checks: [
+      { label: "Approval:", text: "Check AICTE status on AICTE portal." },
+      { label: "Total cost:", text: "All payments plus travel and living expenses." },
+      { label: "Placement report:", text: "Request the batch year, average & median packages." },
+      { label: "Daily life:", text: "Plan your commute or Hostel plan." },
+    ],
+    outro: "The sections below answer each one for Fostiima.",
+    buttons: [CTA.checkEligibility],
   },
-  scholarships: { label: "Scholarships:", text: "students who deserve them are awarded scholarships from Fostiima." },
-};
-
-export const HARYANA_PLACEMENTS = {
-  heading: "What Do the Placement Numbers Say?",
-  intro: "The numbers below are from Fostiima's report on his own placement.",
-  figures: [
-    { label: "Highest package:", value: "₹30 LPA" },
-    { label: "Average package:", value: "₹11.20 LPA" },
-    { label: "Placement rate:", value: "100%" },
-  ],
-  companies: {
-    label: "Companies on the list:",
-    text: "Deloitte, KPMG, Colgate-Palmolive, Mondelēz, Wipro, Infosys, Axis Bank, ICICI Bank, Kotak Mahindra Bank, IndusInd Bank, Tata Chemicals and others",
+  programme: {
+    heading: "What Does Fostiima's PGDM Offer?",
+    intro:
+      "Fostiima's name stands for \"Friends Of Seventy-Three Batch of IIMA\". Over 35 IIM and IIT alumni serve on the Board of Management, are involved in curriculum design, content development and teaching. The curriculum is benchmarked to the IIMs and updated at regular intervals.",
+    // "Specialisations: Marketing, Finance, Human Resources, AI, Analytics &
+    // Operation Management, International Business". The names link to the
+    // existing programme pages (as on the other state pages); the text is unchanged.
+    specialisations: {
+      label: "Specialisations:",
+      parts: [
+        { text: "Marketing", href: "/programs/pgdm-marketing" },
+        { text: ", " },
+        { text: "Finance", href: "/programs/pgdm-finance" },
+        { text: ", " },
+        { text: "Human Resources", href: "/programs/pgdm-human-resource-management" },
+        { text: ", " },
+        { text: "AI, Analytics & Operation Management", href: "/programs/ai-analytics-operations" },
+        { text: ", " },
+        { text: "International Business", href: "/programs/international-business" },
+      ],
+    },
+    facts: [
+      {
+        label: "Dual specialisation:",
+        text: "Students may follow two specialisations with the same level of importance",
+      },
+      {
+        label: "Additional courses:",
+        text: "Predictive Analytics, Advanced Excel, Digital Marketing, Big Data Analytics, AI and Prompt Engineering, Block Chain, Power BI/Tableau, Machine Learning and others. Students with a score higher than 75% get their own certificates.",
+      },
+      {
+        label: "Beyond lectures:",
+        text: "Industry visits, Vishwa AI Conclave Summit 2026, team building visits, and International exposure trip (last year, the batch went to Dubai)",
+      },
+      { label: "Duration:", text: "Two years (full-time)" },
+      { label: "Campus:", text: CAMPUS },
+    ],
+    curriculum: {
+      before: "For detailed information on the programme, please refer to the ",
+      link: "Fostiima PGDM programme page",
+      after: ".",
+      href: "/programs/pgdm",
+    },
+    image: {
+      src: "/home/campus/campus02.webp",
+      width: 743,
+      height: 305,
+      alt: "PGDM students in a classroom at FOSTIIMA Business School, Dwarka, New Delhi",
+    },
   },
-  /** "Open the placement report for details by batch." */
-  report: { before: "Open the ", link: "placement report", after: " for details by batch.", href: "/placement/final-placements" },
-  buttons: [CTA.placementReport],
-};
-
-export const HARYANA_TRAVEL = {
-  heading: "How Do You Get to Dwarka from Rohtak and Other Haryana Cities?",
-  intro:
-    "Dwarka is in South-West Delhi and has a connection to the Blue Line. All times given are approximate and depend on the typical conditions. Look at real-time metro, train and bus timetables before riding.",
-  columns: ["Starting point", "Route", "Approx. time"],
-  rows: [
-    {
-      from: "Rohtak / Bahadurgarh",
-      route: "Green Line to Kirti Nagar, then Blue Line towards Dwarka; or drive via NH-9",
-      time: "About 2 h 20 min by train and metro; about 1 hour by car (around 60 km)",
-    },
-    {
-      from: "Gurugram",
-      route: "Yellow Line to Rajiv Chowk, then Blue Line; or drive via Dwarka Expressway",
-      time: "About 1 h 30 min to 1 h 50 min by metro; about 20 to 25 min by car in light traffic",
-    },
-    {
-      from: "Faridabad",
-      route: "Violet Line to Mandi House, then Blue Line",
-      time: "About 1 h 40 min from Old Faridabad; about 1 h 55 min from Ballabhgarh",
-    },
-    {
-      from: "Sonipat",
-      route: "Bus or road to Delhi, then Metro",
-      time: "About 2 hours by bus and metro; about 1 hour by car (around 59 km)",
-    },
-    {
-      from: "Panipat",
-      route: "Train or bus to Delhi, then Metro",
-      time: "About 3 hours in total (train about 1 hour, then about 45 min on the metro)",
-    },
-    {
-      from: "Karnal",
-      route: "Train to Delhi, then Metro",
-      time: "About 3 to 4 hours in total (train about 2 hours, then the metro)",
-    },
-    {
-      from: "Ambala",
-      route: "Train to Delhi, then Metro",
-      time: "About 3 to 4 hours in total (train about 2 hours, then the metro)",
-    },
-    {
-      from: "Hisar",
-      route: "Train or bus to Delhi, then Metro",
-      time: "About 5 to 5.5 hours by train and metro; about 2.5 to 3 hours by road",
-    },
-  ],
-  nearCampus: {
-    label: "Near the campus:",
-    text: "Dwarka Sector 9 metro station and Dwarka Sector 10 metro station are approximately 0.7 to 1 km away. The airport is about 15 km by road, and New Delhi railway station is about 22 km.",
+  approvals: {
+    heading: "Is the PGDM Approved? Which Entrance Scores Count?",
+    intro:
+      "Approval includes loans, employer checks and your options after completion of the course. It is always best to double check.",
+    items: [
+      {
+        label: "AICTE:",
+        // "accreditation page" links to the site's accreditation page.
+        text: {
+          before: "PGDM is an AICTE approved course. Fostiima lists its records on its ",
+          link: "accreditation page",
+          after: ".",
+          href: "/awards-accreditation",
+        },
+      },
+      {
+        label: "AIU:",
+        text: "The PGDM is accredited by the AIU and is equivalent to the MBA of Indian Universities.",
+      },
+      {
+        // Document: "Entrance test- CAT, XAT or CMAT. …"
+        label: "Entrance test:",
+        text: "CAT, XAT or CMAT. The expected cutoffs for CAT/XAT is 70 percentile and 85 percentile for CMAT.",
+      },
+    ],
   },
-};
-
-export const HARYANA_STAY = {
-  heading: "Where Can You Stay Around the Dwarka Campus?",
-  intro:
-    "In Haryana, most of the students take a bus to school, followed by hostel or PG after the school timings were finalized. It's easier to find a room in Dwarka because of its planned layout.",
-  options: [
-    { label: "PGs and shared flats:", text: "Single, double and triple sharing in adjacent neighbourhoods." },
-    {
-      label: "Commuting instead:",
-      text: "From Gurugram, Bahadurgarh or Sonipat, the commute is realistic if you travel by car. If coming from a more distant city, a hostel or PG makes more sense.",
+  admission: {
+    heading: "PGDM Admission 2027-29: Steps for Haryana Students",
+    intro: "The candidates of Haryana must go through the same procedure as other candidates.",
+    steps: [
+      {
+        label: "Check eligibility.",
+        text: "Bachelor's degree in any field from a UGC recognised university with 50% Marks in original degree or equivalent CGPA. Applicants who are the final year students or awaiting results are also eligible to apply.",
+      },
+      {
+        label: "Apply online.",
+        text: "Complete the form on fostiima.org, attach documents and a photo in passport size. Card, net banking, UPI, PhonePe or Paytm are the available methods for payment of the application fee of ₹1200.",
+      },
+      {
+        label: "Selection.",
+        text: "Shortlisted candidates are evaluated based on performance in the School and during the graduation, CAT/XAT/CMAT score, writing skills, Group Discussion and Personal/Online Interview.",
+      },
+      {
+        label: "Offer letter.",
+        text: "The successful applicants are awarded an Admission Offer Letter.",
+      },
+      {
+        label: "Registration.",
+        text: "Fill in the Registration fee of ₹75000 within the stipulated time mentioned in the offer letter. Seats will be allocated first come first served.",
+      },
+    ],
+    afterSteps: [
+      "Special consideration will be given to candidates who have at least two years of relevant work experience and additional extra-curricular activities.",
+    ],
+    documentsHeading: "Keep These Document Ready:",
+    documents: [
+      "Class 10 and 12 marksheets",
+      "Graduation mark sheets or provisional certificate",
+      "Admission No. of CAT/XAT/ CMAT scorecard",
+      "Passport-size photograph",
+      "Domicile of Haryana or category certificate (if required in case of scholarship).",
+    ],
+    // The document's last bullet in this list, shown under it (as on the other state pages).
+    notes: [
+      "Dates: Applications for the PGDM 2027-29 batch are open, and seats are offered first-come, first-served, so apply early. For the current last date, email admissions@fostiima.org or call +91-76783 91245.",
+    ],
+    buttons: [CTA.startApplication],
+  },
+  fees: {
+    heading: "PGDM Fees, Loans and Scholarships",
+    // "Fostiima fee structure" links to the Fee Structure page.
+    intro: {
+      before: "The total fee for two years is ₹11,95,000. The ",
+      link: "Fostiima fee structure",
+      after: " contains the most up-to-date information.",
+      href: "/fee-structure",
     },
-    { label: "Before paying:", text: "Check for a registered PG, inquire about CCTV and curfew, and physically visit." },
-  ] satisfies LabelledItem[],
-  buttons: [CTA.hostelDetails],
-};
-
-export const HARYANA_FAQ_HEADING = "Haryana Students Ask: Your Questions Answered";
-
-export const HARYANA_FAQS = [
-  {
-    id: "haryana-best-pgdm-colleges",
-    question: "Which are the best PGDM colleges in Delhi NCR for Haryana students?",
-    answer:
-      "There is no one size fits all college. Check the placement rate, fees and AICTE approval along with travelling distance. Fostiima Dwarka should definitely be a part of that list, owing to its metro connectivity and industry oriented PGDM programme. Make a campus visit and speak with students before making a decision.",
+    table: {
+      columns: ["Amount", "Due date"],
+      amountColumn: 0,
+      rows: [
+        ["Rs. 75,000/-", "Payable immediately upon receipt of offer letter"],
+        ["Rs. 2,50,000/-", "Payable within 30 days of registration"],
+        ["Rs. 3,00,000/-", "Payable on or before 14.08.2027"],
+        ["Rs. 2,25,000/-", "Payable on or before 15.01.2028"],
+        ["Rs. 1,25,000/-", "Payable on or before 01.04.2028"],
+        ["Rs. 1,20,000/-", "Payable on or before 14.06.2028"],
+        ["Rs. 1,00,000/-", "Payable on or before 01.08.2028"],
+      ],
+      // "Total amount: Rs. 11,95,000/-", the line after the table rows.
+      total: { label: "Total amount:", amount: "Rs. 11,95,000/-" },
+    },
+    cards: [
+      {
+        label: "Scholarships:",
+        points: [
+          "Academic scholarship: Rs. 25,000 for 60% or higher throughout in Class 10, Class 12 and at graduation",
+          "Single Mother Concession: Rs. 50,000",
+          // Reordered and cutoff aligned with the site's fee data; see the header.
+          "Select Group (PGDM 2027-29): CAT/XAT percentile above 75 and above 60% throughout. The fee is Rs. 12,75,000. The lists agreed to place placement opportunities in the 10-25 LPA range.",
+        ],
+      },
+      {
+        label: "Loans:",
+        text: "Nationalised banks provide education loans at their branches also in Haryana for AICTE approved PGDM programmes. The bank processes loans up to ₹4 lakh without any collateral and larger loans are processed according to the bank norms.",
+      },
+    ],
   },
-  {
-    id: "haryana-apply-from-haryana",
-    question: "Can I apply from Haryana for PGDM admission 2027-29?",
-    answer:
-      "Yes. Applicants with a graduation degree and existing CAT, XAT, CMAT or FEAT score are eligible for applying from any state. The subsequent batch of 2027-29 is following Fostiima's published calendar so please inquire with the admissions team about any current deadlines and eligibility.",
+  placements: {
+    heading: "Placements: What the Reports",
+    // The document's author note "Verify batch year; if median is higher than
+    // average, then it is rare." is not shown; see the header.
+    intro: "The numbers below are from Fostiima's report on his own placement.",
+    figures: [
+      { label: "Highest package:", value: "₹30 LPA" },
+      { label: "Average package:", value: "₹11.20 LPA" },
+      { label: "Median package:", value: "₹11.60 LPA" },
+    ],
+    highlight: "Average package:",
+    recruiters: {
+      label: "Top recruiters that employed students:",
+      text: "Deloitte, KPMG, BlackRock, Axis Bank, ICICI Bank, Kotak Mahindra Bank, IDFC First Bank, Aditya Birla Group, Nestlé, Mondelēz, Wipro, TCS, Asian Paints, ITC Hotels, Hero, Decathlon, Zomato and more.",
+    },
+    // After the recruiters in the document.
+    afterRecruiters: [{ label: "Placement rate:", text: "100%" }],
+    // "placement report" links to the Final Placements page, as on the other state pages.
+    report: {
+      before: "Read the ",
+      link: "placement report",
+      after: " for batch information.",
+      href: "/placement/final-placements",
+    },
+    buttons: [CTA.placementReport],
   },
-  {
-    id: "haryana-daily-travel",
-    question: "Can I travel daily from Gurugram or Rohtak?",
-    answer:
-      "Some students do manage to do it, particularly from Gurugram and Bahadurgarh, where the road trip takes about an hour in good traffic to reach the city. The trip to and from the metro takes approximately 1.5 to 2.5 hours. Check the class hours, compare the cost of traveling with hostel or PG.",
+  travel: {
+    heading: "How to Reach Dwarka from Rohtak and Nearby Haryana Cities",
+    intro:
+      "Dwarka is located in south west of Delhi and is connected by BLUE Line. From New Delhi Railway Station, it takes around 20-25 minutes on the metro to reach Dwarka. The following are approximate times. Before traveling, consult the live schedules.",
+    columns: ["Starting point", "Route", "Approx. time"],
+    rows: TRAVEL_ROWS,
+    nearCampus: {
+      text: "The airport metro is approximately 20 minutes by road towards New Delhi railway Station.",
+    },
   },
-  {
-    id: "haryana-fee-and-loan",
-    question: "What is the total PGDM fee, and is a loan possible?",
-    answer:
-      "The total is ₹11,95,000 for 2027-29, paid in instalments. The nationalized banks provide education loans that do not require collateral and have a maximum limit of ₹4 lakh. The rules of the bank are applied to larger loans. The team can provide assistance with paperwork.",
+  stay: {
+    heading: "Dwarka Hostel and PG: Stay or Commute?",
+    intro:
+      "A choice which students in distant states do not have: commuting from home or living close to campus. Consider before you decide.",
+    // The document's "Campus hostel: [Confirm availability, …]" placeholder is not shown; see the header.
+    options: [
+      {
+        label: "Commute:",
+        text: "Best by car from Gurugram, Bahadurgarh and Sonipat. If you're not sure, ask for class hours first",
+      },
+      {
+        label: "Shared flats:",
+        text: "Single, double and triple sharing in the sectors adjacent to the PGs.",
+      },
+      {
+        label: "Food and safety:",
+        text: "Mess, tiffin services and eateries are easily available. Select a registered PG, and review CCTV and curfew regulations.",
+      },
+    ],
+    outro: "The weekend home option from most Haryana cities is easy, making Dwarka less of a lonely place to live.",
+    buttons: [CTA.hostelDetails],
   },
-  {
-    id: "haryana-pgdm-mba",
-    question: "Is the PGDM equal to an MBA?",
-    answer:
-      "AIU acknowledges its Two-year PGDM's equal to an MBA, Fostiima says. For government positions or PhD, always refer to the organisation's own criteria.",
+  faq: {
+    heading: "Haryana FAQs: Best PGDM Colleges in Delhi NCR",
+    items: [
+      {
+        id: "haryana-best-pgdm-colleges",
+        question: "Which PGDM colleges in Delhi NCR are best for students from Haryana?",
+        answer:
+          "There is no one college that is best for everyone. You should compare various factors of each college, including if they are approved by AICTE, the total cost to attend, and placement statistics, as well as how long and difficult your commute would be. One college to consider is Fostiima in Dwarka. They have a metro accessible campus and their curriculum was developed by alumni of IIM and IIT. Before making a decision you should visit the campus and speak with some of the students there.",
+      },
+      {
+        id: "haryana-eligibility",
+        question: "What are the requirements to be eligible to apply to PGDM programs in 2027-2029?",
+        answer:
+          "You must have a bachelor's degree from a university recognized by the UGC with a minimum of 50% overall marks, or equivalent CGPA. Students in their final year of study may also apply. Fostiima considers scores from CAT, XAT, and CMAT. It is anticipated the minimum acceptable scores will be 70 percentile on CAT and XAT, and 85 percentile on CMAT.",
+      },
+      {
+        id: "haryana-daily-commute",
+        question: "Can I commute to and from Gurugram or Rohtak each day?",
+        answer:
+          "Some students do, in particular from Gurugram and Bahadurgarh. By car it takes about an hour or less in light traffic. Longer by metro. You may want to compare the cost of commuting to living in a hostel or PG.",
+      },
+      {
+        id: "haryana-fee-and-scholarships",
+        question: "What is the cost of the PGDM program, and are there any scholarships?",
+        answer:
+          "The total cost is Rs. 11,95,000 for two years. Fostiima offers a Rs. 25,000 scholarship to students with 60% and above throughout, and a Rs. 50,000 Single Mother Concession. Higher scorers on the CAT and XAT may be eligible to join the Select Group and receive up to Rs. 4.50 lakh in scholarship.",
+      },
+      {
+        id: "haryana-pgdm-mba",
+        question: "Is a PGDM the same as an MBA?",
+        answer:
+          "According to information in the brochure, AIU has recognized Fostiima's PGDM as equivalent to an MBA granted by an Indian university. If you intend to pursue a PhD or apply for a job with the government, you should first check that organization's requirements.",
+      },
+      {
+        id: "haryana-new-delhi-station",
+        question: "How long does it take to get to Dwarka from New Delhi Railway Station?",
+        answer:
+          "By metro it's approximately 20 to 25 minutes. Students arriving by train at New Delhi may take the metro from there to Dwarka. Before your first trip you should use the DMRC's website to determine where you need to change trains.",
+      },
+    ],
   },
-  {
-    id: "haryana-dwarka-outside-delhi",
-    question: "Is Dwarka suitable for students from outside Delhi?",
-    answer:
-      "Yes, it is a planned residential community, with metro access, and lots of PGs. Rent and safety varies across sectors – please check on CCTV, curfew and food before renting.",
+  enquiry: {
+    heading: "Enquiry Form",
+    text: "If you're from Haryana and thinking of applying, please provide your contact information and one of our staff will get back to you with information on dates, fees and scholarships.",
   },
-] as const;
-
-export const HARYANA_ENQUIRY = {
-  heading: "Enquiry Form",
-  text: "Are you applying from Haryana? Submit your contact information and our team will contact you with available dates, fees and scholarships.",
-  // The site's existing enquiry forms: Request a Call Back and Apply Online.
-  buttons: [CTA.talkToCounsellor, CTA.applyNow],
 };

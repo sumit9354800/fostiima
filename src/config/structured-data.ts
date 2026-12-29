@@ -16,11 +16,7 @@ import { AWARDS_FAQS } from "@/data/awards-accreditation-page-content";
 import { FINAL_PLACEMENTS_FAQS } from "@/data/final-placements-page-content";
 import { SUMMER_INTERNSHIP_FAQS } from "@/data/placement/summer-internship-page-content";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
-import {
-  HARYANA_FAQS,
-  HARYANA_PATH,
-  HARYANA_SEO,
-} from "@/data/haryana-landing-content";
+import { HARYANA_CONTENT, HARYANA_PATH } from "@/data/haryana-landing-content";
 import { PGDM_ADMISSION_FAQS } from "@/data/pgdm-admission-faqs";
 import { STRENGTH_FAQS } from "@/data/strength-page-content";
 import {
@@ -151,7 +147,7 @@ function faqPage(pageUrl: string, visible: readonly VisibleFaq[]): JsonLdObject 
 
 /**
  * WebPage, BreadcrumbList and FAQPage for a state landing page built from its
- * content (the Uttar Pradesh and Madhya Pradesh pages; same shape as the Bihar
+ * content (the Uttar Pradesh, Madhya Pradesh and Haryana pages; same shape as the Bihar
  * entry). Not from the client's schema document. The FAQPage uses the list the
  * page's FAQ section renders, so the markup always matches the visible FAQs.
  */
@@ -247,65 +243,9 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       }))
     }
   ],
-  // Haryana landing page (not from the client's schema document): WebPage and
-  // BreadcrumbList as on the other pages, and FAQPage built from the list the
-  // page's FAQ section renders (src/data/haryana-landing-content.ts), so the
-  // markup always matches the visible questions.
-  [HARYANA_PATH]: [
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": `https://www.fostiima.org${HARYANA_PATH}#webpage`,
-          "url": `https://www.fostiima.org${HARYANA_PATH}`,
-          "name": HARYANA_SEO.title,
-          "description": HARYANA_SEO.description,
-          "isPartOf": {
-            "@id": "https://www.fostiima.org/#website"
-          },
-          "about": {
-            "@id": "https://www.fostiima.org/#organization"
-          },
-          "inLanguage": "en-IN"
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `https://www.fostiima.org${HARYANA_PATH}#breadcrumb`,
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Home",
-              "item": "https://www.fostiima.org/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "PGDM Colleges in Delhi NCR for Haryana Students",
-              "item": `https://www.fostiima.org${HARYANA_PATH}`
-            }
-          ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": `https://www.fostiima.org${HARYANA_PATH}#faq`,
-          "url": `https://www.fostiima.org${HARYANA_PATH}`,
-          "isPartOf": {
-            "@id": "https://www.fostiima.org/#website"
-          },
-          "mainEntity": HARYANA_FAQS.map((faq) => ({
-            "@type": "Question",
-            "name": faq.question,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": faq.answer
-            }
-          }))
-        }
-      ]
-    }
-  ],
+  // Haryana landing page (local-only): built from its content, as the UP and
+  // MP pages are.
+  [HARYANA_PATH]: stateLandingPage(HARYANA_CONTENT, "PGDM Colleges in Delhi NCR for Haryana Students"),
   // Bihar landing page (not from the client's schema document): WebPage and
   // BreadcrumbList as on the other pages, and FAQPage built from the list the
   // page's FAQ section renders (src/data/bihar-landing-content.ts), so the

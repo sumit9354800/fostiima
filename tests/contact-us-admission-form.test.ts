@@ -99,7 +99,6 @@ describe("Contact Us page uses the PGDM admission form", () => {
     for (const file of [
       "src/app/pgdm-admission/page.tsx",
       "src/components/bihar/BiharApply.tsx",
-      "src/components/haryana/HaryanaApply.tsx",
       "src/components/state-landing/StateApply.tsx",
     ]) {
       assert.match(read(file), /<AdmissionEnquiryForm \/>/, file);

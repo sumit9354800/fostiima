@@ -7,10 +7,11 @@ import { LOCAL_ONLY_ROUTES } from "@/config/local-only-routes";
 import { SITE_ROUTES } from "@/config/site-routes";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { feeStructureData } from "@/data/fee-structure";
+import { HARYANA_CONTENT, HARYANA_PATH } from "@/data/haryana-landing-content";
 import { MP_CONTENT, MP_PATH } from "@/data/mp-landing-content";
 import { UP_CONTENT, UP_PATH } from "@/data/up-landing-content";
 
-// The Uttar Pradesh and Madhya Pradesh landing pages. Each page's text is
+// The Uttar Pradesh, Madhya Pradesh and Haryana landing pages. Each page's text is
 // copied from its own source document (see the header of each data file). These tests
 // keep the copy free of the documents' author notes and of other states'
 // text, and check its figures against the site's own data.
@@ -31,7 +32,7 @@ type PageCase = {
   content: StateLandingContent;
   /** Place names from the other state pages that must not appear. */
   foreign: RegExp;
-  /** Local-only, or public (Madhya Pradesh since 28 Dec 2026, Uttar Pradesh since 29 Dec 2026). */
+  /** Local-only (Haryana), or public (Madhya Pradesh since 28 Dec 2026, Uttar Pradesh since 29 Dec 2026). */
   localOnly: boolean;
   /**
    * Longest allowed meta description. The MP document's own description is
@@ -81,6 +82,27 @@ const PAGES: PageCase[] = [
       figures: 3, // "Placement rate: 100%" follows the recruiters (placements.afterRecruiters)
       travel: 6,
       stay: 5,
+      faqs: 6,
+    },
+  },
+  {
+    name: "Haryana",
+    path: HARYANA_PATH,
+    content: HARYANA_CONTENT,
+    foreign: /Bihar|Patna|Uttar|\bUP\b|Lucknow|Kanpur|Agra|Meerut|Varanasi|Prayagraj|Madhya|\bMP\b|Bhopal|Indore|Gwalior|Jabalpur|Ujjain/,
+    localOnly: true,
+    maxDescription: 160,
+    sizes: {
+      why: 4,
+      checks: 4,
+      facts: 5,
+      approvals: 3,
+      steps: 5,
+      documents: 5, // the document's last bullet, "Dates: …", is admission.notes
+      feeRows: 7, // the seven instalments; the "Total amount" line is fees.table.total
+      figures: 3, // "Placement rate: 100%" follows the recruiters (placements.afterRecruiters)
+      travel: 8,
+      stay: 3, // the "Campus hostel: [Confirm availability …]" placeholder is not shown
       faqs: 6,
     },
   },
