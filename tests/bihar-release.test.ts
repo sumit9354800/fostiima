@@ -1,5 +1,5 @@
-// Published state landing pages: Bihar and (since 28 Dec 2026) Madhya
-// Pradesh. Haryana and Uttar Pradesh stay local-only. Run: npm test
+// Published state landing pages: Bihar, Madhya Pradesh (since 28 Dec 2026)
+// and Uttar Pradesh (since 29 Dec 2026). Haryana stays local-only. Run: npm test
 //
 // No network or database: sitemap.ts's blog lookup has no Prisma client here
 // and is skipped (it logs "Sitemap blog posts unavailable").
@@ -15,24 +15,22 @@ delete process.env.DATABASE_URL;
 
 const read = (file: string) => readFileSync(path.resolve(file), "utf8");
 
-describe("Bihar and Madhya Pradesh are the published state landing pages", () => {
+describe("Bihar, Madhya Pradesh and Uttar Pradesh are the published state landing pages", () => {
   const BIHAR = "/pgdm-colleges-in-delhi-ncr-for-bihar-students";
   const MP = "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students";
-  const PUBLIC = [BIHAR, MP];
-  const HIDDEN = [
-    "/pgdm-colleges-in-delhi-ncr-for-haryana-students",
-    "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students",
-  ];
+  const UP = "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students";
+  const PUBLIC = [BIHAR, MP, UP];
+  const HIDDEN = ["/pgdm-colleges-in-delhi-ncr-for-haryana-students"];
   const original = process.env.NODE_ENV;
   afterEach(() => Object.assign(process.env, { NODE_ENV: original }));
 
-  test("production: Bihar and MP public; Haryana and UP local-only", () => {
+  test("production: Bihar, MP and UP public; Haryana local-only", () => {
     Object.assign(process.env, { NODE_ENV: "production" });
     for (const route of PUBLIC) assert.equal(isRoutePublic(route), true, route);
     for (const route of HIDDEN) assert.equal(isRoutePublic(route), false, route);
   });
 
-  test("Bihar and MP pages have no notFound() guard; the other two still do", () => {
+  test("Bihar, MP and UP pages have no notFound() guard; Haryana still does", () => {
     for (const route of PUBLIC) {
       assert.doesNotMatch(read(`src/app/(site)${route}/page.tsx`), /notFound|areLocalOnlyRoutesEnabled/, route);
     }
@@ -41,7 +39,7 @@ describe("Bihar and Madhya Pradesh are the published state landing pages", () =>
     }
   });
 
-  test("production sitemap.xml lists Bihar and MP, and neither of the other two", async () => {
+  test("production sitemap.xml lists Bihar, MP and UP, and not Haryana", async () => {
     Object.assign(process.env, { NODE_ENV: "production" });
     mock.module("next/cache", { namedExports: { unstable_cache: (fn: unknown) => fn, revalidateTag: () => {} } });
     const sitemap = (await import("../src/app/sitemap")).default as () => Promise<{ url: string }[]>;

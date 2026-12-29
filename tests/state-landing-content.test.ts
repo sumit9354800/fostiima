@@ -23,6 +23,7 @@ function strings(value: unknown): string[] {
   return [];
 }
 const digits = (value: string) => value.replace(/\D/g, "");
+const pageTextOf = (content: StateLandingContent) => strings(content).join("\n");
 
 type PageCase = {
   name: string;
@@ -30,7 +31,7 @@ type PageCase = {
   content: StateLandingContent;
   /** Place names from the other state pages that must not appear. */
   foreign: RegExp;
-  /** Local-only (Uttar Pradesh) or public (Madhya Pradesh, since 28 Dec 2026). */
+  /** Local-only, or public (Madhya Pradesh since 28 Dec 2026, Uttar Pradesh since 29 Dec 2026). */
   localOnly: boolean;
   /**
    * Longest allowed meta description. The MP document's own description is
@@ -46,19 +47,19 @@ const PAGES: PageCase[] = [
     path: UP_PATH,
     content: UP_CONTENT,
     foreign: /Bihar|Patna|Haryana|Rohtak|Madhya|\bMP\b|Bhopal|Indore|Gwalior|Jabalpur|Ujjain|Sagar/,
-    localOnly: true,
+    localOnly: false,
     maxDescription: 160,
     sizes: {
       why: 4,
       checks: 4,
-      facts: 3, // 4 DOCX facts less the empty "Summer internship"
-      approvals: 3, // 4 DOCX bullets less the empty "Other accreditations/rankings"
+      facts: 5,
+      approvals: 3,
       steps: 5,
-      documents: 6,
-      feeRows: 9, // 10 DOCX rows less "Hostel (optional, if available) | Confirm"
-      figures: 4,
+      documents: 5, // the document's last bullet, "Dates: …", is admission.notes
+      feeRows: 7, // the seven instalments; the "Total amount" line is fees.table.total
+      figures: 3, // "Placement rate: 100%" follows the recruiters (placements.afterRecruiters)
       travel: 6,
-      stay: 3, // 4 DOCX bullets less the "Campus hostel: Confirm …" note
+      stay: 4,
       faqs: 6,
     },
   },
@@ -159,7 +160,12 @@ for (const { name, path, content, foreign, localOnly, maxDescription, sizes } of
         const date = label.match(/\d{2}\.\d{2}\.\d{4}/)?.[0];
         if (date) assert.ok(source[index].due.includes(date), `${label} vs ${source[index].due}`);
       });
-      assert.ok(content.faq.items.some((faq) => faq.answer.replace(/\D/g, "").includes(digits(total))));
+      // The total is also stated in words, in the fee intro or an FAQ answer.
+      assert.ok(
+        [richToText(content.fees.intro), ...content.faq.items.map((faq) => faq.answer)].some((text) =>
+          digits(text).includes(digits(total)),
+        ),
+      );
     });
   });
 
@@ -294,6 +300,117 @@ describe("Madhya Pradesh landing page: document text", () => {
         "Start Your Application → apply",
         "Request the Placement Report → callback",
         "Hostel Information → callback",
+      ],
+    );
+  });
+});
+
+// Uttar Pradesh: key strings from the document supplied on 29 Dec 2026,
+// exactly as written except for the two approved changes listed in
+// src/data/up-landing-content.ts.
+describe("Uttar Pradesh landing page: document text", () => {
+  test("title tag, meta description and H1", () => {
+    assert.equal(UP_CONTENT.seo.title, "Best PGDM College in Delhi NCR for UP Students | Fostiima");
+    assert.equal(
+      UP_CONTENT.seo.description,
+      "Best PGDM college in Delhi NCR for Uttar Pradesh students: check Fostiima's fees, scholarships, eligibility and metro access to Dwarka. Enquire today.",
+    );
+    assert.equal(
+      UP_CONTENT.hero.h1,
+      "Best PGDM College in Delhi NCR for Uttar Pradesh Students: Is Fostiima Dwarka a Smart Pick?",
+    );
+  });
+
+  test("section headings, in document order", () => {
+    assert.deepEqual(
+      [
+        UP_CONTENT.why.heading,
+        UP_CONTENT.compare.heading,
+        UP_CONTENT.programme.heading,
+        UP_CONTENT.approvals.heading,
+        UP_CONTENT.admission.heading,
+        UP_CONTENT.fees.heading,
+        UP_CONTENT.placements.heading,
+        UP_CONTENT.travel.heading,
+        UP_CONTENT.stay.heading,
+        UP_CONTENT.faq.heading,
+        UP_CONTENT.enquiry.heading,
+      ],
+      [
+        "Why Do Uttar Pradesh Students Look at Delhi NCR for PGDM?",
+        "How Should You Compare PGDM Colleges?",
+        "What Does Fostiima's PGDM Offer?",
+        "Is the PGDM Approved? Which Exam Scores Count?",
+        "PGDM Admission 2027-29 for Uttar Pradesh Students",
+        "PGDM Fees, Education Loans and Scholarships",
+        "Placements: What the Reports",
+        "How to Reach Dwarka from Lucknow and Nearby UP Cities",
+        "Dwarka Hostel and PG Ecosystem",
+        "Frequently Asked Questions",
+        "Enquiry Form",
+      ],
+    );
+  });
+
+  test("FAQ questions, in document order", () => {
+    assert.deepEqual(
+      UP_CONTENT.faq.items.map((faq) => faq.question),
+      [
+        "Do I need a CAT score to apply?",
+        "Can final-year students from UP apply?",
+        "Does work experience help my application?",
+        "What is the Select Group, and who qualifies?",
+        "Can I commute daily from Noida or Ghaziabad?",
+        "What happens after I get the offer letter?",
+      ],
+    );
+  });
+
+  test("approved changes: no AIU editorial note; the offer-letter FAQ's cleaned first sentence", () => {
+    assert.doesNotMatch(pageTextOf(UP_CONTENT), /Verify and connect|official letter|pay the Rs\. To get/);
+    assert.equal(
+      UP_CONTENT.approvals.items[1].text,
+      "The PGDM is equivalent to an MBA that a person can get from the Indian universities and that it is accredited by AIU.",
+    );
+    assert.ok(
+      UP_CONTENT.faq.items[5].answer.startsWith(
+        "To get admission, you will have to pay the Rs. 75,000 registration fee by the deadline mentioned in the Admission Letter. ",
+      ),
+    );
+  });
+
+  test("fee table, total, scholarships and placement figures", () => {
+    assert.deepEqual(UP_CONTENT.fees.table.columns, ["Amount", "Due date"]);
+    assert.deepEqual(UP_CONTENT.fees.table.total, { label: "Total amount:", amount: "Rs. 11,95,000/-" });
+    assert.deepEqual(
+      UP_CONTENT.fees.cards.map((card) => card.label),
+      ["Scholarships:"],
+    );
+    assert.equal(UP_CONTENT.fees.cards[0].points?.length, 3);
+    assert.deepEqual(
+      UP_CONTENT.placements.figures.map((figure) => `${figure.label} ${figure.value}`),
+      ["Highest package: ₹30 LPA", "Average package: ₹11.20 LPA", "Median package: ₹11.60 LPA"],
+    );
+    assert.deepEqual(UP_CONTENT.placements.afterRecruiters, [{ label: "Placement rate:", text: "100%" }]);
+    assert.ok(UP_CONTENT.travel.rows.every((row) => row.time && row.time.length > 0));
+  });
+
+  test("buttons are the document's (plus the existing hero buttons), on the site's existing forms", () => {
+    assert.deepEqual(
+      [
+        ...UP_CONTENT.hero.buttons,
+        ...UP_CONTENT.compare.buttons,
+        ...UP_CONTENT.admission.buttons,
+        ...UP_CONTENT.placements.buttons,
+        ...UP_CONTENT.stay.buttons,
+      ].map((button) => `${button.label} → ${button.form}`),
+      [
+        "Apply Now → apply",
+        "Talk to a Counsellor → callback",
+        "Check Your Eligibility → callback",
+        "Start Your Application → apply",
+        "Request the Placement Report → callback",
+        "Get Hostel Details → callback",
       ],
     );
   });
