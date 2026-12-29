@@ -1,8 +1,8 @@
 // Navbar and footer links to the state landing pages: the public Bihar page
-// (2026-12-24) and Madhya Pradesh page (2026-12-28) are linked, in that order,
-// under Admissions Process > Students from Other States and in the footer's
-// "PGDM Admissions by State". Local-only state pages (Haryana, UP) must not
-// be linked anywhere.
+// (2026-12-24), Madhya Pradesh page (2026-12-28) and Uttar Pradesh page
+// (2026-12-29) are linked, in that order, under Admissions Process > Students
+// from Other States and in the footer's "PGDM Admissions by State". Local-only
+// state pages (Haryana) must not be linked anywhere.
 
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -14,9 +14,11 @@ import { LOCAL_ONLY_ROUTES, isRoutePublic } from "@/config/local-only-routes";
 
 const BIHAR = "/pgdm-colleges-in-delhi-ncr-for-bihar-students";
 const MP = "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students";
+const UP = "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students";
 const STATE_LINKS = [
   { label: "Bihar", href: BIHAR },
   { label: "Madhya Pradesh", href: MP },
+  { label: "Uttar Pradesh", href: UP },
 ];
 const STATE_PAGE = /^\/pgdm-colleges-in-delhi-ncr-for-[a-z-]+-students$/;
 
@@ -26,7 +28,7 @@ const flatten = (items: NavigationItem[]): NavigationItem[] =>
 describe("navbar: state pages", () => {
   const all = flatten(navigationItems);
 
-  test("Admissions Process keeps its items; Students from Other States > Bihar, Madhya Pradesh", () => {
+  test("Admissions Process keeps its items; Students from Other States > Bihar, Madhya Pradesh, Uttar Pradesh", () => {
     const admissions = navigationItems.find((item) => item.label === "Admissions Process");
 
     assert.deepEqual(
@@ -42,10 +44,10 @@ describe("navbar: state pages", () => {
     assert.deepEqual(states?.children, STATE_LINKS);
   });
 
-  test("Bihar and MP are the only state links, each linked once", () => {
+  test("Bihar, MP and UP are the only state links, each linked once", () => {
     const stateLinks = all.filter((item) => item.href && STATE_PAGE.test(item.href));
 
-    assert.deepEqual(stateLinks.map((item) => item.href), [BIHAR, MP]);
+    assert.deepEqual(stateLinks.map((item) => item.href), [BIHAR, MP, UP]);
   });
 
   test("every linked state page is public; no local-only page is linked", () => {
@@ -55,11 +57,12 @@ describe("navbar: state pages", () => {
     }
     assert.equal(isRoutePublic(BIHAR), true);
     assert.equal(isRoutePublic(MP), true);
+    assert.equal(isRoutePublic(UP), true);
   });
 });
 
 describe("footer: PGDM Admissions by State", () => {
-  test("Bihar and Madhya Pradesh are the only links, in that order", () => {
+  test("Bihar, Madhya Pradesh and Uttar Pradesh are the only links, in that order", () => {
     assert.deepEqual(stateAdmissionLinks, STATE_LINKS);
   });
 

@@ -129,6 +129,10 @@ export const stateAdmissionLinks: FooterLink[] = [
     label: "Madhya Pradesh",
     href: "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students",
   },
+  {
+    label: "Uttar Pradesh",
+    href: "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students",
+  },
 ];
 
 export const socialLinks = [
