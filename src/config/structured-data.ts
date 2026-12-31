@@ -2291,4 +2291,105 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
       ]
     }
   ],
+  // BlogPosting and FAQPage for the Blog 4 CMS post (FOSTIIMA Business School
+  // guide), values as supplied (2026-12-31). The image is the post's stored
+  // cover image. The seven FAQs match the post's visible FAQ section word for
+  // word, without the visible "Q1."–"Q7." numbering. Rendered by
+  // src/app/(site)/blog/[slug]/page.tsx only while the post is published.
+  "/blog/fostiima-business-school-fees-placements-admission-guide": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "@id": "https://www.fostiima.org/blog/fostiima-business-school-fees-placements-admission-guide#blogposting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.fostiima.org/blog/fostiima-business-school-fees-placements-admission-guide"
+      },
+      "url": "https://www.fostiima.org/blog/fostiima-business-school-fees-placements-admission-guide",
+      "headline": "FOSTIIMA Business School, Dwarka: Fees, Placements, Admission and Campus Guide for 2027",
+      "description": "Everything aspirants ask about FOSTIIMA Business School in Dwarka, Delhi: PGDM programmes, fees, placements, cut-off, location and how to apply.",
+      "image": "https://bdaddtyz0jzeqxij.public.blob.vercel-storage.com/blog/images/1798701153773-o6FWhDvcX8voL8rEnjcV6t9jhX3JdY.webp",
+      // datePublished / dateModified: added from the database when the page
+      // renders (withBlogPostingDates in src/lib/blog-date.ts).
+      "inLanguage": "en-IN",
+      "articleSection": "PGDM",
+      "author": {
+        "@type": "Organization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "FOSTIIMA Business School",
+        "url": "https://www.fostiima.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.fostiima.org/logo.webp"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://www.fostiima.org/blog/fostiima-business-school-fees-placements-admission-guide#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is FOSTIIMA Business School?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FOSTIIMA Business School, also searched as FBS, is a management institute in Dwarka, New Delhi. It offers a two-year AICTE-approved PGDM with specialisations in areas such as marketing, finance, human resource management and analytics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is FOSTIIMA Business School located?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FOSTIIMA Business School is in Dwarka, New Delhi. The full address, map and nearest metro details are on the Contact Us page of the website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is FOSTIIMA Business School AICTE approved?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the PGDM programme is AICTE approved. Approval records are shown on the awards and accreditation page, and you can also verify them on the official AICTE website."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the PGDM fee at FOSTIIMA for the 2027–29 batch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The total fee, instalment schedule and inclusions for the 2027–29 batch are published on the fee structure page, which is updated for each admission cycle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the average package at FOSTIIMA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Verified average and highest package figures are published in the latest placement report on the placement page. Compare the average and the median, not just the highest offer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which entrance exams are accepted at FOSTIIMA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The accepted entrance scores, documents and the group discussion and interview stages are listed on the How to Apply page, which is updated for each admission cycle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which PGDM specialisations does FOSTIIMA offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FOSTIIMA offers PGDM specialisations including marketing management, finance, human resource management, and AI and analytics with operations, along with business analytics."
+          }
+        }
+      ]
+    }
+  ],
 };
