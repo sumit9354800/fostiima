@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Building2, Briefcase, Home, TrainFront } from "lucide-react";
 
 import JsonLd from "@/components/seo/JsonLd";
@@ -15,7 +14,6 @@ import StatePlacements from "@/components/state-landing/StatePlacements";
 import StateProgramme from "@/components/state-landing/StateProgramme";
 import StateTravel from "@/components/state-landing/StateTravel";
 import StateWhy from "@/components/state-landing/StateWhy";
-import { areLocalOnlyRoutesEnabled } from "@/config/local-only-routes";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { HARYANA_CONTENT, HARYANA_PATH } from "@/data/haryana-landing-content";
 import { buildPageMetadata } from "@/lib/seo";
@@ -44,10 +42,6 @@ export const metadata: Metadata = {
 const WHY_ICONS = [Home, Briefcase, Building2, TrainFront];
 
 export default function HaryanaPgdmPage() {
-  // Local development only; 404 in production builds
-  // (src/config/local-only-routes.ts).
-  if (!areLocalOnlyRoutesEnabled()) notFound();
-
   return (
     <>
       <JsonLd data={PAGE_STRUCTURED_DATA[HARYANA_PATH]} />

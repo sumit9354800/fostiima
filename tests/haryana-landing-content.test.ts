@@ -148,9 +148,9 @@ describe("Haryana landing page: document text", () => {
   });
 });
 
-describe("Haryana landing page: stays local-only", () => {
-  test("the page keeps its notFound() guard", () => {
+describe("Haryana landing page: published", () => {
+  test("the page has no notFound() guard", () => {
     const page = readFileSync(`src/app/(site)${HARYANA_PATH}/page.tsx`, "utf8");
-    assert.match(page, /if \(!areLocalOnlyRoutesEnabled\(\)\) notFound\(\);/);
+    assert.doesNotMatch(page, /notFound|areLocalOnlyRoutesEnabled/);
   });
 });

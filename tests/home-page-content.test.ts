@@ -16,7 +16,7 @@ import * as home from "@/data/home-page-content";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
 
 // Homepage copy from "FOSTIIMA_Home_Page_SEO_Content_final.docx", and the
-// local-only Haryana and West Bengal landing pages.
+// state landing pages' visibility (all five published).
 
 describe("Homepage: DOCX content", () => {
   test("banner alt, programs heading and sub-line", () => {
@@ -75,7 +75,7 @@ describe("Homepage: DOCX content", () => {
   });
 });
 
-describe("State landing pages (Haryana, West Bengal, Bihar, UP, MP): local development only", () => {
+describe("State landing pages (Haryana, West Bengal, Bihar, UP, MP): all public", () => {
   const original = process.env.NODE_ENV;
   const setEnv = (value: string | undefined) => {
     Object.assign(process.env, { NODE_ENV: value });
@@ -83,19 +83,16 @@ describe("State landing pages (Haryana, West Bengal, Bihar, UP, MP): local devel
   };
   afterEach(() => setEnv(original));
 
-  test("the list is exactly the unpublished state landing pages, Haryana and West Bengal (Bihar, MP and UP are published)", () => {
-    assert.deepEqual([...LOCAL_ONLY_ROUTES], [HARYANA_PATH, WEST_BENGAL_PATH]);
-    assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(UP_PATH));
-    assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(BIHAR_PATH));
-    assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(MP_PATH));
+  test("the local-only list is empty: every state landing page is published", () => {
+    assert.deepEqual([...LOCAL_ONLY_ROUTES], []);
   });
 
-  test("hidden in production (and anything other than development); Bihar, MP and UP are public", () => {
+  test("public in production (and anything other than development)", () => {
     for (const env of ["production", "test", undefined]) {
       setEnv(env);
       assert.equal(areLocalOnlyRoutesEnabled(), false, String(env));
-      assert.equal(isRoutePublic(HARYANA_PATH), false);
-      assert.equal(isRoutePublic(WEST_BENGAL_PATH), false);
+      assert.equal(isRoutePublic(HARYANA_PATH), true);
+      assert.equal(isRoutePublic(WEST_BENGAL_PATH), true);
       assert.equal(isRoutePublic(BIHAR_PATH), true);
       assert.equal(isRoutePublic(UP_PATH), true);
       assert.equal(isRoutePublic(MP_PATH), true);

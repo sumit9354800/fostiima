@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Briefcase, CalendarDays, TrainFront, Users } from "lucide-react";
 
 import JsonLd from "@/components/seo/JsonLd";
@@ -15,7 +14,6 @@ import StatePlacements from "@/components/state-landing/StatePlacements";
 import StateProgramme from "@/components/state-landing/StateProgramme";
 import StateTravel from "@/components/state-landing/StateTravel";
 import StateWhy from "@/components/state-landing/StateWhy";
-import { areLocalOnlyRoutesEnabled } from "@/config/local-only-routes";
 import { PAGE_STRUCTURED_DATA } from "@/config/structured-data";
 import { WEST_BENGAL_CONTENT, WEST_BENGAL_PATH } from "@/data/west-bengal-landing-content";
 import { buildPageMetadata } from "@/lib/seo";
@@ -44,10 +42,6 @@ export const metadata: Metadata = {
 const WHY_ICONS = [Briefcase, CalendarDays, Users, TrainFront];
 
 export default function WestBengalPgdmPage() {
-  // Local development only; 404 in production builds
-  // (src/config/local-only-routes.ts).
-  if (!areLocalOnlyRoutesEnabled()) notFound();
-
   return (
     <>
       <JsonLd data={PAGE_STRUCTURED_DATA[WEST_BENGAL_PATH]} />

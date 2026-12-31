@@ -91,7 +91,7 @@ const PAGES: PageCase[] = [
     path: HARYANA_PATH,
     content: HARYANA_CONTENT,
     foreign: /Bihar|Patna|Uttar|\bUP\b|Lucknow|Kanpur|Agra|Meerut|Varanasi|Prayagraj|Madhya|\bMP\b|Bhopal|Indore|Gwalior|Jabalpur|Ujjain/,
-    localOnly: true,
+    localOnly: false,
     maxDescription: 160,
     sizes: {
       why: 4,
@@ -112,7 +112,7 @@ const PAGES: PageCase[] = [
     path: WEST_BENGAL_PATH,
     content: WEST_BENGAL_CONTENT,
     foreign: /Bihar|Patna|Haryana|Rohtak|Uttar|\bUP\b|Lucknow|Madhya|\bMP\b|Bhopal|Indore/,
-    localOnly: true,
+    localOnly: false,
     maxDescription: 160,
     sizes: {
       why: 4,

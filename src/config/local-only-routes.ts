@@ -13,10 +13,11 @@
 //   /pgdm-colleges-in-delhi-ncr-for-bihar-students (December 2026)
 //   /pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students (28 December 2026)
 //   /pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students (29 December 2026)
-export const LOCAL_ONLY_ROUTES = [
-  "/pgdm-colleges-in-delhi-ncr-for-haryana-students",
-  "/pgdm-colleges-in-delhi-ncr-for-west-bengal-students",
-] as const;
+//   /pgdm-colleges-in-delhi-ncr-for-haryana-students (31 December 2026)
+//   /pgdm-colleges-in-delhi-ncr-for-west-bengal-students (31 December 2026)
+//
+// The list is empty: every state landing page is public.
+export const LOCAL_ONLY_ROUTES: readonly string[] = [];
 
 /** True only in local development (`next dev`). */
 export function areLocalOnlyRoutesEnabled(): boolean {
