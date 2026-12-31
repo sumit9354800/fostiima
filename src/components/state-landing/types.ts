@@ -80,6 +80,8 @@ export type StateLandingContent = {
     /** Lines the document places between the steps and the documents list. */
     afterSteps?: string[];
     documentsHeading: string;
+    /** A line the document places between the documents heading and the list. */
+    documentsIntro?: string;
     documents: string[];
     /** Lines the DOCX places after the documents list. */
     notes?: string[];

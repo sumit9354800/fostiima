@@ -17,6 +17,7 @@ import { FINAL_PLACEMENTS_FAQS } from "@/data/final-placements-page-content";
 import { SUMMER_INTERNSHIP_FAQS } from "@/data/placement/summer-internship-page-content";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
 import { HARYANA_CONTENT, HARYANA_PATH } from "@/data/haryana-landing-content";
+import { WEST_BENGAL_CONTENT } from "@/data/west-bengal-landing-content";
 import { PGDM_ADMISSION_FAQS } from "@/data/pgdm-admission-faqs";
 import { STRENGTH_FAQS } from "@/data/strength-page-content";
 import {
@@ -147,7 +148,7 @@ function faqPage(pageUrl: string, visible: readonly VisibleFaq[]): JsonLdObject 
 
 /**
  * WebPage, BreadcrumbList and FAQPage for a state landing page built from its
- * content (the Uttar Pradesh, Madhya Pradesh and Haryana pages; same shape as the Bihar
+ * content (the Uttar Pradesh, Madhya Pradesh, Haryana and West Bengal pages; same shape as the Bihar
  * entry). Not from the client's schema document. The FAQPage uses the list the
  * page's FAQ section renders, so the markup always matches the visible FAQs.
  */
@@ -307,6 +308,8 @@ export const PAGE_STRUCTURED_DATA: Readonly<Record<string, readonly JsonLdObject
   ],
   [UP_CONTENT.path]: stateLandingPage(UP_CONTENT, "PGDM Colleges in Delhi NCR for UP Students"),
   [MP_CONTENT.path]: stateLandingPage(MP_CONTENT, "PGDM Colleges in Delhi NCR for Madhya Pradesh Students"),
+  // West Bengal landing page (local-only).
+  [WEST_BENGAL_CONTENT.path]: stateLandingPage(WEST_BENGAL_CONTENT, "PGDM Colleges in Delhi NCR for West Bengal Students"),
   "/about-us": [
     {
       "@context": "https://schema.org",

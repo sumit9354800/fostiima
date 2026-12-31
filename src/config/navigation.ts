@@ -1,8 +1,29 @@
+import { isRoutePublic } from "@/config/local-only-routes";
+
 export type NavigationItem = {
   label: string;
   href?: string;
   children?: NavigationItem[];
 };
+
+/**
+ * The state landing pages, in menu order. Used by the navbar (Admissions
+ * Process > Students from Other States) and the footer ("PGDM Admissions by
+ * State"). A local-only page (src/config/local-only-routes.ts) is listed here
+ * but shown only under `next dev`; production builds leave it out until it is
+ * published, so no link ever points to a 404.
+ */
+export const STATE_PAGE_LINKS = [
+  { label: "Bihar", href: "/pgdm-colleges-in-delhi-ncr-for-bihar-students" },
+  { label: "Madhya Pradesh", href: "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students" },
+  { label: "Uttar Pradesh", href: "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students" },
+  { label: "Haryana", href: "/pgdm-colleges-in-delhi-ncr-for-haryana-students" },
+  { label: "West Bengal", href: "/pgdm-colleges-in-delhi-ncr-for-west-bengal-students" },
+] as const satisfies readonly { label: string; href: string }[];
+
+/** The state links shown in this build: local-only pages only under `next dev`. */
+export const visibleStatePageLinks = (): { label: string; href: string }[] =>
+  STATE_PAGE_LINKS.filter((link) => isRoutePublic(link.href)).map((link) => ({ ...link }));
 
 export const navigationItems: NavigationItem[] = [
   {
@@ -93,24 +114,11 @@ export const navigationItems: NavigationItem[] = [
         label: "Fee Structure",
         href: "/fee-structure",
       },
-      // State landing pages. Add a state here only once its page is public
-      // (not in src/config/local-only-routes.ts).
+      // State landing pages (STATE_PAGE_LINKS); local-only pages are left
+      // out of production builds.
       {
         label: "Students from Other States",
-        children: [
-          {
-            label: "Bihar",
-            href: "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
-          },
-          {
-            label: "Madhya Pradesh",
-            href: "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students",
-          },
-          {
-            label: "Uttar Pradesh",
-            href: "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students",
-          },
-        ],
+        children: visibleStatePageLinks(),
       },
       // {
       //   label: "Testimonials",

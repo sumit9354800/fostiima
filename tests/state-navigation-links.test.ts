@@ -1,34 +1,99 @@
-// Navbar and footer links to the state landing pages: the public Bihar page
-// (2026-12-24), Madhya Pradesh page (2026-12-28) and Uttar Pradesh page
-// (2026-12-29) are linked, in that order, under Admissions Process > Students
-// from Other States and in the footer's "PGDM Admissions by State". Local-only
-// state pages (Haryana) must not be linked anywhere.
+// Navbar and footer links to the state landing pages. All five state pages
+// are listed, in this order, in STATE_PAGE_LINKS (src/config/navigation.ts),
+// which feeds Admissions Process > Students from Other States and the
+// footer's "PGDM Admissions by State". Local-only pages (Haryana and West
+// Bengal, src/config/local-only-routes.ts) are shown only under `next dev`;
+// production builds leave them out, so no link points to a 404. Bihar,
+// Madhya Pradesh and Uttar Pradesh are public.
 
-import { describe, test } from "node:test";
+import { afterEach, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { navigationItems, type NavigationItem } from "@/config/navigation";
+import {
+  STATE_PAGE_LINKS,
+  navigationItems,
+  visibleStatePageLinks,
+  type NavigationItem,
+} from "@/config/navigation";
 import { importantLinks, otherLinks, quickLinks, stateAdmissionLinks } from "@/config/footer";
 import { LOCAL_ONLY_ROUTES, isRoutePublic } from "@/config/local-only-routes";
+import { SITE_ROUTES } from "@/config/site-routes";
 
 const BIHAR = "/pgdm-colleges-in-delhi-ncr-for-bihar-students";
 const MP = "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students";
 const UP = "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students";
-const STATE_LINKS = [
+const HARYANA = "/pgdm-colleges-in-delhi-ncr-for-haryana-students";
+const WEST_BENGAL = "/pgdm-colleges-in-delhi-ncr-for-west-bengal-students";
+const ALL_STATES = [
   { label: "Bihar", href: BIHAR },
   { label: "Madhya Pradesh", href: MP },
   { label: "Uttar Pradesh", href: UP },
+  { label: "Haryana", href: HARYANA },
+  { label: "West Bengal", href: WEST_BENGAL },
 ];
+const PUBLIC_STATES = ALL_STATES.slice(0, 3);
 const STATE_PAGE = /^\/pgdm-colleges-in-delhi-ncr-for-[a-z-]+-students$/;
 
 const flatten = (items: NavigationItem[]): NavigationItem[] =>
   items.flatMap((item) => [item, ...flatten(item.children ?? [])]);
 
+const original = process.env.NODE_ENV;
+const setEnv = (value: string | undefined) => {
+  Object.assign(process.env, { NODE_ENV: value });
+  if (value === undefined) delete (process.env as Record<string, string | undefined>).NODE_ENV;
+};
+
+describe("state page links: one list for navbar and footer", () => {
+  afterEach(() => setEnv(original));
+
+  test("all five state pages, in order, each once, each an existing page route", () => {
+    assert.deepEqual(
+      STATE_PAGE_LINKS.map((link) => ({ ...link })),
+      ALL_STATES,
+    );
+    assert.equal(new Set(STATE_PAGE_LINKS.map((link) => link.href)).size, 5);
+    assert.equal(new Set(STATE_PAGE_LINKS.map((link) => link.label)).size, 5);
+    for (const { href } of STATE_PAGE_LINKS) {
+      assert.match(href, STATE_PAGE);
+      readFileSync(`src/app/(site)${href}/page.tsx`, "utf8");
+    }
+  });
+
+  test("every state page is in the HTML sitemap routes and the sitemap.xml route list", () => {
+    const sitemapSource = readFileSync("src/app/sitemap.ts", "utf8");
+    for (const { href } of STATE_PAGE_LINKS) {
+      assert.ok((SITE_ROUTES as readonly string[]).includes(href), href);
+      assert.ok(sitemapSource.includes(`"${href}",`), href);
+    }
+  });
+
+  test("Haryana and West Bengal are the local-only ones", () => {
+    assert.deepEqual(
+      STATE_PAGE_LINKS.filter((link) => (LOCAL_ONLY_ROUTES as readonly string[]).includes(link.href)).map(
+        (link) => link.href,
+      ),
+      [HARYANA, WEST_BENGAL],
+    );
+  });
+
+  test("production (and test) builds show only the public pages", () => {
+    for (const env of ["production", "test", undefined]) {
+      setEnv(env);
+      assert.deepEqual(visibleStatePageLinks(), PUBLIC_STATES, String(env));
+    }
+  });
+
+  test("local development shows all five, in order", () => {
+    setEnv("development");
+    assert.deepEqual(visibleStatePageLinks(), ALL_STATES);
+  });
+});
+
 describe("navbar: state pages", () => {
   const all = flatten(navigationItems);
 
-  test("Admissions Process keeps its items; Students from Other States > Bihar, Madhya Pradesh, Uttar Pradesh", () => {
+  test("Admissions Process keeps its items; Students from Other States lists the visible state pages", () => {
     const admissions = navigationItems.find((item) => item.label === "Admissions Process");
 
     assert.deepEqual(
@@ -41,16 +106,17 @@ describe("navbar: state pages", () => {
     const states = admissions?.children?.[2];
 
     assert.equal(states?.href, undefined, "no hub page");
-    assert.deepEqual(states?.children, STATE_LINKS);
+    // This test process is not `next dev`, so the local-only pages are left out.
+    assert.deepEqual(states?.children, PUBLIC_STATES);
   });
 
-  test("Bihar, MP and UP are the only state links, each linked once", () => {
+  test("state pages are linked only there, each once", () => {
     const stateLinks = all.filter((item) => item.href && STATE_PAGE.test(item.href));
 
     assert.deepEqual(stateLinks.map((item) => item.href), [BIHAR, MP, UP]);
   });
 
-  test("every linked state page is public; no local-only page is linked", () => {
+  test("outside `next dev`, no local-only page is linked", () => {
     for (const item of all) {
       if (!item.href) continue;
       assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(item.href), item.href);
@@ -62,11 +128,11 @@ describe("navbar: state pages", () => {
 });
 
 describe("footer: PGDM Admissions by State", () => {
-  test("Bihar, Madhya Pradesh and Uttar Pradesh are the only links, in that order", () => {
-    assert.deepEqual(stateAdmissionLinks, STATE_LINKS);
+  test("the same visible state pages as the navbar, in the same order", () => {
+    assert.deepEqual(stateAdmissionLinks, PUBLIC_STATES);
   });
 
-  test("no other footer list links a state page or a local-only page", () => {
+  test("no other footer list links a state page; no local-only page is linked outside `next dev`", () => {
     for (const link of [...quickLinks, ...importantLinks, ...otherLinks]) {
       assert.ok(!STATE_PAGE.test(link.href), link.href);
     }

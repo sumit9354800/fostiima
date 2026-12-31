@@ -1,4 +1,5 @@
 import { WHATSAPP_URL } from "@/config/contact";
+import { visibleStatePageLinks } from "@/config/navigation";
 
 export type FooterLink = {
   label: string;
@@ -118,22 +119,10 @@ export const otherLinks: FooterLink[] = [
   },
 ];
 
-// "PGDM Admissions by State". Add a state only once its page is public (not
-// in src/config/local-only-routes.ts).
-export const stateAdmissionLinks: FooterLink[] = [
-  {
-    label: "Bihar",
-    href: "/pgdm-colleges-in-delhi-ncr-for-bihar-students",
-  },
-  {
-    label: "Madhya Pradesh",
-    href: "/pgdm-colleges-in-delhi-ncr-for-madhya-pradesh-students",
-  },
-  {
-    label: "Uttar Pradesh",
-    href: "/pgdm-colleges-in-delhi-ncr-for-uttar-pradesh-students",
-  },
-];
+// "PGDM Admissions by State": the same state pages, in the same order, as the
+// navbar (STATE_PAGE_LINKS in src/config/navigation.ts); local-only pages are
+// left out of production builds.
+export const stateAdmissionLinks: FooterLink[] = visibleStatePageLinks();
 
 export const socialLinks = [
   {

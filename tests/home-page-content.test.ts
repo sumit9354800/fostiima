@@ -11,11 +11,12 @@ import { BIHAR_PATH } from "@/data/bihar-landing-content";
 import { HARYANA_PATH } from "@/data/haryana-landing-content";
 import { MP_PATH } from "@/data/mp-landing-content";
 import { UP_PATH } from "@/data/up-landing-content";
+import { WEST_BENGAL_PATH } from "@/data/west-bengal-landing-content";
 import * as home from "@/data/home-page-content";
 import { HOMEPAGE_FAQS } from "@/data/homepage-faqs";
 
 // Homepage copy from "FOSTIIMA_Home_Page_SEO_Content_final.docx", and the
-// local-only Haryana/Bihar landing pages.
+// local-only Haryana and West Bengal landing pages.
 
 describe("Homepage: DOCX content", () => {
   test("banner alt, programs heading and sub-line", () => {
@@ -74,7 +75,7 @@ describe("Homepage: DOCX content", () => {
   });
 });
 
-describe("State landing pages (Haryana, Bihar, UP, MP): local development only", () => {
+describe("State landing pages (Haryana, West Bengal, Bihar, UP, MP): local development only", () => {
   const original = process.env.NODE_ENV;
   const setEnv = (value: string | undefined) => {
     Object.assign(process.env, { NODE_ENV: value });
@@ -82,8 +83,8 @@ describe("State landing pages (Haryana, Bihar, UP, MP): local development only",
   };
   afterEach(() => setEnv(original));
 
-  test("the list is exactly the one unpublished state landing page (Bihar, MP and UP are published)", () => {
-    assert.deepEqual([...LOCAL_ONLY_ROUTES], [HARYANA_PATH]);
+  test("the list is exactly the unpublished state landing pages, Haryana and West Bengal (Bihar, MP and UP are published)", () => {
+    assert.deepEqual([...LOCAL_ONLY_ROUTES], [HARYANA_PATH, WEST_BENGAL_PATH]);
     assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(UP_PATH));
     assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(BIHAR_PATH));
     assert.ok(!(LOCAL_ONLY_ROUTES as readonly string[]).includes(MP_PATH));
@@ -94,6 +95,7 @@ describe("State landing pages (Haryana, Bihar, UP, MP): local development only",
       setEnv(env);
       assert.equal(areLocalOnlyRoutesEnabled(), false, String(env));
       assert.equal(isRoutePublic(HARYANA_PATH), false);
+      assert.equal(isRoutePublic(WEST_BENGAL_PATH), false);
       assert.equal(isRoutePublic(BIHAR_PATH), true);
       assert.equal(isRoutePublic(UP_PATH), true);
       assert.equal(isRoutePublic(MP_PATH), true);
@@ -106,6 +108,7 @@ describe("State landing pages (Haryana, Bihar, UP, MP): local development only",
     setEnv("development");
     assert.equal(areLocalOnlyRoutesEnabled(), true);
     assert.equal(isRoutePublic(HARYANA_PATH), true);
+    assert.equal(isRoutePublic(WEST_BENGAL_PATH), true);
     assert.equal(isRoutePublic(BIHAR_PATH), true);
     assert.equal(isRoutePublic(UP_PATH), true);
     assert.equal(isRoutePublic(MP_PATH), true);

@@ -10,8 +10,9 @@ import { feeStructureData } from "@/data/fee-structure";
 import { HARYANA_CONTENT, HARYANA_PATH } from "@/data/haryana-landing-content";
 import { MP_CONTENT, MP_PATH } from "@/data/mp-landing-content";
 import { UP_CONTENT, UP_PATH } from "@/data/up-landing-content";
+import { WEST_BENGAL_CONTENT, WEST_BENGAL_PATH } from "@/data/west-bengal-landing-content";
 
-// The Uttar Pradesh, Madhya Pradesh and Haryana landing pages. Each page's text is
+// The Uttar Pradesh, Madhya Pradesh, Haryana and West Bengal landing pages. Each page's text is
 // copied from its own source document (see the header of each data file). These tests
 // keep the copy free of the documents' author notes and of other states'
 // text, and check its figures against the site's own data.
@@ -32,7 +33,7 @@ type PageCase = {
   content: StateLandingContent;
   /** Place names from the other state pages that must not appear. */
   foreign: RegExp;
-  /** Local-only (Haryana), or public (Madhya Pradesh since 28 Dec 2026, Uttar Pradesh since 29 Dec 2026). */
+  /** Local-only (Haryana, West Bengal), or public (Madhya Pradesh since 28 Dec 2026, Uttar Pradesh since 29 Dec 2026). */
   localOnly: boolean;
   /**
    * Longest allowed meta description. The MP document's own description is
@@ -103,6 +104,27 @@ const PAGES: PageCase[] = [
       figures: 3, // "Placement rate: 100%" follows the recruiters (placements.afterRecruiters)
       travel: 8,
       stay: 3, // the "Campus hostel: [Confirm availability …]" placeholder is not shown
+      faqs: 6,
+    },
+  },
+  {
+    name: "West Bengal",
+    path: WEST_BENGAL_PATH,
+    content: WEST_BENGAL_CONTENT,
+    foreign: /Bihar|Patna|Haryana|Rohtak|Uttar|\bUP\b|Lucknow|Madhya|\bMP\b|Bhopal|Indore/,
+    localOnly: true,
+    maxDescription: 160,
+    sizes: {
+      why: 4,
+      checks: 4,
+      facts: 5,
+      approvals: 4, // AICTE, AIU, CAT/XAT/CMAT, FEAT
+      steps: 6,
+      documents: 4, // the document's last bullet, "Dates: …", is admission.notes
+      feeRows: 7, // the seven instalments; the "Total amount" line is fees.table.total
+      figures: 3, // "Placement rate: 100%" follows the recruiters (placements.afterRecruiters)
+      travel: 5,
+      stay: 5,
       faqs: 6,
     },
   },
@@ -432,6 +454,106 @@ describe("Uttar Pradesh landing page: document text", () => {
         "Check Your Eligibility → callback",
         "Start Your Application → apply",
         "Request the Placement Report → callback",
+        "Get Hostel Details → callback",
+      ],
+    );
+  });
+});
+
+// West Bengal: key strings from the document supplied on 30 Dec 2026, and
+// the malformed passages fixed from the site's fee data (see the data file's header).
+describe("West Bengal landing page: document text", () => {
+  const content = WEST_BENGAL_CONTENT;
+  const text = pageTextOf(content);
+
+  test("title tag, meta description and H1", () => {
+    assert.equal(content.seo.title, "Best PGDM College in Delhi NCR for West Bengal Students");
+    assert.equal(
+      content.seo.description,
+      "Looking for the best PGDM college in Delhi NCR for West Bengal students? Check fees, approvals, admission procedure and Dwarka Travel. Apply now.",
+    );
+    assert.equal(
+      content.hero.h1,
+      "Best PGDM College in Delhi NCR for West Bengal Students: Why Look at Fostiima Dwarka?",
+    );
+  });
+
+  test("section headings, in document order", () => {
+    assert.deepEqual(
+      [
+        content.why.heading,
+        content.compare.heading,
+        content.programme.heading,
+        content.approvals.heading,
+        content.admission.heading,
+        content.fees.heading,
+        content.placements.heading,
+        content.travel.heading,
+        content.stay.heading,
+        content.faq.heading,
+        content.enquiry.heading,
+      ],
+      [
+        "Why Do Students from West Bengal Look at Delhi NCR for PGDM?",
+        "What Should You Compare Before Deciding?",
+        "What Will You Study in Fostiima's PGDM?",
+        "Which Approvals and Entrance Tests Should You Check?",
+        "PGDM Admission 2027-29: How Bengal Applicants Apply",
+        "PGDM Fees, Education Loans and Scholarships",
+        "Placements: What the Numbers Look Like",
+        "How Do You Get to Dwarka from Kolkata and Other Bengal Cities?",
+        "Where Will You Live? Dwarka Hostel and PG Ecosystem",
+        "West Bengal FAQs: Best PGDM College in Delhi NCR",
+        "Enquiry Form",
+      ],
+    );
+  });
+
+  test("FAQ questions, in document order", () => {
+    assert.deepEqual(
+      content.faq.items.map((faq) => faq.question),
+      [
+        "Can I apply if I have no CAT, XAT or CMAT score?",
+        "Can I attend the interview online from Kolkata?",
+        "What is the fastest way to reach Dwarka from Kolkata?",
+        "Are there any scholarships for West Bengal students?",
+        "When do I have to pay after the offer letter?",
+        "Which are the best PGDM colleges in Delhi NCR for West Bengal students?",
+      ],
+    );
+  });
+
+  test("malformed passages are fixed from the site's fee data", () => {
+    assert.doesNotMatch(text, /Rs\. 60%|offers a Rs\. Students|Rs\. Incentive|Rs\. This amount|25,000\/- Select Group/);
+    assert.ok(content.fees.cards[0].points?.[0].startsWith("Academic scholarship: Rs. 25,000 for 60% or higher"));
+    const scholarship = feeStructureData.faqs.items.find((faq) => /scholarships/i.test(faq.question));
+    assert.ok(scholarship?.answer.includes("₹25,000"), "the site's academic scholarship is Rs. 25,000");
+    assert.ok(content.faq.items[4].answer.includes("The first instalment of Rs. 2,50,000 is due within 30 days of registration."));
+    assert.equal(digits(content.fees.table.rows[1][0]), digits(feeStructureData.installments[1].amount));
+  });
+
+  test("each recruiter is listed once", () => {
+    const names = content.placements.recruiters.text
+      .replace(/, and others\.$/, "")
+      .split(", ");
+    assert.equal(new Set(names).size, names.length);
+    assert.equal(names.filter((name) => name === "Asian Paints").length, 1);
+  });
+
+  test("buttons are the document's (plus the hero buttons), on the site's existing forms", () => {
+    assert.deepEqual(
+      [
+        ...content.hero.buttons,
+        ...content.compare.buttons,
+        ...content.admission.buttons,
+        ...content.placements.buttons,
+        ...content.stay.buttons,
+      ].map((button) => `${button.label} → ${button.form}`),
+      [
+        "Apply Now → apply",
+        "Talk to a Counsellor → callback",
+        "Check Your Eligibility → callback",
+        "Start Your Application → apply",
         "Get Hostel Details → callback",
       ],
     );

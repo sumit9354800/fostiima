@@ -5,6 +5,13 @@ import { HY_TINT } from "@/components/haryana/haryana-layout";
 import { Rich } from "@/components/state-landing/Rich";
 import type { StateLandingContent } from "@/components/state-landing/types";
 
+// Whole class names so Tailwind generates them: three cards in a row, or four
+// as two by two on tablets and one row on desktop (the West Bengal page).
+const ITEM_COLS: Record<number, string> = {
+  3: "lg:grid-cols-3",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+};
+
 const ICONS = [BadgeCheck, FileCheck2, PenLine];
 
 // Haryana/Bihar approvals layout: the DOCX bullets as icon cards, then the
@@ -20,7 +27,7 @@ export default function StateApprovals({ content }: { content: StateLandingConte
           <p className={`mt-5 ${BODY_TEXT}`}>{approvals.intro}</p>
         </div>
 
-        <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+        <ul className={`mt-10 grid gap-4 ${ITEM_COLS[approvals.items.length] ?? "lg:grid-cols-3"}`}>
           {approvals.items.map((item, index) => {
             const Icon = ICONS[index % ICONS.length];
 

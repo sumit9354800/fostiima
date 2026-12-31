@@ -5,6 +5,14 @@ import { BODY_TEXT, SectionHeading } from "@/components/haryana/HaryanaUi";
 import { HY_WHITE } from "@/components/haryana/haryana-layout";
 import type { StateLandingContent } from "@/components/state-landing/types";
 
+// Whole class names so Tailwind generates them. The steps sit in one row on
+// desktop so the horizontal connector reads across (five on most pages, six
+// on the West Bengal page).
+const STEP_COLS: Record<number, string> = {
+  5: "lg:grid-cols-5",
+  6: "lg:grid-cols-6",
+};
+
 // Haryana/Bihar admission timeline: the DOCX steps as numbered red circles
 // joined by a line (horizontal on desktop, vertical on phones), any DOCX
 // lines after the steps, then the DOCX documents list, any DOCX lines after it, and "Start Your Application" in a
@@ -21,7 +29,7 @@ export default function StateAdmission({ content }: { content: StateLandingConte
           <p className={`mt-5 ${BODY_TEXT}`}>{admission.intro}</p>
         </div>
 
-        <ol className="mt-12 grid gap-0 lg:grid-cols-5 lg:gap-6">
+        <ol className={`mt-12 grid gap-0 lg:gap-6 ${STEP_COLS[steps.length] ?? "lg:grid-cols-5"}`}>
           {steps.map((step, index) => {
             const isLast = index === steps.length - 1;
 
@@ -62,6 +70,9 @@ export default function StateAdmission({ content }: { content: StateLandingConte
                 <FileText size={20} className="text-[#c31e3b]" aria-hidden="true" />
                 <h3 className="text-xl font-bold text-[#172f59]">{admission.documentsHeading}</h3>
               </div>
+              {admission.documentsIntro && (
+                <p className="mt-4 text-sm leading-6 text-slate-600">{admission.documentsIntro}</p>
+              )}
               <ul className="mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                 {admission.documents.map((item) => (
                   <li key={item} className="flex gap-3 text-sm leading-6 text-slate-600">
